@@ -99,10 +99,11 @@ Yeni bir klasör açmadan önce mevcut yapıya uyup uymadığına bak.
   3. Ne değiştirdiğini kısa bir özetle anlat.
   4. Bir kural ya da mimari karar değiştiyse bu dosyayı güncelle.
 
-## Kim neye bakar
+## Görev takibi
 
-| Kim | Odak |
-| --- | --- |
-| Osman ve Ciro (gündüz) | Oyun sistemleri: kazma, işçi, makine, ekonomi kodu. Repo ve build düzeni. Steam tarafı. |
-| Mehmet (gündüz, tarayıcıdan) | Oyun tasarım dokümanı, ekonomi tablosu, görev kartları, asset promptları. |
-| Mehmet (akşam, VS Code) | Arayüz, assetlerin oyuna eklenmesi, test ve hata listesi. |
+İşler kişiye göre bölünmez. Bütün görevler bölüm bölüm yol haritası belgesindeki
+"Görevler" bölümünde listelenir:
+https://claude.ai/artifact/YYvCd9q1zb75hpt2kS1pFC
+
+İşe başlayan adını yazar ve durumu "Devam ediyor" yapar, bitirince "Bitti" seçer.
+Ekip: Mehmet, Osman, Ciro.
