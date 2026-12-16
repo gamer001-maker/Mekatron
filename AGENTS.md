@@ -103,6 +103,6 @@ Yeni bir klasör açmadan önce mevcut yapıya uyup uymadığına bak.
 
 | Kim | Odak |
 | --- | --- |
-| Arkadaş (gündüz) | Oyun sistemleri: kazma, işçi, makine, ekonomi kodu. Repo ve build düzeni. Steam tarafı. |
+| Osman ve Ciro (gündüz) | Oyun sistemleri: kazma, işçi, makine, ekonomi kodu. Repo ve build düzeni. Steam tarafı. |
 | Mehmet (gündüz, tarayıcıdan) | Oyun tasarım dokümanı, ekonomi tablosu, görev kartları, asset promptları. |
 | Mehmet (akşam, VS Code) | Arayüz, assetlerin oyuna eklenmesi, test ve hata listesi. |
