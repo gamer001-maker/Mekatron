@@ -101,9 +101,15 @@ Yeni bir klasör açmadan önce mevcut yapıya uyup uymadığına bak.
 
 ## Görev takibi
 
-İşler kişiye göre bölünmez. Bütün görevler bölüm bölüm yol haritası belgesindeki
-"Görevler" bölümünde listelenir:
-https://claude.ai/artifact/YYvCd9q1zb75hpt2kS1pFC
+Görevler GitHub Issues'ta tutulur: https://github.com/gamer001-maker/Mekatron/issues
+İşler kişiye göre bölünmez. Ekip: Mehmet, Osman, Ciro.
 
-İşe başlayan adını yazar ve durumu "Devam ediyor" yapar, bitirince "Bitti" seçer.
-Ekip: Mehmet, Osman, Ciro.
+- Her Issue'nun başlığında yol haritasındaki sıra numarası var: `[20] Kürekle tek hücre kazma`.
+  Küçük numaralı görevler önce yapılır.
+- Her faz bir milestone'dur. Şu an açık olan en küçük numaralı fazın görevleri önceliklidir.
+- Issue gövdesindeki "Önce bitmesi gerekenler" listesindeki Issue'lar kapanmadan o işe başlanmaz.
+- İşe başlayan Issue'ya kendini atar. İş bir Pull Request ile biter, PR açıklamasına
+  `Closes #<issue numarası>` yazılır. PR birleşince Issue kendiliğinden kapanır.
+- AI ajanları açık görevleri `gh issue list --milestone "<faz adı>"` ile, bir görevin
+  ayrıntısını `gh issue view <numara>` ile okur.
+- Yol haritası belgesi (insanlar için özet): https://claude.ai/artifact/YYvCd9q1zb75hpt2kS1pFC
