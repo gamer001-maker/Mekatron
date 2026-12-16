@@ -1,0 +1,20 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+
+# Build çıktıları
+/export/
+/builds/
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+.idea/
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Blender yedekleri
+*.blend1
+*.blend2
