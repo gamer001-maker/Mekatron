@@ -16,23 +16,26 @@ Kaz → maden bul → sat → yatırım yap → daha hızlı ve daha derin kaz.
 
 ## Aşama 1: Kürekçi
 
-Oyuncu bir kürek ve bir el arabasıyla, küçük bir arazide tek başına başlar.
+Oyuncu bir kürek ve bir el arabasıyla, kendi arazisinde tek başına başlar.
 Hedef his: "her darbede bir şey çıkabilir" heyecanı ve ilk paranın kazanılması.
+Bu aşamada oyuncu sıkılmamalı: demir sık çıkar ama az para eder.
 
 ### Arazi ve kazma
 
 | Değer | Başlangıç | Not |
 | --- | --- | --- |
+| Kazı alanı | 100 m × 100 m | Değişebilir |
 | Hücre boyutu | 1 m × 1 m | Izgaranın bir karesi |
 | Kürek darbesi süresi | 0,8 sn | Animasyon dahil |
 | Bir darbenin kazdığı derinlik | 0,25 m | |
 | Kürekle en fazla derinlik | 2 m | Daha derini sonraki aşamalarda |
-| Komşu hücreyle en fazla derinlik farkı | 0,5 m | Aşağıdaki "basamak kuralı" |
 
-- Oyuncu nişangahla baktığı hücreyi kazar. Kazılabilir hücre vurgulanır.
-- **Basamak kuralı:** Bir hücre, komşularından en fazla 0,5 m daha derin olabilir. Kural
-  aşılacaksa darbe işe yaramaz ve kısa bir "kürek sekti" sesi çalar. Bu sayede oyuncu hiçbir
-  zaman çıkamayacağı bir çukura düşmez ve derine inmek için alanı genişletmesi gerekir.
+- Oyuncu kazı alanının içinde istediği yeri kazar. Nişangahla baktığı hücre vurgulanır.
+- Komşu hücrelerle derinlik farkına sınır yoktur: oyuncu tek bir hücreyi 2 m'ye kadar kazabilir.
+  Çukurdan çıkmak için yana doğru kazarak kendine basamak açar. Bu yüzden karakter 0,25 m'lik
+  basamakları zıplamadan çıkabilmelidir.
+- Teknik not: 100 × 100 alan 10.000 hücre demek. Arazi mesh'i parçalara (chunk) bölünmeli,
+  bir kazıda sadece o parça yeniden üretilmeli.
 
 ### Demir bulma
 
@@ -40,15 +43,21 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 
 | Hücre derinliği | Darbe başına demir şansı |
 | --- | --- |
-| 0 - 0,5 m | %1 |
-| 0,5 - 1 m | %2,5 |
-| 1 - 2 m | %4 |
+| 0 - 1 m | %5 |
+| 1 - 2 m | %10 |
 
-- **Şanssızlık koruması:** Arka arkaya 60 darbede demir çıkmazsa 61. darbede kesin çıkar.
+- **Şanssızlık koruması:** Arka arkaya 19 darbede demir çıkmazsa 20. darbede kesin çıkar.
   Sayaç her demir bulunduğunda sıfırlanır.
-- Hedef tempo: dakikada yaklaşık 40 darbe ve karışık derinlikle **dakikada ortalama 1 demir**.
+- Hedef tempo: dakikada yaklaşık 40 darbeyle yüzeyde dakikada 2, 1 metreden sonra dakikada 4 demir.
 - Bulunan demir, kazılan hücrenin üstünde küçük bir parça olarak fırlar. Kısa bir parlama ve
   "buldum" sesi olur.
+
+### Nadir buluntular (fikir aşamasında)
+
+- Çok düşük bir olasılıkla demir yerine nadir eşyalar çıkabilir: antika eşyalar, altın külçesi.
+- Her nadir buluntu oyun içi bir başarımla bağlantılı olur.
+- Henüz belirlenecekler: eşya listesi, çıkma şansları, satılabilir mi yoksa koleksiyonda mı
+  durur, hangi aşamada devreye girer.
 
 ### Taşıma: el arabası
 
@@ -61,10 +70,11 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 
 ### Satış
 
-- Satış noktası: arazinin kenarında bir hurdacı tezgâhı, başlangıç kazı alanına yaklaşık 30 m.
+- Satış noktası: kazı alanının kenarında bir hurdacı tezgâhı.
+  Oyuncu uzakta kazmayı seçerse satışa daha uzun yol yürür.
 - El arabası tezgâhın önündeki satış alanına itilince içindeki bütün demir satılır.
   Elde taşınan demir de tezgâha bakıp **E** ile tek tek satılabilir.
-- Demirin birim fiyatı: **$10**.
+- Demirin birim fiyatı: **$1**.
 - Satışta para sayacı artarken kısa bir "kasa" sesi çalar.
 
 ### Hedef tempo
@@ -72,9 +82,9 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 | Oyun süresi | Ne oluyor |
 | --- | --- |
 | 0:00 | Oyun başlar. Kürek elde, el arabası yanında, satış tezgâhı görünür. |
-| ~1:00 | İlk demir bulunur. |
-| ~10:00 | El arabası dolar (10 demir), ilk satış: $100. |
-| ~15:00 | 2. aşamaya geçecek para birikir. İlk işçinin fiyatı buna göre belirlenir (yaklaşık $150). |
+| ~0:30 | İlk demir bulunur. |
+| ~5:00 | El arabası dolar (10 demir), ilk satış: $10. |
+| ~15:00 | 2. aşamaya geçecek para birikir (yaklaşık 30-40 demir). İlk işçinin fiyatı buna göre belirlenir (yaklaşık $30). |
 
 ### Bu aşamada olmayanlar
 
