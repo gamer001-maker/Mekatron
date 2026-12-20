@@ -5,3 +5,17 @@ UI_SELL,Sat,Sell
 UI_BUY,Satın al,Buy
 ORE_IRON,Demir,Iron
 TOOL_SHOVEL,Kürek,Shovel
+UI_HAND,Eldeki demir,Iron in hand
+UI_CART,El arabası,Wheelbarrow
+UI_HELP,WASD: yürü   Boşluk: zıpla   Sol tık: kaz   E: al / koy / tut   L: dil   F3: sayaçlar   Esc: fare,WASD: walk   Space: jump   Left click: dig   E: take / put / hold   L: language   F3: stats   Esc: mouse
+PROMPT_TAKE,[E] Demiri al,[E] Take iron
+PROMPT_HAND_FULL,Elin dolu. Demiri arabaya koy.,Your hands are full. Put the iron in the cart.
+PROMPT_PUT,[E] Arabaya koy,[E] Put in wheelbarrow
+PROMPT_CART_FULL,[E] Araba dolu: tut ve tezgâha götür,[E] Cart is full: take it to the stall
+PROMPT_HOLD,[E] Arabayı tut,[E] Hold wheelbarrow
+PROMPT_RELEASE,[E] Arabayı bırak,[E] Let go
+PROMPT_SELL,[E] Demiri sat,[E] Sell iron
+PROMPT_STALL,Hurdacı: demirini sarı alana getir,Scrap dealer: bring your iron to the yellow area
+MSG_FOUND,Demir buldun!,You found iron!
+MSG_TOO_DEEP,Kürek daha derine inmiyor,The shovel can't dig any deeper
+DEBUG_STATS,Süre {time} | Darbe {digs} | Demir {found} | İlk satış {sale} | FPS {fps},Time {time} | Digs {digs} | Iron {found} | First sale {sale} | FPS {fps}

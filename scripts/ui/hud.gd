@@ -1,0 +1,99 @@
+# Ekran göstergesi: para, eldeki/arabadaki demir, nişangah, ipucu, mesaj ve test sayaçları (F3).
+class_name Hud
+extends CanvasLayer
+
+var _shown_money: float = 0.0
+var _prompt_key: String = ""
+var _money_tween: Tween
+var _message_tween: Tween
+
+@onready var _money: Label = $Root/Stats/Money
+@onready var _hand: Label = $Root/Stats/Hand
+@onready var _cart: Label = $Root/Stats/Cart
+@onready var _prompt: Label = $Root/Prompt
+@onready var _message: Label = $Root/Message
+@onready var _help: Label = $Root/Help
+@onready var _debug: Label = $Root/Debug
+@onready var _found_sound: AudioStreamPlayer = $FoundSound
+
+
+func _ready() -> void:
+	EventBus.money_changed.connect(_on_money_changed)
+	EventBus.hand_changed.connect(func(_count: int) -> void: _refresh())
+	EventBus.cart_changed.connect(func(_count: int) -> void: _refresh())
+	EventBus.prompt_changed.connect(_on_prompt_changed)
+	EventBus.message_requested.connect(func(key: String) -> void: _show_message(tr(key)))
+	EventBus.ore_sold.connect(_on_ore_sold)
+	EventBus.ore_found.connect(_on_ore_found)
+	_message.modulate.a = 0.0
+	_refresh()
+
+
+func _process(_delta: float) -> void:
+	if _debug.visible:
+		_debug.text = tr("DEBUG_STATS").format({
+			"time": _clock(GameState.play_time),
+			"digs": GameState.dig_count,
+			"found": GameState.found_count,
+			"sale": _clock(GameState.first_sale_time),
+			"fps": int(Engine.get_frames_per_second()),
+		})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_language"):
+		TranslationServer.set_locale("en" if TranslationServer.get_locale().begins_with("tr") else "tr")
+		_refresh()
+	elif event.is_action_pressed("toggle_stats"):
+		_debug.visible = not _debug.visible
+
+
+func _clock(seconds: float) -> String:
+	if seconds < 0.0:
+		return "-"
+	return "%d:%02d" % [floori(seconds / 60.0), int(seconds) % 60]
+
+
+func _refresh() -> void:
+	var balance: Stage1Balance = GameState.BALANCE
+	_money.text = "$%d" % roundi(_shown_money)
+	_hand.text = "%s: %d / %d" % [tr("UI_HAND"), GameState.hand_ore, balance.hand_capacity]
+	_cart.text = "%s: %d / %d" % [tr("UI_CART"), GameState.cart_ore, balance.cart_capacity]
+	_prompt.text = tr(_prompt_key) if _prompt_key else ""
+	_help.text = tr("UI_HELP")
+
+
+func _set_shown_money(value: float) -> void:
+	_shown_money = value
+	_money.text = "$%d" % roundi(value)
+
+
+func _on_money_changed(amount: int) -> void:
+	if _money_tween:
+		_money_tween.kill()
+	_money_tween = create_tween()
+	_money_tween.tween_method(_set_shown_money, _shown_money, float(amount), 0.5)
+
+
+func _on_prompt_changed(key: String) -> void:
+	_prompt_key = key
+	_refresh()
+
+
+func _on_ore_found(_position: Vector3) -> void:
+	_found_sound.play()
+	_show_message(tr("MSG_FOUND"))
+
+
+func _on_ore_sold(_count: int, income: int) -> void:
+	_show_message("+$%d" % income)
+
+
+func _show_message(text: String) -> void:
+	_message.text = text
+	if _message_tween:
+		_message_tween.kill()
+	_message.modulate.a = 1.0
+	_message_tween = create_tween()
+	_message_tween.tween_interval(1.2)
+	_message_tween.tween_property(_message, "modulate:a", 0.0, 0.5)

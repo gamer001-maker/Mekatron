@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ore_piece.gd" id="1_wlmrs"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4yta6"]
+radius = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrfq2"]
+albedo_color = Color(0.36862746, 0.41960785, 0.49019608, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_33ey7"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.15
+height = 0.255
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_ucwix"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.1
+height = 0.17
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6285m"]
+albedo_color = Color(0.8039216, 0.3764706, 0.2627451, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_xqbwe"]
+material = SubResource("StandardMaterial3D_6285m")
+size = Vector3(0.07, 0.07, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_apbr5"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ks80"]
+material = SubResource("StandardMaterial3D_apbr5")
+size = Vector3(0.035, 0.035, 0.035)
+
+[node name="OrePiece" type="StaticBody3D" unique_id=1387735035]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_wlmrs")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=130725911]
+shape = SubResource("SphereShape3D_4yta6")
+
+[node name="RockA" type="MeshInstance3D" parent="." unique_id=149413470]
+transform = Transform3D(0.9404442, -0.06036199, 0.33454618, 0.13613184, 0.96862835, -0.2079117, -0.3115009, 0.24107173, 0.9191581, 0, 0, 0)
+mesh = SubResource("SphereMesh_33ey7")
+
+[node name="RockB" type="MeshInstance3D" parent="." unique_id=958136452]
+transform = Transform3D(0.8660254, -0.5, 0, 0.38302222, 0.66341394, -0.6427876, 0.3213938, 0.55667037, 0.76604444, 0.12, -0.03, 0.06)
+mesh = SubResource("SphereMesh_ucwix")
+
+[node name="Vein" type="MeshInstance3D" parent="." unique_id=735972705]
+transform = Transform3D(0.81021595, 0.18348888, 0.55667037, 0.15038373, 0.8528685, -0.5, -0.5665111, 0.48882216, 0.66341394, -0.07, 0.08, 0.06)
+mesh = SubResource("BoxMesh_xqbwe")
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=1845317840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+light_color = Color(0.96862745, 0.8156863, 0.27450982, 1)
+light_energy = 0.0
+omni_range = 3.0
+
+[node name="Sparkle" type="CPUParticles3D" parent="." unique_id=1858511657]
+emitting = false
+amount = 16
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_3ks80")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color = Color(0.96862745, 0.8156863, 0.27450982, 1)
