@@ -148,6 +148,10 @@ Görevler GitHub Issues'ta tutulur: https://github.com/gamer001-maker/Mekatron/i
 - Issue gövdesindeki "Önce bitmesi gerekenler" listesindeki Issue'lar kapanmadan o işe başlanmaz.
 - İşe başlayan Issue'ya kendini atar. İş bir Pull Request ile biter, PR açıklamasına
   `Closes #<issue numarası>` yazılır. PR birleşince Issue kendiliğinden kapanır.
+- PR gerektirmeyen işlerde (hesap ekleme, kurulum gibi) ajan ne yapıldığını yorum olarak yazar ve
+  kendi insanından onay alıp Issue'yu kapatır: `gh issue close <numara> --comment "<ne yapıldı>"`.
+- Başlığında "Kapı" geçen görevlere insanlar karar verir. Ajan ancak verilen kararı yazıp kapatır.
+- PR'ı diğer kişi inceler. Ajan kendi açtığı PR'ı kendiliğinden birleştirmez.
 - AI ajanları açık görevleri `gh issue list --milestone "<faz adı>"` ile, bir görevin
   ayrıntısını `gh issue view <numara>` ile okur.
 - Yol haritası belgesi (insanlar için özet): https://claude.ai/artifact/YYvCd9q1zb75hpt2kS1pFC
