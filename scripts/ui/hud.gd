@@ -72,7 +72,7 @@ func _refresh() -> void:
 	_workers.visible = workers > 0
 	_workers.text = tr("UI_WORKERS").format({"count": workers, "wage": workers * GameState.ECONOMY.worker_wage})
 	_debt.visible = GameState.debt > 0
-	_debt.text = tr("UI_DEBT").format({"debt": GameState.debt})
+	_debt.text = tr("UI_DEBT").format({"debt": GameState.debt, "count": ceili(GameState.debt / float(GameState.ECONOMY.worker_wage))})
 
 
 func _set_shown_money(value: float) -> void:

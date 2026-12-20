@@ -18,6 +18,8 @@ var carried: int = 0
 var target: Vector2i = Vector2i(-1, -1)
 var state: State = State.SEARCH
 var delivered: int = 0
+## Ödenmemiş maaşı. Sıfırdan büyükken bu işçi çalışmaz.
+var unpaid: int = 0
 
 var _terrain: DigTerrain
 var _path: Array[Vector3] = []
@@ -40,7 +42,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if GameState.debt > 0:
+	if unpaid > 0:
 		_alert.visible = true
 		return
 	_alert.visible = state == State.STOPPED

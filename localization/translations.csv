@@ -33,6 +33,6 @@ ITEM_SHOVEL_SPEED_1_DESC,"Darbe süresi 0,8 sn'den 0,68 sn'ye iner",Each stroke 
 ITEM_SHOVEL_SPEED_2,Kürek Hız II,Shovel Speed II
 ITEM_SHOVEL_SPEED_2_DESC,"Darbe süresi 0,68 sn'den 0,56 sn'ye iner",Each stroke takes 0.56 s instead of 0.68 s
 UI_WORKERS,"İşçi: {count} · Maaş günde ${wage}","Workers: {count} · Wages ${wage} a day"
-UI_DEBT,"Maaş borcu: ${debt} · İşçiler duruyor","Unpaid wages: ${debt} · Workers have stopped"
+UI_DEBT,"Ödenmemiş maaş: ${debt} · {count} işçi duruyor","Unpaid wages: ${debt} · {count} worker(s) stopped"
 ITEM_WORKER,İşçi,Worker
 ITEM_WORKER_DESC,"Kendi kendine kazar, demiri depoya taşır. Maaşı günde $5","Digs on their own and carries iron to the depot. Wage $5 a day"

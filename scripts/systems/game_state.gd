@@ -23,7 +23,7 @@ var depot_ore: int = 0:
 		depot_ore = maxi(value, 0)
 		EventBus.depot_changed.emit(depot_ore)
 
-## Ödenemeyen maaş. Sıfırdan büyükken işçiler çalışmaz.
+## Ödenemeyen maaşların toplamı (işçilerin alacakları). Alacaklı işçi çalışmaz.
 var debt: int = 0:
 	set(value):
 		debt = maxi(value, 0)
