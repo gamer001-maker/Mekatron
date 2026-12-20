@@ -18,6 +18,7 @@ var _message_tween: Tween
 @onready var _message: Label = $Root/Message
 @onready var _help: Label = $Root/Help
 @onready var _debug: Label = $Root/Debug
+@onready var _rescue: Label = $Root/Rescue
 @onready var _found_sound: AudioStreamPlayer = $FoundSound
 
 
@@ -33,6 +34,8 @@ func _ready() -> void:
 	EventBus.worker_hired.connect(func(_count: int) -> void: _refresh())
 	EventBus.debt_changed.connect(func(_amount: int) -> void: _refresh())
 	EventBus.vehicle_changed.connect(_on_vehicle_changed)
+	EventBus.stuck_changed.connect(func(stuck: bool) -> void: _rescue.visible = stuck)
+	_rescue.visible = false
 	_message.modulate.a = 0.0
 	_refresh()
 
@@ -70,6 +73,7 @@ func _refresh() -> void:
 	_cart.text = "%s: %d / %d" % [tr("UI_CART"), GameState.cart_ore, balance.cart_capacity]
 	_prompt.text = tr(_prompt_key) if _prompt_key else ""
 	_help.text = tr("UI_HELP_DRIVE" if _driving else "UI_HELP")
+	_rescue.text = tr("PROMPT_RESCUE")
 	var workers: int = GameState.owned_count(&"worker")
 	_workers.visible = workers > 0
 	_workers.text = tr("UI_WORKERS").format({"count": workers, "wage": workers * GameState.ECONOMY.worker_wage})

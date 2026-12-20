@@ -23,3 +23,9 @@ extends Resource
 @export var walk_speed: float = 4.5
 @export var jump_velocity: float = 4.2
 @export var step_height: float = 0.3
+
+@export_group("Çukur kurtarma")
+## Oyuncunun zıplayarak çıkabildiği en yüksek duvar (metre). Daha yüksekse çukurda kalmış sayılır.
+@export var rescue_climb: float = 0.5
+## Kenara çıkmak için T tuşunun basılı tutulacağı süre (saniye).
+@export var rescue_hold_time: float = 1.0

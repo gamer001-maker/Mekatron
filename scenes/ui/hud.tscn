@@ -6,17 +6,17 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_row.tscn" id="4_h022r"]
 [ext_resource type="AudioStream" path="res://assets/audio/ore_found.wav" id="5_4jqwt"]
 
-[node name="Hud" type="CanvasLayer" unique_id=37919847]
+[node name="Hud" type="CanvasLayer" unique_id=1228299274]
 script = ExtResource("1_136eg")
 
-[node name="Root" type="Control" parent="." unique_id=1165207454]
+[node name="Root" type="Control" parent="." unique_id=1331870143]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Stats" type="VBoxContainer" parent="Root" unique_id=1441824649]
+[node name="Stats" type="VBoxContainer" parent="Root" unique_id=377351208]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 16.0
@@ -24,49 +24,49 @@ offset_right = 524.0
 offset_bottom = 256.0
 mouse_filter = 2
 
-[node name="Money" type="Label" parent="Root/Stats" unique_id=1878966724]
+[node name="Money" type="Label" parent="Root/Stats" unique_id=860834006]
 layout_mode = 2
 theme_override_font_sizes/font_size = 44
 theme_override_colors/font_color = Color(0.96862745, 0.8156863, 0.27450982, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 
-[node name="Hand" type="Label" parent="Root/Stats" unique_id=1948968444]
+[node name="Hand" type="Label" parent="Root/Stats" unique_id=1653681048]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 
-[node name="Cart" type="Label" parent="Root/Stats" unique_id=166529114]
+[node name="Cart" type="Label" parent="Root/Stats" unique_id=1568882802]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 
-[node name="Day" type="Label" parent="Root/Stats" unique_id=53949381]
+[node name="Day" type="Label" parent="Root/Stats" unique_id=1863786551]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.9529412, 0.8784314, 0.69411767, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 
-[node name="Workers" type="Label" parent="Root/Stats" unique_id=527284519]
+[node name="Workers" type="Label" parent="Root/Stats" unique_id=1629074599]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 
-[node name="Debt" type="Label" parent="Root/Stats" unique_id=234580352]
+[node name="Debt" type="Label" parent="Root/Stats" unique_id=2067623420]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.84313726, 0.5011765, 0.41019607, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 
-[node name="Crosshair" type="ColorRect" parent="Root" unique_id=428963316]
+[node name="Crosshair" type="ColorRect" parent="Root" unique_id=429575852]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -79,7 +79,7 @@ offset_bottom = 3.0
 mouse_filter = 2
 color = Color(0.9529412, 0.8784314, 0.69411767, 1)
 
-[node name="Prompt" type="Label" parent="Root" unique_id=1814422541]
+[node name="Prompt" type="Label" parent="Root" unique_id=1613105272]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -95,7 +95,7 @@ theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="Root" unique_id=577991574]
+[node name="Message" type="Label" parent="Root" unique_id=316264876]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.3
@@ -110,7 +110,22 @@ theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 
-[node name="Help" type="Label" parent="Root" unique_id=386514195]
+[node name="Rescue" type="Label" parent="Root" unique_id=905372525]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.62
+anchor_right = 0.5
+anchor_bottom = 0.62
+offset_left = -450.0
+offset_right = 450.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
+theme_override_constants/outline_size = 8
+horizontal_alignment = 1
+
+[node name="Help" type="Label" parent="Root" unique_id=1392190647]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -126,7 +141,7 @@ theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 
-[node name="Debug" type="Label" parent="Root" unique_id=1112085586]
+[node name="Debug" type="Label" parent="Root" unique_id=1422183624]
 visible = false
 layout_mode = 0
 anchor_left = 1.0
@@ -141,7 +156,7 @@ theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
 theme_override_constants/outline_size = 8
 horizontal_alignment = 2
 
-[node name="ShopPanel" type="Control" parent="Root" unique_id=1283085305 instance=ExtResource("2_oj5la")]
+[node name="ShopPanel" type="Control" parent="Root" unique_id=771362447 instance=ExtResource("2_oj5la")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -149,6 +164,6 @@ anchor_bottom = 1.0
 script = ExtResource("3_gss2c")
 row_scene = ExtResource("4_h022r")
 
-[node name="FoundSound" type="AudioStreamPlayer" parent="." unique_id=1615838754]
+[node name="FoundSound" type="AudioStreamPlayer" parent="." unique_id=303835779]
 stream = ExtResource("5_4jqwt")
 volume_db = -6.0

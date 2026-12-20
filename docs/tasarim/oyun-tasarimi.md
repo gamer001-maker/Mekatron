@@ -163,7 +163,12 @@ Hedef his: "tek kepçede bir avuç toprak değil, koca bir parça". Sorun: arız
 - Bulunan demir kepçenin yanına düşer. Toplamak için el arabası ya da işçiler kullanılır.
 - **Arıza:** Her kepçede küçük bir arıza şansı; ortalama 150 kepçede bir (yaklaşık 15 dakika).
   Arızalı ekskavatör duman çıkarır ve kazmaz. Bakıp **E** ile $25 ödenerek tamir edilir.
-- **Derin çukurdan çıkış:** Mağazada **merdiven** ($10). Bir duvara konur, her yüksekliğe çıkılır.
+- **Çukurda kalma (şimdilik):** Oyuncu 0,25 m'lik basamağı yürüyerek, 0,5 m'ye kadarını zıplayarak çıkar.
+  Kenara bu yollarla ulaşamadığı bir çukurdaysa ekranda "[T] basılı tut, en yakın kenara çık" yazar;
+  T'yi 1 sn basılı tutunca çukurdan çıkabileceği en yakın hücreye konur. Ücretsizdir (Osman, 21 Ara).
+  Ayarlar `data/stage1_balance.tres` içinde (`rescue_climb`, `rescue_hold_time`).
+- **Derin çukurdan çıkış (sonra):** Mağazada **merdiven** ($10). Bir duvara konur, her yüksekliğe çıkılır.
+  Merdiven şimdilik ertelendi.
   El arabası yalnız 0,25 m'lik basamaklardan çıkar; rampayı ekskavatör 3 hücre genişliğinde birkaç
   kepçede açar.
 
