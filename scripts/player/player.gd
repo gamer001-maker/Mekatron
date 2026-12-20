@@ -39,6 +39,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GameState.ui_open:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
 		rotation.y -= motion.relative.x * MOUSE_SENSITIVITY
@@ -70,7 +72,9 @@ func _process(delta: float) -> void:
 
 
 func _move(delta: float) -> void:
-	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input: Vector2 = Vector2.ZERO
+	if not GameState.ui_open:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var speed: float = balance.walk_speed * (balance.cart_speed_factor if cart else 1.0)
 	var wish: Vector3 = (basis * Vector3(input.x, 0.0, input.y)) * speed
 	var flat: Vector3 = Vector3(velocity.x, 0.0, velocity.z).move_toward(wish, ACCELERATION * delta)
@@ -79,7 +83,7 @@ func _move(delta: float) -> void:
 	var was_on_floor: bool = is_on_floor()
 	if not was_on_floor:
 		velocity.y -= GRAVITY * delta
-	elif Input.is_action_just_pressed("jump") and cart == null:
+	elif Input.is_action_just_pressed("jump") and cart == null and not GameState.ui_open:
 		velocity.y = balance.jump_velocity
 	var before: Vector3 = global_position
 	if was_on_floor and velocity.y <= 0.0:
@@ -170,17 +174,23 @@ func release_cart() -> void:
 func _update_dig(delta: float) -> void:
 	if _dig_elapsed >= 0.0:
 		_dig_elapsed += delta
-		if not _dig_hit_done and _dig_elapsed >= balance.dig_impact_time:
+		if not _dig_hit_done and _dig_elapsed >= _impact_time():
 			_dig_hit_done = true
 			_strike()
-		if _dig_elapsed >= balance.dig_time:
+		if _dig_elapsed >= GameState.dig_time:
 			_dig_elapsed = -1.0
-	if _dig_elapsed < 0.0 and cart == null and _has_target and Input.is_action_pressed("dig"):
+	if _dig_elapsed < 0.0 and cart == null and _has_target and not GameState.ui_open \
+			and Input.is_action_pressed("dig"):
 		if _terrain.can_dig(target):
 			_dig_elapsed = 0.0
 			_dig_hit_done = false
 		elif Input.is_action_just_pressed("dig"):
 			EventBus.message_requested.emit("MSG_TOO_DEEP")
+
+
+## Kürek yükseltilince vuruş anı da darbe süresiyle orantılı kısalır.
+func _impact_time() -> float:
+	return balance.dig_impact_time * GameState.dig_time / balance.dig_time
 
 
 func _strike() -> void:
@@ -199,7 +209,7 @@ func _pose_shovel() -> void:
 	var offset: Vector3 = Vector3.ZERO
 	var tilt: float = 0.0
 	if _dig_elapsed >= 0.0:
-		var hit: float = balance.dig_impact_time
+		var hit: float = _impact_time()
 		var raised: Vector3 = Vector3(0.0, 0.16, 0.2)
 		var planted: Vector3 = Vector3(-0.1, -0.12, -0.4)
 		if _dig_elapsed < hit * 0.55:
@@ -211,7 +221,7 @@ func _pose_shovel() -> void:
 			offset = raised.lerp(planted, t)
 			tilt = lerpf(0.45, -0.55, t)
 		else:
-			var t: float = smoothstep(hit, balance.dig_time, _dig_elapsed)
+			var t: float = smoothstep(hit, GameState.dig_time, _dig_elapsed)
 			offset = planted.lerp(Vector3.ZERO, t) + Vector3(0.12, 0.14, 0.0) * sin(t * PI)
 			tilt = lerpf(-0.55, 0.0, t) + 0.4 * sin(t * PI)
 	_shovel.position = SHOVEL_REST + offset

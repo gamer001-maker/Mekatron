@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/depot.gd" id="1_ecihr"]
+[ext_resource type="AudioStream" path="res://assets/audio/ore_drop.wav" id="2_jq7bi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rl6p1"]
+size = Vector3(2.2, 1, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cnkv8"]
+albedo_color = Color(0.6901961, 0.5176471, 0.34509805, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_stx84"]
+material = SubResource("StandardMaterial3D_cnkv8")
+size = Vector3(2.2, 0.9, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tv35"]
+albedo_color = Color(0.55215687, 0.41411766, 0.27607843, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_p72ju"]
+material = SubResource("StandardMaterial3D_3tv35")
+size = Vector3(2.25, 0.07, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2egl8"]
+material = SubResource("StandardMaterial3D_3tv35")
+size = Vector3(2.25, 0.07, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3toto"]
+material = SubResource("StandardMaterial3D_3tv35")
+size = Vector3(2.25, 0.07, 1.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrfq2"]
+albedo_color = Color(0.36862746, 0.41960785, 0.49019608, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_6uj8u"]
+material = SubResource("StandardMaterial3D_xrfq2")
+size = Vector3(1.9, 0.1, 1.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_s0t2k"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.16
+height = 0.272
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_wjceq"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.16
+height = 0.272
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_ebxok"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.16
+height = 0.272
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_jonag"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.16
+height = 0.272
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_ygd2w"]
+material = SubResource("StandardMaterial3D_xrfq2")
+radius = 0.16
+height = 0.272
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bqx2o"]
+size = Vector3(2.4, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qbkeo"]
+albedo_color = Color(0.9529412, 0.8784314, 0.69411767, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_tnbxv"]
+material = SubResource("StandardMaterial3D_qbkeo")
+size = Vector3(0.1, 0.03, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hlqbc"]
+material = SubResource("StandardMaterial3D_qbkeo")
+size = Vector3(2.5, 0.03, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kf3ta"]
+material = SubResource("StandardMaterial3D_qbkeo")
+size = Vector3(0.1, 0.03, 1.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_el44d"]
+material = SubResource("StandardMaterial3D_qbkeo")
+size = Vector3(2.5, 0.03, 0.1)
+
+[node name="Depot" type="StaticBody3D" unique_id=1463596528]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ecihr")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=303458191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_rl6p1")
+
+[node name="Crate" type="MeshInstance3D" parent="." unique_id=650131803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_stx84")
+
+[node name="Plank0" type="MeshInstance3D" parent="." unique_id=1969877440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("BoxMesh_p72ju")
+
+[node name="Plank1" type="MeshInstance3D" parent="." unique_id=996090041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_2egl8")
+
+[node name="Plank2" type="MeshInstance3D" parent="." unique_id=1910291562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_3toto")
+
+[node name="Pile" type="MeshInstance3D" parent="." unique_id=662136011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("BoxMesh_6uj8u")
+
+[node name="Ore0" type="MeshInstance3D" parent="." unique_id=169674345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1, -0.15)
+mesh = SubResource("SphereMesh_s0t2k")
+
+[node name="Ore1" type="MeshInstance3D" parent="." unique_id=237388199]
+transform = Transform3D(0.34202015, 0.60402274, 0.7198463, 0, 0.76604444, -0.6427876, -0.9396926, 0.21984631, 0.26200265, -0.35, 1, 0.05)
+mesh = SubResource("SphereMesh_wjceq")
+
+[node name="Ore2" type="MeshInstance3D" parent="." unique_id=340487891]
+transform = Transform3D(-0.76604444, 0.63302225, 0.11161893, 0, 0.17364822, -0.9848077, -0.64278764, -0.7544065, -0.13302225, 0, 1, -0.15)
+mesh = SubResource("SphereMesh_ebxok")
+
+[node name="Ore3" type="MeshInstance3D" parent="." unique_id=2037363200]
+transform = Transform3D(-0.8660254, -0.43301266, 0.25, 0, -0.50000006, -0.8660254, 0.49999997, -0.75, 0.43301275, 0.35, 1, 0.05)
+mesh = SubResource("SphereMesh_jonag")
+
+[node name="Ore4" type="MeshInstance3D" parent="." unique_id=1325261913]
+transform = Transform3D(0.17364815, -0.33682415, 0.9254165, 0, -0.9396926, -0.3420202, 0.9848077, 0.05939118, -0.16317588, 0.7, 1, -0.15)
+mesh = SubResource("SphereMesh_ygd2w")
+
+[node name="Count" type="Label3D" parent="." unique_id=651754424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+pixel_size = 0.006
+billboard = 1
+modulate = Color(0.96862745, 0.8156863, 0.27450982, 1)
+font_size = 96
+outline_size = 16
+
+[node name="UnloadZone" type="Area3D" parent="." unique_id=1919780286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.9)
+collision_layer = 0
+collision_mask = 8
+
+[node name="Shape" type="CollisionShape3D" parent="UnloadZone" unique_id=1590991268]
+shape = SubResource("BoxShape3D_bqx2o")
+
+[node name="EdgeXA" type="MeshInstance3D" parent="UnloadZone" unique_id=622333239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -0.48, 0)
+mesh = SubResource("BoxMesh_tnbxv")
+
+[node name="EdgeZA" type="MeshInstance3D" parent="UnloadZone" unique_id=417228070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.9)
+mesh = SubResource("BoxMesh_hlqbc")
+
+[node name="EdgeXB" type="MeshInstance3D" parent="UnloadZone" unique_id=1992952070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.48, 0)
+mesh = SubResource("BoxMesh_kf3ta")
+
+[node name="EdgeZB" type="MeshInstance3D" parent="UnloadZone" unique_id=178336986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, 0.9)
+mesh = SubResource("BoxMesh_el44d")
+
+[node name="DropSound" type="AudioStreamPlayer3D" parent="." unique_id=1588009774]
+stream = ExtResource("2_jq7bi")
