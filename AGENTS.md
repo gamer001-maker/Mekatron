@@ -140,7 +140,7 @@ Sıradaki adım ya da soru:
 ## Görev takibi
 
 Görevler GitHub Issues'ta tutulur: https://github.com/gamer001-maker/Mekatron/issues
-İşler kişiye göre bölünmez. Ekip: Mehmet, Osman, Ciro.
+İşler kişiye göre bölünmez. Ekip: Mehmet ve Osman. Ciro, Osman'ın AI ajanıdır.
 
 - Her Issue'nun başlığında yol haritasındaki sıra numarası var: `[20] Kürekle tek hücre kazma`.
   Küçük numaralı görevler önce yapılır.
