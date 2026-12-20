@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Stage1Balance" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/stage1_balance.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+grid_size = 100
+cell_size = 1.0
+dig_step = 0.25
+max_depth = 2.0
+dig_time = 0.8
+dig_impact_time = 0.35
+reach = 3.2
+hand_capacity = 1
+cart_capacity = 10
+cart_speed_factor = 0.6
+walk_speed = 4.5
+jump_velocity = 4.2
+step_height = 0.3

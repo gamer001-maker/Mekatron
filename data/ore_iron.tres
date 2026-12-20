@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OreDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/ore_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name_key = "ORE_IRON"
+price = 1
+shallow_chance = 0.05
+deep_chance = 0.1
+deep_from = 1.0
+guaranteed_at = 20
