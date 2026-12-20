@@ -5,9 +5,11 @@ Kurallar ve mimari için: [AGENTS.md](AGENTS.md).
 
 ## Kurulum
 
-1. [Git](https://git-scm.com/) ve [Git LFS](https://git-lfs.com/) kurulu olsun. Sonra bir kez çalıştır:
+1. [Git](https://git-scm.com/), [Git LFS](https://git-lfs.com/) ve [GitHub CLI](https://cli.github.com/)
+   kurulu olsun. Sonra bir kez çalıştır:
    ```
    git lfs install
+   gh auth login
    ```
 2. Repoyu klonla:
    ```
