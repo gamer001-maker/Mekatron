@@ -10,6 +10,7 @@ var _message_tween: Tween
 @onready var _money: Label = $Root/Stats/Money
 @onready var _hand: Label = $Root/Stats/Hand
 @onready var _cart: Label = $Root/Stats/Cart
+@onready var _day: Label = $Root/Stats/Day
 @onready var _prompt: Label = $Root/Prompt
 @onready var _message: Label = $Root/Message
 @onready var _help: Label = $Root/Help
@@ -25,11 +26,13 @@ func _ready() -> void:
 	EventBus.message_requested.connect(func(key: String) -> void: _show_message(tr(key)))
 	EventBus.ore_sold.connect(_on_ore_sold)
 	EventBus.ore_found.connect(_on_ore_found)
+	EventBus.day_ended.connect(_on_day_ended)
 	_message.modulate.a = 0.0
 	_refresh()
 
 
 func _process(_delta: float) -> void:
+	_day.text = "%s %d  ·  %s" % [tr("UI_DAY"), GameState.day, _clock(GameState.day_time)]
 	if _debug.visible:
 		_debug.text = tr("DEBUG_STATS").format({
 			"time": _clock(GameState.play_time),
@@ -89,11 +92,15 @@ func _on_ore_sold(_count: int, income: int) -> void:
 	_show_message("+$%d" % income)
 
 
-func _show_message(text: String) -> void:
+func _on_day_ended(day: int, income: int) -> void:
+	_show_message(tr("MSG_DAY_END").format({"day": day, "income": income}), 3.0)
+
+
+func _show_message(text: String, duration: float = 1.2) -> void:
 	_message.text = text
 	if _message_tween:
 		_message_tween.kill()
 	_message.modulate.a = 1.0
 	_message_tween = create_tween()
-	_message_tween.tween_interval(1.2)
+	_message_tween.tween_interval(duration)
 	_message_tween.tween_property(_message, "modulate:a", 0.0, 0.5)

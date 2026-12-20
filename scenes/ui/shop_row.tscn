@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/shop_row.gd" id="1_mylub"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3s3t"]
+bg_color = Color(0.264, 0.25678432, 0.24596079, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ShopRow" type="PanelContainer" unique_id=877074534]
+theme_override_styles/panel = SubResource("StyleBoxFlat_y3s3t")
+script = ExtResource("1_mylub")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=269768744]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=904935361]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Text" type="VBoxContainer" parent="Margin/Row" unique_id=1842353995]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Margin/Row/Text" unique_id=1779972062]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9529412, 0.8784314, 0.69411767, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
+theme_override_constants/outline_size = 8
+
+[node name="Description" type="Label" parent="Margin/Row/Text" unique_id=381153856]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
+theme_override_constants/outline_size = 8
+
+[node name="Buy" type="Button" parent="Margin/Row" unique_id=894501300]
+custom_minimum_size = Vector2(190, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 20

@@ -1,8 +1,9 @@
-# Kalıcı oyun durumu (autoload: GameState): para, eldeki ve arabadaki demir.
+# Kalıcı oyun durumu (autoload: GameState): para, demir, gün, depo ve satın alınanlar.
 # Test için kazma ve bulma sayaçlarını da tutar.
 extends Node
 
 const BALANCE: Stage1Balance = preload("res://data/stage1_balance.tres")
+const ECONOMY: EconomyBalance = preload("res://data/economy_balance.tres")
 const IRON: OreDefinition = preload("res://data/ore_iron.tres")
 
 var money: int = 0:
@@ -17,6 +18,21 @@ var cart_ore: int = 0:
 	set(value):
 		cart_ore = clampi(value, 0, BALANCE.cart_capacity)
 		EventBus.cart_changed.emit(cart_ore)
+var depot_ore: int = 0:
+	set(value):
+		depot_ore = maxi(value, 0)
+		EventBus.depot_changed.emit(depot_ore)
+
+## Kaçıncı gün (1'den başlar) ve günün kaçıncı saniyesi.
+var day: int = 1
+var day_time: float = 0.0
+var day_income: int = 0
+## Satın alınan ürünler: ürün kimliği -> adet.
+var owned: Dictionary[StringName, int] = {}
+## Kürek darbe süresi; yükseltmelerle kısalır.
+var dig_time: float = BALANCE.dig_time
+## Bir arayüz paneli açıkken oyuncu yürümez ve kazmaz.
+var ui_open: bool = false
 
 var play_time: float = 0.0
 var dig_count: int = 0
@@ -54,9 +70,29 @@ func sell_cart_all() -> void:
 		_sell(count)
 
 
+func sell_depot_all() -> void:
+	if depot_ore > 0:
+		var count: int = depot_ore
+		depot_ore = 0
+		_sell(count)
+
+
+func owned_count(id: StringName) -> int:
+	return owned.get(id, 0)
+
+
+## Para yetiyorsa düşer ve true döner.
+func try_spend(amount: int) -> bool:
+	if amount > money:
+		return false
+	money -= amount
+	return true
+
+
 func _sell(count: int) -> void:
 	var income: int = count * IRON.price
 	money += income
+	day_income += income
 	if first_sale_time < 0.0:
 		first_sale_time = play_time
 	EventBus.ore_sold.emit(count, income)
