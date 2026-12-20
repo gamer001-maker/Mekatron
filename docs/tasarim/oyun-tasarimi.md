@@ -92,19 +92,78 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 
 Gün döngüsü, yorgunluk, kürek yükseltmesi ve mağaza 2. aşamada gelir.
 
+## Ortak: gün döngüsü, mağaza, depo
+
+- **Oyun günü:** 10 gerçek dakika. Güneş gün boyunca gökte ilerler, gece yoktur.
+  Gün sonunda maaşlar kesilir ve ekranda kısa bir gün özeti çıkar (kazanç, maaş).
+- **Mağaza:** Hurdacı tezgâhının yanında bir pano. Bakıp **E** ile açılır. Liste `data/` altındaki
+  ürün dosyalarından gelir: işçi, kürek yükseltmesi, merdiven, ekskavatör.
+  Para yetmeyen ürün soluk görünür. Ofis aşamasında aynı liste oyun içi bilgisayara taşınır.
+- **Depo:** Tezgâhın yanında bir sandık. İşçiler buldukları demiri buraya getirir. Oyuncu da elindeki
+  demiri **E** ile ya da el arabasını depo alanına iterek boşaltabilir. Depoya bakıp **E** ile içindeki
+  bütün demir satılır. Kapasite sınırı yoktur.
+- **Kürek yükseltmesi (öneri, Mehmet onayı bekliyor):** Kürek 2 m'de kalacağı için derinlik
+  yükseltmesi yok, yalnız hız var. Hız I: $10, darbe süresi 0,8 → 0,68 sn.
+  Hız II: $25, 0,68 → 0,56 sn. Dakika modelinde ekskavatör anı Hız I ile ~42-43 dk,
+  Hız I + II ile ~46-47 dk olur. İkinci seviye 40 dk hedefini uzattığı için Hız II 3. aşamaya da kayabilir.
+
 ## Aşama 2: İlk işçiler
 
-- İşçi fiyatı ve maaşı:
-- İşçinin kazma hızı:
-- Maaş ödenmezse ne olur:
+Hedef his: "artık ben kazmasam da para geliyor". Sorun: maaş.
+
+| Değer | Başlangıç | Not |
+| --- | --- | --- |
+| İlk işçi | $20 | Mağazadan alınır, depo yanında belirir |
+| Her yeni işçide artış | $5 | 2. işçi $25, 3. işçi $30 |
+| İşçinin net hızı | Dakikada ~2 demir | Kazma, yürüme ve depoya taşıma dahil |
+| Maaş | Günde $5 | Gün sonunda otomatik kesilir |
+
+- İşçi kürekle kazar, oyuncuyla aynı kurallar: darbe başına aynı şans tablosu, en fazla 2 m.
+- İşçi kendine yakın, kazılabilir bir hücre seçer, oraya yürür ve kazar. Elinde 3 demir olunca ya da
+  hücre 2 m'ye inince bulduğu demiri depoya taşır. Kendini ya da başka işçiyi çukura hapsedecek
+  hücreyi seçmez: her zaman çıkış basamağı bırakır.
+- Net hızın dakikada ~2 demiri tutması için darbe süresi oyunda ölçülerek ayarlanır (#46).
+- **Maaş ödenmezse:** Para yetmezse kalan borç olarak yazılır, işçiler durur (başlarında "!" çıkar).
+  Borç ödenince devam ederler. İşten ayrılmazlar, para eksiye düşmez.
 
 ## Aşama 3: Makineleşme
 
-- Ekskavatör fiyatı:
-- Bir seferde kaç hücre kazar:
-- Arıza mekaniği:
+Hedef his: "tek kepçede bir avuç toprak değil, koca bir parça". Sorun: arıza.
+
+| Değer | Başlangıç | Not |
+| --- | --- | --- |
+| Ekskavatör | $120 | Hedef: oyunun ~40. dakikasında alınabilmesi |
+| Bir kepçe | 3 × 3 hücre, her biri 0,25 m | Her hücre ayrı bir demir zarı |
+| Kepçe süresi | 6 sn | Zayıf kalırsa 5 sn (fiyat ve 40 dk değişmez) |
+| En fazla derinlik | 6 m | Kürek 2 m'de kalır |
+| Çıkabildiği basamak | 0,5 m | |
+| Arıza | ~150 kepçede bir | Tamiri $25 |
+
+- Oyuncu ekskavatöre **E** ile biner ve iner. Sürerken elle kazamaz.
+- Ekskavatör dakikada ~9 demir çıkarır. Oyuncunun elle kazmasının yerini aldığı için net kazanç
+  dakikada ~6,8 demir: $120'ye, yani 6 işçi parasına, ~4,5 işçi kadar net kazanç.
+- Bulunan demir kepçenin yanına düşer. Toplamak için el arabası ya da işçiler kullanılır.
+- **Arıza:** Her kepçede küçük bir arıza şansı; ortalama 150 kepçede bir (yaklaşık 15 dakika).
+  Arızalı ekskavatör duman çıkarır ve kazmaz. Bakıp **E** ile $25 ödenerek tamir edilir.
+- **Derin çukurdan çıkış:** Mağazada **merdiven** ($10). Bir duvara konur, her yüksekliğe çıkılır.
+  El arabası yalnız 0,25 m'lik basamaklardan çıkar; rampayı ekskavatör 3 hücre genişliğinde birkaç
+  kepçede açar.
+
+### 2-6 m demir şansı
+
+| Hücre derinliği | Darbe başına şans | Korumayla gerçek şans |
+| --- | --- | --- |
+| 2 - 4 m | %12 | ~%13,0 |
+| 4 - 6 m | %14 | ~%14,7 |
+
+Değerli madenler 4. aşamada gelir; 6 m'ye kadar yalnız demir çıkar.
+
+### Şanssızlık koruması
+
+- Sayaç **her kazıcıya ayrıdır**: oyuncu, her işçi, ekskavatör.
+- Ekskavatörde her hücre bir zar sayılır (bir kepçe 9 zar).
 
 ## Ekonomi tablosu
 
-Tüm denge sayıları ayrıca bir tabloda tutulur. Buradaki sayılar oradan kopyalanır,
-oyundaki karşılıkları `data/` klasöründedir.
+Tüm denge sayıları [ekonomi-tablosu.md](ekonomi-tablosu.md) dosyasındadır. Buradaki sayılar
+oradan kopyalanır, oyundaki karşılıkları `data/` klasöründedir.
