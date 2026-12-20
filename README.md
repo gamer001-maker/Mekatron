@@ -13,17 +13,16 @@ Kurallar ve mimari için: [AGENTS.md](AGENTS.md).
    ```
    git clone https://github.com/gamer001-maker/Mekatron.git
    ```
-3. Godot 4'ü kur. **İkiniz de aynı sürümü kullanın.**
-   Godot sürümü: `4.x` (projeyi oluşturan kişi tam sürümü buraya yazacak)
+3. **Godot 4.7.2-stable** kur: [Windows için indir](https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip)
+   ([diğer sistemler](https://github.com/godotengine/godot/releases/tag/4.7.2-stable)).
+   Zip'i aç, içindeki `.exe` dosyasını çalıştır. Standart sürümü kullan, .NET sürümünü değil.
 4. Godot'u açıp repo klasöründeki `project.godot` dosyasını içe aktar.
 
-## Godot projesini ilk kez oluştururken
+## Godot sürümü: 4.7.2-stable
 
-Projeyi oluşturan kişi, Godot'un "Yeni Proje" ekranında:
-- Proje klasörü olarak bu repo klasörünün kökünü seçer.
-- **Version Control Metadata** seçeneğini **None** yapar. Repoda `.gitignore` ve
-  `.gitattributes` zaten hazır, Godot'un bunları değiştirmesine gerek yok.
-- Renderer olarak **Forward+** seçer.
+Ekipteki **herkes tam olarak bu sürümü kullanır.** Projeyi daha yeni bir sürümle (örneğin 4.8) açma:
+Godot proje dosyalarını yeni sürüme çevirebilir ve proje diğerlerinde açılmayabilir.
+Sürüm yükseltmeye birlikte karar verilir, herkes aynı anda geçer ve bu dosya güncellenir.
 
 ## Klasörler
 
