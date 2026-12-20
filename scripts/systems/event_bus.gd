@@ -7,12 +7,17 @@ signal money_changed(amount: int)
 signal hand_changed(count: int)
 signal cart_changed(count: int)
 signal depot_changed(count: int)
-## Bir hücre kazıldı. depth: yeni derinlik (metre), top: hücre tabanının dünya konumu.
-signal cell_dug(cell: Vector2i, depth: float, top: Vector3)
+## Bir hücre kazıldı. depth: yeni derinlik (metre), top: hücre tabanının dünya konumu,
+## digger: kazan (oyuncu ya da işçi; bilinmiyorsa null).
+signal cell_dug(cell: Vector2i, depth: float, top: Vector3, digger: Node)
 signal ore_found(position: Vector3)
 signal ore_sold(count: int, income: int)
 ## Gün bitti. income: o gün satıştan gelen para.
 signal day_ended(day: int, income: int)
+## Gün sonu maaşı kesildi. wages: toplam maaş, debt: ödenemeyen kısım.
+signal wages_charged(day: int, income: int, wages: int, debt: int)
+signal debt_changed(amount: int)
+signal worker_hired(count: int)
 ## Mağaza panelinin açılması istendi.
 signal shop_requested
 signal item_bought(item: ShopItem)

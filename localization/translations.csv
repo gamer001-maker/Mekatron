@@ -20,7 +20,7 @@ MSG_FOUND,Demir buldun!,You found iron!
 MSG_TOO_DEEP,Kürek daha derine inmiyor,The shovel can't dig any deeper
 DEBUG_STATS,Süre {time} | Darbe {digs} | Demir {found} | İlk satış {sale} | FPS {fps},Time {time} | Digs {digs} | Iron {found} | First sale {sale} | FPS {fps}
 UI_DAY,Gün,Day
-MSG_DAY_END,"{day}. gün bitti · Bugünkü kazanç ${income}","Day {day} is over · Today's income ${income}"
+MSG_DAY_END,"{day}. gün bitti · Kazanç ${income} · Maaşlar ${wages}","Day {day} is over · Income ${income} · Wages ${wages}"
 PROMPT_SHOP,[E] Mağaza,[E] Shop
 PROMPT_DEPOT_PUT,[E] Demiri depoya koy,[E] Put iron in the depot
 PROMPT_DEPOT_SELL,[E] Depodaki demirin hepsini sat,[E] Sell all iron in the depot
@@ -32,3 +32,7 @@ ITEM_SHOVEL_SPEED_1,Kürek Hız I,Shovel Speed I
 ITEM_SHOVEL_SPEED_1_DESC,"Darbe süresi 0,8 sn'den 0,68 sn'ye iner",Each stroke takes 0.68 s instead of 0.8 s
 ITEM_SHOVEL_SPEED_2,Kürek Hız II,Shovel Speed II
 ITEM_SHOVEL_SPEED_2_DESC,"Darbe süresi 0,68 sn'den 0,56 sn'ye iner",Each stroke takes 0.56 s instead of 0.68 s
+UI_WORKERS,"İşçi: {count} · Maaş günde ${wage}","Workers: {count} · Wages ${wage} a day"
+UI_DEBT,"Maaş borcu: ${debt} · İşçiler duruyor","Unpaid wages: ${debt} · Workers have stopped"
+ITEM_WORKER,İşçi,Worker
+ITEM_WORKER_DESC,"Kendi kendine kazar, demiri depoya taşır. Maaşı günde $5","Digs on their own and carries iron to the depot. Wage $5 a day"

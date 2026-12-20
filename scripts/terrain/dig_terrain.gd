@@ -49,6 +49,11 @@ func depth_of(cell: Vector2i) -> float:
 	return grid.get_steps(cell) * balance.dig_step
 
 
+## İki komşu hücre arasında yürünebilir mi (en fazla bir darbelik fark).
+func is_step(a: Vector2i, b: Vector2i) -> bool:
+	return absf(depth_of(a) - depth_of(b)) <= balance.dig_step + 0.001
+
+
 func ground_height(world: Vector3) -> float:
 	return global_position.y - depth_of(cell_at(world))
 
@@ -67,7 +72,8 @@ func can_dig(cell: Vector2i) -> bool:
 	return grid.has_cell(cell) and depth_of(cell) + balance.dig_step <= balance.max_depth + 0.001
 
 
-func dig(cell: Vector2i) -> bool:
+## digger: kazan düğüm (oyuncu, işçi). Şanssızlık sayacı kazıcı başına tutulur.
+func dig(cell: Vector2i, digger: Node = null) -> bool:
 	if not can_dig(cell):
 		return false
 	grid.set_steps(cell, grid.get_steps(cell) + 1)
@@ -77,7 +83,7 @@ func dig(cell: Vector2i) -> bool:
 			dirty[(cell + side) / CHUNK_CELLS] = true
 	for key: Vector2i in dirty:
 		_rebuild_chunk(key)
-	EventBus.cell_dug.emit(cell, depth_of(cell), cell_top(cell))
+	EventBus.cell_dug.emit(cell, depth_of(cell), cell_top(cell), digger)
 	return true
 
 

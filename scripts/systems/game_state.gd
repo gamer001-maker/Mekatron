@@ -23,6 +23,12 @@ var depot_ore: int = 0:
 		depot_ore = maxi(value, 0)
 		EventBus.depot_changed.emit(depot_ore)
 
+## Ödenemeyen maaş. Sıfırdan büyükken işçiler çalışmaz.
+var debt: int = 0:
+	set(value):
+		debt = maxi(value, 0)
+		EventBus.debt_changed.emit(debt)
+
 ## Kaçıncı gün (1'den başlar) ve günün kaçıncı saniyesi.
 var day: int = 1
 var day_time: float = 0.0
@@ -41,7 +47,7 @@ var first_sale_time: float = -1.0
 
 
 func _ready() -> void:
-	EventBus.cell_dug.connect(func(_c: Vector2i, _d: float, _t: Vector3) -> void: dig_count += 1)
+	EventBus.cell_dug.connect(func(_c: Vector2i, _d: float, _t: Vector3, _n: Node) -> void: dig_count += 1)
 	EventBus.ore_found.connect(func(_p: Vector3) -> void: found_count += 1)
 
 

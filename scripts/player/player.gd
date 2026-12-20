@@ -32,6 +32,7 @@ var _terrain: DigTerrain
 
 
 func _ready() -> void:
+	add_to_group("player")
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	EventBus.hand_changed.connect(func(count: int) -> void: _hand_ore.visible = count > 0)
 	_hand_ore.visible = false
@@ -194,7 +195,7 @@ func _impact_time() -> float:
 
 
 func _strike() -> void:
-	if not _has_target or not _terrain.dig(target):
+	if not _has_target or not _terrain.dig(target, self):
 		return
 	_dig_sound.pitch_scale = randf_range(0.88, 1.12)
 	_dig_sound.play()
