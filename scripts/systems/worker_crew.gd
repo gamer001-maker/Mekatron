@@ -10,6 +10,9 @@ extends Node3D
 ## Kazı alanına girilen nokta (alanın kenarının hemen dışı).
 @export var gate_marker: Marker3D
 
+## İşçilerin çalıştığı alanın ortası. İşçi alınınca oyuncunun kazdığı yere göre seçilir.
+var work_anchor: Vector2i = Vector2i(-1, -1)
+
 var _terrain: DigTerrain
 var _player: Node3D
 
@@ -29,6 +32,7 @@ func workers() -> Array[Worker]:
 
 
 func hire() -> Worker:
+	work_anchor = _choose_anchor()
 	var worker: Worker = worker_scene.instantiate() as Worker
 	worker.economy = economy
 	worker.crew = self
@@ -36,6 +40,36 @@ func hire() -> Worker:
 	worker.start(depot_point() + Vector3(randf_range(-0.6, 0.6), 0.0, randf_range(-0.6, 0.6)))
 	EventBus.worker_hired.emit(workers().size())
 	return worker
+
+
+## Çalışma alanının yarıçapları (hücre). Önce dar alanda, yer kalmazsa daha geniş alanda arar.
+func search_radii() -> Array[int]:
+	var base: int = economy.worker_zone_radius + workers().size()
+	return [base, base + 4, base + 8, base + 14]
+
+
+## Oyuncunun kazdığı yerlerin derinliğe göre ağırlıklı ortası; hiç kazılmadıysa kapıdan
+## alanın içine doğru bir nokta. Dükkân tarafındaki kenardan uzak tutulur.
+func _choose_anchor() -> Vector2i:
+	var grid: TerrainGrid = _terrain.grid
+	var sum: Vector2 = Vector2.ZERO
+	var weight: float = 0.0
+	for y: int in grid.size:
+		for x: int in grid.size:
+			var depth: float = _terrain.depth_of(Vector2i(x, y))
+			if depth > 0.0:
+				sum += Vector2(x, y) * depth
+				weight += depth
+	var gate: Vector2i = _terrain.cell_at(gate_marker.global_position)
+	var anchor: Vector2 = sum / weight if weight > 0.0 else Vector2(gate.x, gate.y - economy.worker_default_distance)
+	var keep_out: int = economy.worker_edge_buffer + economy.worker_zone_radius
+	return Vector2i(clampi(roundi(anchor.x), keep_out, grid.size - 1 - keep_out),
+		clampi(roundi(anchor.y), keep_out, grid.size - 1 - keep_out))
+
+
+## Dükkân tarafındaki kenara yakın şerit: işçiler buradan geçer ama kazmaz.
+func is_reserved_edge(cell: Vector2i) -> bool:
+	return cell.y >= _terrain.grid.size - economy.worker_edge_buffer
 
 
 func depot_point() -> Vector3:

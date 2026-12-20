@@ -98,43 +98,62 @@ func _search() -> void:
 		_go_deliver()
 		return
 	var start: Vector2i = current_cell() if _in_field() else crew.gate_cell()
-	var parents: Dictionary[Vector2i, Vector2i] = {start: start}
-	var queue: Array[Vector2i] = [start]
-	var head: int = 0
-	while head < queue.size() and head < SEARCH_LIMIT:
-		var cell: Vector2i = queue[head]
-		head += 1
-		var choice: Vector2i = _best_dig_neighbor(cell)
-		if choice.x >= 0:
-			target = choice
-			_walk_cells(_cells_to(parents, cell), _begin_dig)
+	var parents: Dictionary[Vector2i, Vector2i] = _reachable(start)
+	for radius: int in crew.search_radii():
+		var choice: Array[Vector2i] = _best_target(parents, radius)
+		if not choice.is_empty():
+			target = choice[0]
+			_walk_cells(_cells_to(parents, choice[1]), _begin_dig)
 			return
-		for side: Vector2i in SIDES:
-			var next: Vector2i = cell + side
-			if _terrain.grid.has_cell(next) and not parents.has(next) and _terrain.is_step(cell, next):
-				parents[next] = cell
-				queue.append(next)
 	if carried > 0:
 		_go_deliver()
 	else:
 		_stop()
 
 
-## Durduğu hücreden kazılabilecek en derin komşu.
-func _best_dig_neighbor(stand: Vector2i) -> Vector2i:
-	var best: Vector2i = Vector2i(-1, -1)
-	var best_depth: float = -1.0
-	for side: Vector2i in SIDES:
-		var cell: Vector2i = stand + side
-		var depth: float = _terrain.depth_of(cell)
-		if not _terrain.can_dig(cell) or not _keeps_paths(cell):
-			continue
-		if crew.is_taken(cell, self) or crew.near_player(cell):
-			continue
-		if depth > best_depth:
-			best = cell
-			best_depth = depth
+## Başlangıçtan yürüyerek varılabilen hücreler (hücre -> bir önceki hücre).
+func _reachable(start: Vector2i) -> Dictionary[Vector2i, Vector2i]:
+	var parents: Dictionary[Vector2i, Vector2i] = {start: start}
+	var queue: Array[Vector2i] = [start]
+	var head: int = 0
+	while head < queue.size() and head < SEARCH_LIMIT:
+		var cell: Vector2i = queue[head]
+		head += 1
+		for side: Vector2i in SIDES:
+			var next: Vector2i = cell + side
+			if _terrain.grid.has_cell(next) and not parents.has(next) and _terrain.is_step(cell, next):
+				parents[next] = cell
+				queue.append(next)
+	return parents
+
+
+## Çalışma alanında kazılacak hücreyi ve yanında durulacak hücreyi seçer.
+## Önce en sığ hücreler kazılır: alan kat kat iner, tek sıra hendek açılmaz.
+## Aynı derinlikte olanlardan işçiye en yakını seçilir. Bulamazsa boş dizi döner.
+func _best_target(parents: Dictionary[Vector2i, Vector2i], radius: int) -> Array[Vector2i]:
+	var anchor: Vector2i = crew.work_anchor
+	var here: Vector2i = current_cell() if _in_field() else crew.gate_cell()
+	var best: Array[Vector2i] = []
+	var best_score: float = INF
+	for y: int in range(anchor.y - radius, anchor.y + radius + 1):
+		for x: int in range(anchor.x - radius, anchor.x + radius + 1):
+			var cell: Vector2i = Vector2i(x, y)
+			if (cell - anchor).length_squared() > radius * radius or not _can_work_on(cell):
+				continue
+			for side: Vector2i in SIDES:
+				var stand: Vector2i = cell + side
+				if not parents.has(stand):
+					continue
+				var score: float = _terrain.depth_of(cell) * 1000.0 + Vector2(stand - here).length()
+				if score < best_score:
+					best_score = score
+					best = [cell, stand]
 	return best
+
+
+func _can_work_on(cell: Vector2i) -> bool:
+	return _terrain.can_dig(cell) and _keeps_paths(cell) and not crew.is_reserved_edge(cell) \
+		and not crew.is_taken(cell, self) and not crew.near_player(cell)
 
 
 ## Hücrenin hiçbir komşusu ondan yüksekte değilse, onu bir darbe kazmak hiçbir komşuyla

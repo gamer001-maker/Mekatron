@@ -119,15 +119,21 @@ Hedef his: "artık ben kazmasam da para geliyor". Sorun: maaş.
 | Maaş | Günde $5 | Gün sonunda otomatik kesilir |
 
 - İşçi kürekle kazar, oyuncuyla aynı kurallar: darbe başına aynı şans tablosu, en fazla 2 m.
-- İşçi kendine yakın, kazılabilir bir hücre seçer, oraya yürür ve kazar. Elinde 3 demir olunca
-  ya da yakında kazacak yer kalmayınca bulduğu demiri depoya taşır.
+- **Çalışma alanı:** İşçi alınınca çalışma alanı seçilir: oyuncunun kazdığı yerlerin ortası
+  (derinliğe göre ağırlıklı). Oyuncu hiç kazmadıysa kapıdan 12 hücre içeride bir nokta. Alanın
+  yarıçapı 4 + işçi sayısı hücre; orada yer kalmazsa işçiler alanı adım adım genişletir.
+- İşçi alandaki **en sığ** hücreyi kazar (aynı derinlikte olanlardan kendine en yakınını). Böylece
+  alan kat kat iner, tek sıra hendek açılmaz. Dükkân tarafındaki kenarın 4 hücrelik şeridine kazmaz,
+  oradan yalnız geçer.
+- Elinde 3 demir olunca ya da kazacak yer kalmayınca bulduğu demiri depoya taşır.
 - **Kimseyi hapsetmeme kuralı:** İşçi bir hücreyi ancak hiçbir komşusu ondan yüksekte değilse kazar.
   Böylece hiçbir basamak 0,25 m'yi geçmez, çukurlar basamaklı bir kase gibi açılır ve her işçi her
   zaman alandan çıkabilir. Alanın kenarındaki hücreler (dışarısı 0 m sayılır) işçilerce kazılmaz.
 - İşçi oyuncunun durduğu hücreye ve hemen yanına kazmaz. İki işçi aynı hücreyi seçmez.
 - Oyuncu kazarak bir işçinin yolunu keserse işçi "!" gösterir ve 3 saniye sonra depoya döner (geçici).
-- İşçinin darbe süresi 1,7 sn. Otomatik testte 3 işçiyle, 8 dakikada işçi başına dakikada ~1,9 demir
-  ölçüldü (depoya gelen + elde). Kesin ayar #46'da.
+- İşçinin darbe süresi 1,7 sn, yürüme hızı 3,2 m/sn. Otomatik testte 3 işçiyle 8 dakikada işçi
+  başına dakikada ~1,9 demir (alan depoya yakınken) ve ~1,5 demir (alan 40 m uzaktayken) ölçüldü.
+  Uzak kazmak yürüme yüzünden daha az getirir. Kesin ayar #46'da.
 - **Maaş ödenmezse:** Para yetmezse kalan borç olarak yazılır, işçiler durur (başlarında "!" çıkar).
   Borç ödenince devam ederler. İşten ayrılmazlar, para eksiye düşmez.
 

@@ -62,5 +62,5 @@ dakikada 1,5 demire düşerse 47-48 dk olur. Oyunda ölçülüp #46'daki denge t
 | Kazıcı | Brüt | Net | Not |
 | --- | --- | --- | --- |
 | Oyuncu (kürek) | ~3-4 | ~2,3 | Taşıma ve satış dahil |
-| İşçi | ~1,9 (ölçüldü) | ~1,4 | Darbe 1,7 sn, yürüme 2,6 m/sn, elde 3 demir (`data/economy_balance.tres`) |
+| İşçi | ~1,9 yakın / ~1,5 uzak (ölçüldü) | ~1,4 | Darbe 1,7 sn, yürüme 3,2 m/sn, elde 3 demir (`data/economy_balance.tres`) |
 | Ekskavatör | ~9 | ~6,8 | Oyuncunun elle kazmasının yerini alır |
