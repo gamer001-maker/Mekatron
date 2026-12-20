@@ -77,6 +77,9 @@ Yeni bir klasör açmadan önce mevcut yapıya uyup uymadığına bak.
 
 - 3D modeller `.glb` formatında, **1 birim = 1 metre**, Y ekseni yukarı.
 - Dosya adları İngilizce ve `snake_case`: `excavator_small.glb`, `ore_iron.glb`.
+- Modeller sadece 12 renklik paleti kullanır, doku kullanılmaz. Renkler ve kullanımı:
+  `docs/referans/renk-paleti.md`. Bütün modeller tek doku atlasını paylaşır:
+  `assets/textures/palette.png`.
 - AI ile üretilen (Meshy, Tripo, Blender MCP) her model oyuna girmeden önce Blender'da
   ölçeği, pivotu ve renkleri düzeltilir, `docs/referans/` görselleriyle karşılaştırılır.
 - Büyük dosyalar Git LFS ile tutulur (`.gitattributes` hazır). LFS kurulu değilse commit atılmaz.
