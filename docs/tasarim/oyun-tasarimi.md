@@ -151,6 +151,13 @@ Hedef his: "tek kepçede bir avuç toprak değil, koca bir parça". Sorun: arız
 | Arıza | ~150 kepçede bir | Tamiri $25 |
 
 - Oyuncu ekskavatöre **E** ile biner ve iner. Sürerken elle kazamaz.
+- Satın alınan ekskavatör dükkânın soluna gelir. **W/S** ileri-geri, **A/D** döndürür, fare kabinden
+  etrafa baktırır. **Sol tık** dururken bir kepçe başlatır; kepçe bitene kadar sürülmez ve inilmez.
+- Kepçe ekskavatörün 3,3 m önündeki 3 × 3 hücreyi kazar. İçinde işçi ya da yaya oyuncu olan hücre
+  atlanır. İşçiler ekskavatörün altına ve kepçe alanına kazmaz.
+- **Basamak:** Paletlerin bastığı noktalar arasında 0,5 m'den büyük fark olamaz, olursa ekskavatör
+  kenarda durur. Böylece derin çukurun üstünde yarı havada kalmaz ve içine düşmez.
+- İnerken oyuncu ekskavatörün sağına konur; orası 0,5 m'den derinse sırayla sol, arka, ön denenir.
 - Ekskavatör dakikada ~9 demir çıkarır. Oyuncunun elle kazmasının yerini aldığı için net kazanç
   dakikada ~6,8 demir: $120'ye, yani 6 işçi parasına, ~4,5 işçi kadar net kazanç.
 - Bulunan demir kepçenin yanına düşer. Toplamak için el arabası ya da işçiler kullanılır.

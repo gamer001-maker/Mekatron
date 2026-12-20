@@ -104,6 +104,9 @@ func is_taken(cell: Vector2i, asking: Worker) -> bool:
 	for worker: Worker in workers():
 		if worker != asking and (worker.target == cell or worker.current_cell() == cell):
 			return true
+	for excavator: Node in get_tree().get_nodes_in_group("excavators"):
+		if (excavator as Excavator).covers_cell(cell):
+			return true
 	return false
 
 

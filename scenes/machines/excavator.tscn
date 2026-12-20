@@ -1,0 +1,217 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/machines/excavator.gd" id="1_2s6wv"]
+[ext_resource type="Resource" path="res://data/excavator_balance.tres" id="2_cuduf"]
+[ext_resource type="AudioStream" path="res://assets/audio/dig.wav" id="3_0q1mn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_74kto"]
+size = Vector3(2.4, 2.4, 3.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t4k3g"]
+albedo_color = Color(0.2, 0.19215687, 0.18039216, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_xl0bb"]
+material = SubResource("StandardMaterial3D_t4k3g")
+size = Vector3(0.6, 0.7, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ea8uv"]
+material = SubResource("StandardMaterial3D_t4k3g")
+size = Vector3(0.6, 0.7, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oin5p"]
+albedo_color = Color(0.36, 0.3537255, 0.34431374, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_iw6q0"]
+material = SubResource("StandardMaterial3D_oin5p")
+size = Vector3(1.7, 0.35, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_67q2d"]
+albedo_color = Color(0.9098039, 0.63529414, 0.22745098, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_rxj5h"]
+material = SubResource("StandardMaterial3D_67q2d")
+size = Vector3(2.3, 0.5, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ob5gj"]
+albedo_color = Color(0.68235296, 0.4764706, 0.17058824, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_viovx"]
+material = SubResource("StandardMaterial3D_ob5gj")
+size = Vector3(2.2, 0.7, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wbw51"]
+albedo_color = Color(0.8188235, 0.5717647, 0.20470588, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_ldg0k"]
+material = SubResource("StandardMaterial3D_wbw51")
+size = Vector3(0.07, 1.3, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_agkd3"]
+material = SubResource("StandardMaterial3D_wbw51")
+size = Vector3(0.07, 1.3, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1e7cl"]
+material = SubResource("StandardMaterial3D_wbw51")
+size = Vector3(0.07, 1.3, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ut8ij"]
+material = SubResource("StandardMaterial3D_wbw51")
+size = Vector3(0.07, 1.3, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o0eku"]
+material = SubResource("StandardMaterial3D_67q2d")
+size = Vector3(1, 1.3, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hqlms"]
+material = SubResource("StandardMaterial3D_t4k3g")
+size = Vector3(1, 0.1, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kgpmw"]
+albedo_color = Color(0.32, 0.31333333, 0.30333334, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_qcjgh"]
+material = SubResource("StandardMaterial3D_kgpmw")
+size = Vector3(0.9, 0.3, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0p15"]
+material = SubResource("StandardMaterial3D_t4k3g")
+size = Vector3(1.1, 0.08, 1.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_auqa1"]
+material = SubResource("StandardMaterial3D_wbw51")
+size = Vector3(0.3, 0.3, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uqq30"]
+material = SubResource("StandardMaterial3D_wbw51")
+size = Vector3(0.24, 1.6, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4q3i4"]
+albedo_color = Color(0.4282353, 0.4227451, 0.40627453, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_dv2ow"]
+material = SubResource("StandardMaterial3D_4q3i4")
+size = Vector3(0.9, 0.5, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1lpk"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_wnu82"]
+material = SubResource("StandardMaterial3D_b1lpk")
+size = Vector3(0.12, 0.12, 0.12)
+
+[node name="Excavator" type="AnimatableBody3D" unique_id=757386628]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_2s6wv")
+settings = ExtResource("2_cuduf")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1102859376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_74kto")
+
+[node name="Body" type="Node3D" parent="." unique_id=1179587517]
+
+[node name="TrackL" type="MeshInstance3D" parent="Body" unique_id=1296811489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.35, 0)
+mesh = SubResource("BoxMesh_xl0bb")
+
+[node name="TrackR" type="MeshInstance3D" parent="Body" unique_id=322441555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.35, 0)
+mesh = SubResource("BoxMesh_ea8uv")
+
+[node name="Base" type="MeshInstance3D" parent="Body" unique_id=833911319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("BoxMesh_iw6q0")
+
+[node name="Deck" type="MeshInstance3D" parent="Body" unique_id=187947733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.15)
+mesh = SubResource("BoxMesh_rxj5h")
+
+[node name="Counterweight" type="MeshInstance3D" parent="Body" unique_id=838467364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 1.35)
+mesh = SubResource("BoxMesh_viovx")
+
+[node name="Pillar10" type="MeshInstance3D" parent="Body" unique_id=301523378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 2.15, -0.48)
+mesh = SubResource("BoxMesh_ldg0k")
+
+[node name="Pillar11" type="MeshInstance3D" parent="Body" unique_id=1388272957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 2.15, 0.68)
+mesh = SubResource("BoxMesh_agkd3")
+
+[node name="Pillar00" type="MeshInstance3D" parent="Body" unique_id=2005091791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 2.15, -0.48)
+mesh = SubResource("BoxMesh_1e7cl")
+
+[node name="Pillar01" type="MeshInstance3D" parent="Body" unique_id=1435450026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 2.15, 0.68)
+mesh = SubResource("BoxMesh_ut8ij")
+
+[node name="CabBack" type="MeshInstance3D" parent="Body" unique_id=19545512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 2.15, 0.7)
+mesh = SubResource("BoxMesh_o0eku")
+
+[node name="CabFloor" type="MeshInstance3D" parent="Body" unique_id=173749950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.55, 0.1)
+mesh = SubResource("BoxMesh_hqlms")
+
+[node name="Dash" type="MeshInstance3D" parent="Body" unique_id=456983229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.75, -0.45)
+mesh = SubResource("BoxMesh_qcjgh")
+
+[node name="Roof" type="MeshInstance3D" parent="Body" unique_id=748617061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 2.84, 0.1)
+mesh = SubResource("BoxMesh_b0p15")
+
+[node name="Head" type="Node3D" parent="." unique_id=1918490804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 2.35, 0.15)
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=1061491715]
+
+[node name="Arm" type="Node3D" parent="." unique_id=791581274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.55, -0.9)
+
+[node name="Boom" type="MeshInstance3D" parent="Arm" unique_id=255957382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -1.1)
+mesh = SubResource("BoxMesh_auqa1")
+
+[node name="Stick" type="Node3D" parent="Arm" unique_id=1683022694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -2.1)
+
+[node name="StickBar" type="MeshInstance3D" parent="Arm/Stick" unique_id=434454109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("BoxMesh_uqq30")
+
+[node name="Bucket" type="MeshInstance3D" parent="Arm/Stick" unique_id=1461531085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.55, -0.15)
+mesh = SubResource("BoxMesh_dv2ow")
+
+[node name="DropPoint" type="Marker3D" parent="." unique_id=678999539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.3)
+
+[node name="Dirt" type="CPUParticles3D" parent="." unique_id=467132124]
+emitting = false
+amount = 40
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_wnu82")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 2.25
+initial_velocity_max = 4.5
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color = Color(0.6039216, 0.41960785, 0.2627451, 1)
+
+[node name="DigSound" type="AudioStreamPlayer3D" parent="." unique_id=2725093]
+stream = ExtResource("3_0q1mn")
+volume_db = 2.0

@@ -13,6 +13,8 @@ const SHOVEL_REST: Vector3 = Vector3(0.36, -0.4, -0.55)
 @export var balance: Stage1Balance
 
 var cart: Wheelbarrow = null
+## Bindiği araç (ekskavatör). Binmişken oyuncu gizlenir ve hareket etmez.
+var vehicle: Node3D = null
 var target: Vector2i = Vector2i(-1, -1)
 var _has_target: bool = false
 var _looked_at: Node = null
@@ -159,6 +161,37 @@ func _interact() -> void:
 		release_cart()
 	elif is_instance_valid(_looked_at):
 		_looked_at.call("interact", self)
+
+
+func enter_vehicle(new_vehicle: Node3D) -> void:
+	if cart:
+		release_cart()
+	vehicle = new_vehicle
+	_dig_elapsed = -1.0
+	velocity = Vector3.ZERO
+	_highlight.hide()
+	_set_active(false)
+	_last_prompt = ""
+	EventBus.prompt_changed.emit("")
+
+
+func exit_vehicle(at: Vector3, yaw: float) -> void:
+	vehicle = null
+	global_position = at
+	rotation.y = yaw
+	_head.rotation.x = 0.0
+	velocity = Vector3.ZERO
+	_set_active(true)
+	reset_physics_interpolation()
+	_camera.current = true
+
+
+func _set_active(active: bool) -> void:
+	visible = active
+	$Shape.disabled = not active
+	set_physics_process(active)
+	set_process(active)
+	set_process_unhandled_input(active)
 
 
 func hold_cart(new_cart: Wheelbarrow) -> void:

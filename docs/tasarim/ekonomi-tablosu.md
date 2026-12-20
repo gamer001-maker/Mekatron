@@ -29,8 +29,8 @@ dakikada 1,5 demire düşerse 47-48 dk olur. Oyunda ölçülüp #46'daki denge t
 | --- | --- | --- | --- | --- |
 | 0 - 1 m | %5 | ~%7,7 | Kürek, işçi, ekskavatör | `data/ore_iron.tres` |
 | 1 - 2 m | %10 | ~%11,4 | Kürek, işçi, ekskavatör | `data/ore_iron.tres` |
-| 2 - 4 m | %12 | ~%13,0 | Ekskavatör | henüz yok |
-| 4 - 6 m | %14 | ~%14,7 | Ekskavatör | henüz yok |
+| 2 - 4 m | %12 | ~%13,0 | Ekskavatör | `data/ore_iron.tres` |
+| 4 - 6 m | %14 | ~%14,7 | Ekskavatör | `data/ore_iron.tres` |
 
 Şanssızlık koruması: kazıcı başına ayrı sayaç, en geç 20. zarda kesin demir.
 
@@ -54,7 +54,7 @@ dakikada 1,5 demire düşerse 47-48 dk olur. Oyunda ölçülüp #46'daki denge t
 | İşçi | $20 | Her yenisinde +$5, en fazla 10 | `data/shop/worker.tres` |
 | İşçi maaşı | $5 / gün | Gün = 10 dk | `data/economy_balance.tres` |
 | Merdiven | $10 | Tek | henüz yok |
-| Ekskavatör | $120 | Tek | henüz yok |
+| Ekskavatör | $120 | Tek | `data/shop/excavator.tres`, kepçe ve sürüş `data/excavator_balance.tres` |
 | Ekskavatör tamiri | $25 | ~150 kepçede bir | henüz yok |
 
 ## Üretim hızları (dakikada demir)

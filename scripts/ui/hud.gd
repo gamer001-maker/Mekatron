@@ -4,6 +4,7 @@ extends CanvasLayer
 
 var _shown_money: float = 0.0
 var _prompt_key: String = ""
+var _driving: bool = false
 var _money_tween: Tween
 var _message_tween: Tween
 
@@ -31,6 +32,7 @@ func _ready() -> void:
 	EventBus.wages_charged.connect(_on_wages_charged)
 	EventBus.worker_hired.connect(func(_count: int) -> void: _refresh())
 	EventBus.debt_changed.connect(func(_amount: int) -> void: _refresh())
+	EventBus.vehicle_changed.connect(_on_vehicle_changed)
 	_message.modulate.a = 0.0
 	_refresh()
 
@@ -67,7 +69,7 @@ func _refresh() -> void:
 	_hand.text = "%s: %d / %d" % [tr("UI_HAND"), GameState.hand_ore, balance.hand_capacity]
 	_cart.text = "%s: %d / %d" % [tr("UI_CART"), GameState.cart_ore, balance.cart_capacity]
 	_prompt.text = tr(_prompt_key) if _prompt_key else ""
-	_help.text = tr("UI_HELP")
+	_help.text = tr("UI_HELP_DRIVE" if _driving else "UI_HELP")
 	var workers: int = GameState.owned_count(&"worker")
 	_workers.visible = workers > 0
 	_workers.text = tr("UI_WORKERS").format({"count": workers, "wage": workers * GameState.ECONOMY.worker_wage})
@@ -99,6 +101,11 @@ func _on_ore_found(_position: Vector3) -> void:
 
 func _on_ore_sold(_count: int, income: int) -> void:
 	_show_message("+$%d" % income)
+
+
+func _on_vehicle_changed(driving: bool) -> void:
+	_driving = driving
+	_refresh()
 
 
 func _on_wages_charged(day: int, income: int, wages: int, _debt_left: int) -> void:

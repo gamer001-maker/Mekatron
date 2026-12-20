@@ -18,6 +18,8 @@ signal day_ended(day: int, income: int)
 signal wages_charged(day: int, income: int, wages: int, debt: int)
 signal debt_changed(amount: int)
 signal worker_hired(count: int)
+## Oyuncu bir araca bindi (true) ya da indi (false).
+signal vehicle_changed(driving: bool)
 ## Mağaza panelinin açılması istendi.
 signal shop_requested
 signal item_bought(item: ShopItem)
