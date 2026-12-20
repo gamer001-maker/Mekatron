@@ -134,8 +134,10 @@ Hedef his: "artık ben kazmasam da para geliyor". Sorun: maaş.
 - İşçinin darbe süresi 1,7 sn, yürüme hızı 3,2 m/sn. Otomatik testte 3 işçiyle 8 dakikada işçi
   başına dakikada ~1,9 demir (alan depoya yakınken) ve ~1,5 demir (alan 40 m uzaktayken) ölçüldü.
   Uzak kazmak yürüme yüzünden daha az getirir. Kesin ayar #46'da.
-- **Maaş ödenmezse:** Para yetmezse kalan borç olarak yazılır, işçiler durur (başlarında "!" çıkar).
-  Borç ödenince devam ederler. İşten ayrılmazlar, para eksiye düşmez.
+- **Maaş ödenmezse:** Maaşlar işçi işçi ödenir, önce en eski işçiye. Parası ödenen işçi çalışmaya
+  devam eder; parası yetmeyen işçi alacaklı kalır ve durur (başında "!" çıkar). Para gelince alacaklı
+  işçiler sırayla ödenir ve işe döner. Bir işçiye maaşının bir kısmı ödenmez, para cepte kalır.
+  İşten ayrılmazlar, para eksiye düşmez. (Osman, 21 Ara: 8 $ ve 2 işçiyle ikisinin de durması yanlıştı.)
 
 ## Aşama 3: Makineleşme
 
