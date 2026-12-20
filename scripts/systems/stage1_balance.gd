@@ -15,7 +15,7 @@ extends Resource
 @export var reach: float = 3.2
 
 @export_group("Taşıma")
-@export var hand_capacity: int = 1
+@export var hand_capacity: int = 3
 @export var cart_capacity: int = 10
 @export var cart_speed_factor: float = 0.6
 

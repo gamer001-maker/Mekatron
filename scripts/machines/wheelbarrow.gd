@@ -36,17 +36,19 @@ func _physics_process(delta: float) -> void:
 
 
 func get_prompt() -> String:
-	if GameState.hand_ore > 0:
-		return "PROMPT_CART_FULL" if GameState.is_cart_full() else "PROMPT_PUT"
-	return "PROMPT_HOLD"
+	if GameState.is_cart_full():
+		return "PROMPT_CART_FULL"
+	return "PROMPT_PUT" if GameState.hand_ore > 0 else "PROMPT_HOLD"
 
 
 func interact(player: Player) -> void:
-	if GameState.hand_ore == 0:
+	# Araba doluysa eldeki demirle de tutulabilir, yoksa satışa götürülemez.
+	if GameState.hand_ore == 0 or GameState.is_cart_full():
 		player.hold_cart(self)
-	elif not GameState.is_cart_full():
-		GameState.hand_ore -= 1
-		GameState.cart_ore += 1
+	else:
+		var count: int = mini(GameState.hand_ore, balance.cart_capacity - GameState.cart_ore)
+		GameState.hand_ore -= count
+		GameState.cart_ore += count
 		_drop_sound.play()
 
 

@@ -48,6 +48,7 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 
 - **Şanssızlık koruması:** Arka arkaya 19 darbede demir çıkmazsa 20. darbede kesin çıkar.
   Sayaç her demir bulunduğunda sıfırlanır.
+  Bu koruma ortalama şansı yükseltir: yüzeyde yaklaşık %7,7, derinde yaklaşık %11,4. Böyle kalacak.
 - Hedef tempo: dakikada yaklaşık 40 darbeyle yüzeyde dakikada 2, 1 metreden sonra dakikada 4 demir.
 - Bulunan demir, kazılan hücrenin üstünde küçük bir parça olarak fırlar. Kısa bir parlama ve
   "buldum" sesi olur.
@@ -61,8 +62,9 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 
 ### Taşıma: el arabası
 
-- Oyuncu elinde en fazla **1 demir** taşıyabilir. Yerdeki demire bakıp **E** ile alır.
-- Elindeki demiri el arabasına bakıp **E** ile içine atar. Demir arabada görünür.
+- Oyuncu elinde en fazla **3 demir** taşıyabilir. Yerdeki demire bakıp **E** ile alır.
+- Elindeki demirlerin hepsini el arabasına bakıp **E** ile içine atar. Demir arabada görünür.
+- Araba doluysa **E**, elde demir olsa da arabayı tutar.
 - El arabası kapasitesi: **10 demir**.
 - El arabasını itmek için kollarına bakıp **E** ile tutar. İterken yürüme hızı **%60**'a düşer ve
   kazamaz. Tekrar **E** ile bırakır.

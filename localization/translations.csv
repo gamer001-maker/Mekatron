@@ -11,7 +11,7 @@ UI_HELP,WASD: yürü   Boşluk: zıpla   Sol tık: kaz   E: al / koy / tut   L: 
 PROMPT_TAKE,[E] Demiri al,[E] Take iron
 PROMPT_HAND_FULL,Elin dolu. Demiri arabaya koy.,Your hands are full. Put the iron in the cart.
 PROMPT_PUT,[E] Arabaya koy,[E] Put in wheelbarrow
-PROMPT_CART_FULL,Araba dolu. Tezgâha götür.,The cart is full. Take it to the stall.
+PROMPT_CART_FULL,[E] Araba dolu: tut ve tezgâha götür,[E] Cart is full: take it to the stall
 PROMPT_HOLD,[E] Arabayı tut,[E] Hold wheelbarrow
 PROMPT_RELEASE,[E] Arabayı bırak,[E] Let go
 PROMPT_SELL,[E] Demiri sat,[E] Sell iron
