@@ -63,6 +63,11 @@ Yeni bir klasör açmadan önce mevcut yapıya uyup uymadığına bak.
   Ortak olaylar `scripts/systems/event_bus.gd` (autoload) üzerinden yayılır.
 - Kalıcı oyun durumu (para, envanter, sahip olunan makineler) tek bir yerde,
   `GameState` autoload'unda tutulur.
+- Kapanınca kaybolmaması gereken her yeni durum kayda eklenir: ortak değerler `GameState`'in,
+  sahnedeki şeyler kendi düğümünün `save_state()` / `load_state()` fonksiyonlarına
+  (bkz. `scripts/systems/save_system.gd`). Eski kayıtlar açılsın diye yeni alan `data.get("ad", varsayılan)`
+  ile okunur.
+- Oyunu test için komut satırından açarken `-- --no-save` ekle, yoksa insanın kaydının üstüne yazılır.
 
 ## Sahne kuralları
 

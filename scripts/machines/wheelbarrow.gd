@@ -24,6 +24,7 @@ var _last_position: Vector3
 
 
 func _ready() -> void:
+	add_to_group(SaveSystem.GROUP)
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	EventBus.cart_changed.connect(_show_load)
 	_show_load(GameState.cart_ore)
@@ -37,6 +38,17 @@ func _physics_process(delta: float) -> void:
 	if _leaving and _flat_distance(_leaving.global_position, global_position) > 1.3:
 		_leaving.remove_collision_exception_with(self)
 		_leaving = null
+
+
+func save_state() -> Dictionary:
+	return {"position": SaveSystem.pack_vector(global_position), "yaw": rotation.y}
+
+
+func load_state(data: Dictionary) -> void:
+	global_position = SaveSystem.unpack_vector(data["position"])
+	rotation.y = data["yaw"]
+	_last_position = global_position
+	reset_physics_interpolation()
 
 
 ## Araba yalnız itilirken ses çıkarır; hızlandıkça ses yükselir.

@@ -12,6 +12,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	add_to_group(SaveSystem.GROUP)
 	_rng.randomize()
 	EventBus.cell_dug.connect(_on_cell_dug)
 
@@ -33,6 +34,38 @@ func misses_of(digger: Node) -> int:
 
 func set_misses(digger: Node, value: int) -> void:
 	_misses[_id(digger)] = value
+
+
+## Yerdeki demirleri ve her kazıcının şanssızlık sayacını kaydeder.
+func save_state() -> Dictionary:
+	var pieces: Array[Array] = []
+	for node: Node in get_children():
+		if node is OrePiece and not node.is_queued_for_deletion():
+			pieces.append(SaveSystem.pack_vector((node as OrePiece).global_position))
+	return {
+		"pieces": pieces,
+		"misses": _diggers().map(func(digger: Node) -> int: return misses_of(digger)),
+	}
+
+
+func load_state(data: Dictionary) -> void:
+	for saved: Array in data["pieces"]:
+		var piece: OrePiece = ore_scene.instantiate() as OrePiece
+		add_child(piece)
+		piece.global_position = SaveSystem.unpack_vector(saved)
+		piece.reset_physics_interpolation()
+	var diggers: Array[Node] = _diggers()
+	var misses: Array = data["misses"]
+	for i: int in mini(diggers.size(), misses.size()):
+		set_misses(diggers[i], int(misses[i]))
+
+
+## Bütün kazıcılar, hep aynı sırayla: oyuncu, işçiler, ekskavatörler.
+func _diggers() -> Array[Node]:
+	var list: Array[Node] = []
+	for group: StringName in [&"player", &"workers", &"excavators"]:
+		list.append_array(get_tree().get_nodes_in_group(group))
+	return list
 
 
 func _on_cell_dug(_cell: Vector2i, depth: float, top: Vector3, digger: Node) -> void:

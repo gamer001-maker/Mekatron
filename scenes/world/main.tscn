@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_i503u"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="31_1r4dh"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_day.ogg" id="snd_ambience"]
+[ext_resource type="Script" path="res://scripts/systems/save_system.gd" id="save_system"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmxqb"]
 sky_top_color = Color(0.3647059, 0.5647059, 0.68235296, 1)
@@ -2433,6 +2434,9 @@ light_color = Color(0.9764706, 0.93921566, 0.84705883, 1)
 light_energy = 0.85
 shadow_enabled = true
 directional_shadow_max_distance = 60.0
+
+[node name="SaveSystem" type="Node" parent="." unique_id=1204417771]
+script = ExtResource("save_system")
 
 [node name="Terrain" type="Node3D" parent="." unique_id=1324134480 groups=["terrain"]]
 script = ExtResource("1_exqdm")

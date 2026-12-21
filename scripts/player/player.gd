@@ -39,10 +39,31 @@ var _terrain: DigTerrain
 
 func _ready() -> void:
 	add_to_group("player")
+	add_to_group(SaveSystem.GROUP)
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	EventBus.hand_changed.connect(func(count: int) -> void: _hand_ore.visible = count > 0)
 	_hand_ore.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func save_state() -> Dictionary:
+	return {
+		"position": SaveSystem.pack_vector(global_position),
+		"yaw": rotation.y, "pitch": _head.rotation.x,
+		# Bindiği ekskavatörün sırası; yayaysa -1.
+		"vehicle": get_tree().get_nodes_in_group("excavators").find(vehicle),
+	}
+
+
+func load_state(data: Dictionary) -> void:
+	global_position = SaveSystem.unpack_vector(data["position"])
+	rotation.y = data["yaw"]
+	_head.rotation.x = data["pitch"]
+	reset_physics_interpolation()
+	var excavators: Array[Node] = get_tree().get_nodes_in_group("excavators")
+	var index: int = int(data["vehicle"])
+	if index >= 0 and index < excavators.size():
+		excavators[index].call("interact", self)
 
 
 func _unhandled_input(event: InputEvent) -> void:

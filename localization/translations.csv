@@ -44,3 +44,6 @@ MSG_EXCAVATOR_ARRIVED,Ekskavatör geldi! Dükkânın solunda,The excavator has a
 MSG_EXCAVATOR_TOO_DEEP,Kepçe buradan daha derine inmiyor,The bucket can't dig any deeper here
 PROMPT_RESCUE,"Çukurdan çıkamıyorsun: [T] basılı tut, en yakın kenara çık","You can't climb out: hold [T] to go to the nearest edge"
 MSG_RESCUED,Çukurdan çıktın,You climbed out of the pit
+MSG_LOADED,Kaldığın yerden devam ediyorsun,Welcome back! Your game was loaded
+MSG_SAVE_FAILED,Oyun kaydedilemedi!,The game could not be saved!
+MSG_NEW_GAME_HOLD,Yeni oyun için F9'a basılı tut (kaydın silinir),Hold F9 for a new game (your save will be erased)
