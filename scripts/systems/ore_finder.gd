@@ -18,7 +18,7 @@ func _ready() -> void:
 
 ## Zar atar. Aynı kazıcı (guaranteed_at - 1) kez boş geçtiyse kesin true döner.
 func roll(depth: float, digger_id: int = 0) -> bool:
-	var chance: float = ore.deep_chance if depth > ore.deep_from + 0.001 else ore.shallow_chance
+	var chance: float = ore.chance_at(depth)
 	var misses: int = _misses.get(digger_id, 0)
 	if misses >= ore.guaranteed_at - 1 or _rng.randf() < chance:
 		_misses[digger_id] = 0
@@ -40,8 +40,12 @@ func _on_cell_dug(_cell: Vector2i, depth: float, top: Vector3, digger: Node) -> 
 		return
 	var piece: OrePiece = ore_scene.instantiate() as OrePiece
 	add_child(piece)
-	piece.pop_out(top, Vector3(_rng.randf_range(-0.25, 0.25), 0.0, _rng.randf_range(-0.25, 0.25)))
-	EventBus.ore_found.emit(top)
+	# Ekskavatör gibi kazıcılar demiri kendi bıraktığı yere düşürür.
+	var at: Vector3 = top
+	if is_instance_valid(digger) and digger.has_method("ore_drop_point"):
+		at = digger.call("ore_drop_point")
+	piece.pop_out(at, Vector3(_rng.randf_range(-0.25, 0.25), 0.0, _rng.randf_range(-0.25, 0.25)))
+	EventBus.ore_found.emit(at)
 	# İşçi kendi bulduğu demiri kendisi toplar.
 	if is_instance_valid(digger) and digger.has_method("claim_ore"):
 		digger.call("claim_ore", piece)

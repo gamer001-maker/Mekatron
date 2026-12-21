@@ -68,13 +68,16 @@ func cell_top(cell: Vector2i) -> Vector3:
 	))
 
 
-func can_dig(cell: Vector2i) -> bool:
-	return grid.has_cell(cell) and depth_of(cell) + balance.dig_step <= balance.max_depth + 0.001
+## limit: en fazla derinlik; verilmezse kürek sınırı (balance.max_depth).
+func can_dig(cell: Vector2i, limit: float = -1.0) -> bool:
+	if limit < 0.0:
+		limit = balance.max_depth
+	return grid.has_cell(cell) and depth_of(cell) + balance.dig_step <= limit + 0.001
 
 
-## digger: kazan düğüm (oyuncu, işçi). Şanssızlık sayacı kazıcı başına tutulur.
-func dig(cell: Vector2i, digger: Node = null) -> bool:
-	if not can_dig(cell):
+## digger: kazan düğüm (oyuncu, işçi, ekskavatör). Şanssızlık sayacı kazıcı başına tutulur.
+func dig(cell: Vector2i, digger: Node = null, limit: float = -1.0) -> bool:
+	if not can_dig(cell, limit):
 		return false
 	grid.set_steps(cell, grid.get_steps(cell) + 1)
 	var dirty: Dictionary[Vector2i, bool] = {cell / CHUNK_CELLS: true}

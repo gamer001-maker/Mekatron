@@ -20,7 +20,6 @@ var _last_search_frame: int = -1
 
 func _ready() -> void:
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
-	_player = get_tree().get_first_node_in_group("player") as Node3D
 	EventBus.item_bought.connect(_on_item_bought)
 
 
@@ -115,11 +114,17 @@ func is_taken(cell: Vector2i, asking: Worker) -> bool:
 	for worker: Worker in workers():
 		if worker != asking and (worker.target == cell or worker.current_cell() == cell):
 			return true
+	for excavator: Node in get_tree().get_nodes_in_group("excavators"):
+		if (excavator as Excavator).covers_cell(cell):
+			return true
 	return false
 
 
 ## Oyuncunun durduğu hücreye ya da hemen yanına işçi kazmaz.
 func near_player(cell: Vector2i) -> bool:
+	# Oyuncu bu düğümden sonra hazırlandığı için burada aranır.
+	if _player == null:
+		_player = get_tree().get_first_node_in_group("player") as Node3D
 	if _player == null:
 		return false
 	var player_cell: Vector2i = _terrain.cell_at(_player.global_position)

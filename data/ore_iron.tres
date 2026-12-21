@@ -10,3 +10,7 @@ shallow_chance = 0.05
 deep_chance = 0.1
 deep_from = 1.0
 guaranteed_at = 20
+very_deep_chance = 0.12
+very_deep_from = 2.0
+deepest_chance = 0.14
+deepest_from = 4.0

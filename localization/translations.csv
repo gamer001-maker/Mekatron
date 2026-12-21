@@ -36,3 +36,11 @@ UI_WORKERS,"İşçi: {count} · Maaş günde ${wage}","Workers: {count} · Wages
 UI_DEBT,"Ödenmemiş maaş: ${debt} · {count} işçi duruyor","Unpaid wages: ${debt} · {count} worker(s) stopped"
 ITEM_WORKER,İşçi,Worker
 ITEM_WORKER_DESC,"Kendi kendine kazar, demiri depoya taşır. Maaşı günde $5","Digs on their own and carries iron to the depot. Wage $5 a day"
+ITEM_EXCAVATOR,Ekskavatör,Excavator
+ITEM_EXCAVATOR_DESC,"Tek kepçede 3×3 hücre kazar, 6 m'ye iner. Dükkânın soluna gelir","Digs 3×3 cells in one scoop, down to 6 m. Delivered left of the shop"
+PROMPT_EXCAVATOR_ENTER,[E] Ekskavatöre bin,[E] Get in the excavator
+UI_HELP_DRIVE,W/S: ileri / geri   A/D: dön   Sol tık: kepçe   E: in   Fare: etrafa bak,W/S: forward / back   A/D: turn   Left click: scoop   E: get out   Mouse: look around
+MSG_EXCAVATOR_ARRIVED,Ekskavatör geldi! Dükkânın solunda,The excavator has arrived! It's left of the shop
+MSG_EXCAVATOR_TOO_DEEP,Kepçe buradan daha derine inmiyor,The bucket can't dig any deeper here
+PROMPT_RESCUE,"Çukurdan çıkamıyorsun: [T] basılı tut, en yakın kenara çık","You can't climb out: hold [T] to go to the nearest edge"
+MSG_RESCUED,Çukurdan çıktın,You climbed out of the pit
