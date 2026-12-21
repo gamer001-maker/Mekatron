@@ -25,6 +25,11 @@ func get_steps(cell: Vector2i) -> int:
 	return _steps[cell.y * size + cell.x] if has_cell(cell) else 0
 
 
+## Bütün hücrelerin darbe sayıları (y * size + x sırasıyla), yalnız okumak için.
+func all_steps() -> PackedByteArray:
+	return _steps
+
+
 func set_steps(cell: Vector2i, steps: int) -> void:
 	_steps[cell.y * size + cell.x] = steps
 
