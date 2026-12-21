@@ -18,6 +18,7 @@ var _colors: PackedColorArray = PackedColorArray()
 
 
 func _ready() -> void:
+	add_to_group(SaveSystem.GROUP)
 	grid = TerrainGrid.new(balance.grid_size)
 	_material.vertex_color_use_as_albedo = true
 	_material.vertex_color_is_srgb = true
@@ -26,6 +27,22 @@ func _ready() -> void:
 	for y: int in count:
 		for x: int in count:
 			_create_chunk(Vector2i(x, y))
+
+
+## Kazılan hücreler sıkıştırılıp metne çevrilir (100 × 100 hücre birkaç yüz karakter tutar).
+func save_state() -> Dictionary:
+	var packed: PackedByteArray = grid.all_steps().compress(FileAccess.COMPRESSION_DEFLATE)
+	return {"size": grid.size, "steps": Marshalls.raw_to_base64(packed)}
+
+
+func load_state(data: Dictionary) -> void:
+	var cells: int = int(data["size"]) * int(data["size"])
+	var packed: PackedByteArray = Marshalls.base64_to_raw(data["steps"])
+	if not grid.load_steps(packed.decompress(cells, FileAccess.COMPRESSION_DEFLATE)):
+		push_warning("Kayıttaki arazi boyutu tutmuyor, arazi yüklenmedi.")
+		return
+	for key: Vector2i in _chunks:
+		_rebuild_chunk(key)
 
 
 func half_extent() -> float:

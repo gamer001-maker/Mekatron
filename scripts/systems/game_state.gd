@@ -55,6 +55,38 @@ func _process(delta: float) -> void:
 	play_time += delta
 
 
+func save_state() -> Dictionary:
+	return {
+		"money": money, "hand_ore": hand_ore, "cart_ore": cart_ore, "depot_ore": depot_ore,
+		"debt": debt, "day": day, "day_time": day_time, "day_income": day_income,
+		"owned": owned, "dig_time": dig_time,
+		"play_time": play_time, "dig_count": dig_count, "found_count": found_count,
+		"first_sale_time": first_sale_time,
+	}
+
+
+## Kayıtta olmayan her değer başlangıç değerini alır; boş sözlük yeni oyun demektir.
+func load_state(data: Dictionary) -> void:
+	owned.clear()
+	var saved_owned: Dictionary = data.get("owned", {})
+	for id: String in saved_owned:
+		owned[StringName(id)] = int(saved_owned[id])
+	dig_time = data.get("dig_time", BALANCE.dig_time)
+	day = int(data.get("day", 1))
+	day_time = data.get("day_time", 0.0)
+	day_income = int(data.get("day_income", 0))
+	play_time = data.get("play_time", 0.0)
+	dig_count = int(data.get("dig_count", 0))
+	found_count = int(data.get("found_count", 0))
+	first_sale_time = data.get("first_sale_time", -1.0)
+	ui_open = false
+	debt = int(data.get("debt", 0))
+	hand_ore = int(data.get("hand_ore", 0))
+	cart_ore = int(data.get("cart_ore", 0))
+	depot_ore = int(data.get("depot_ore", 0))
+	money = int(data.get("money", 0))
+
+
 func is_hand_full() -> bool:
 	return hand_ore >= BALANCE.hand_capacity
 

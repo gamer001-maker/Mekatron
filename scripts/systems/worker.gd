@@ -97,6 +97,23 @@ func start(at: Vector3) -> void:
 	state = State.SEARCH
 
 
+func save_state() -> Dictionary:
+	return {
+		"position": SaveSystem.pack_vector(global_position), "yaw": rotation.y,
+		"carried": carried, "delivered": delivered, "unpaid": unpaid,
+	}
+
+
+## İşçi yüklenince yarım kalan işine değil, yeni bir hücre aramaya başlar.
+func load_state(data: Dictionary) -> void:
+	rotation.y = data["yaw"]
+	carried = int(data["carried"])
+	delivered = int(data["delivered"])
+	unpaid = int(data["unpaid"])
+	_load.visible = carried > 0
+	reset_physics_interpolation()
+
+
 ## OreFinder bu işçinin bulduğu demiri verir; kısa süre sonra işçi onu toplar.
 func claim_ore(piece: OrePiece) -> void:
 	await get_tree().create_timer(CLAIM_DELAY).timeout
