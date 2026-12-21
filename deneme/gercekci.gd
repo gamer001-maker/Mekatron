@@ -5,6 +5,7 @@ const SUB := 6
 var t: DigTerrain
 var fn := FastNoiseLite.new(); var fn2 := FastNoiseLite.new()
 var mat := ShaderMaterial.new()
+var cards: Array[Mesh] = []
 var x0 := 40; var x1 := 60; var z0 := 70; var z1 := 100
 
 func soft(x: float, z: float) -> float:
@@ -152,7 +153,7 @@ func trees(main: Node) -> void:
 		for i in mesh.get_surface_count():
 			var tm: BaseMaterial3D = mesh.surface_get_material(i)
 			if "twig" in tm.resource_name.to_lower(): tm.albedo_color = Color(0.75, 1.0, 0.55)
-		var card := await bake(mesh)
+		var card := await bake(mesh); cards.append(card)
 		for xf: Transform3D in b[k]:
 			var near := MeshInstance3D.new(); near.mesh = mesh; near.transform = xf; near.lod_bias = 0.5
 			near.visibility_range_end = 14.0; near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(near)

@@ -31,11 +31,13 @@ void fragment(){
 	float big=texture(noise,wp.xz*0.05).r, mid=texture(noise,wp.xz*0.31).r;
 	float depth=-wp.y;
 	float g=1.0-smoothstep(0.02,0.10,depth+(mid-0.5)*0.12);
+	vec2 rd=road(wp.xz); float mane=rd.x*(1.0-0.55*(1.0-rd.y)*smoothstep(0.45,0.6,mid)); g*=1.0-mane;
 	float st=clamp(smoothstep(0.35,0.65,mid*0.6+big*0.4+smoothstep(0.5,2.2,depth)*0.35)*(0.35+0.65*n.y),0.0,1.0);
 	vec3 dx=dFdx(wp), dy=dFdy(wp); vec3 col=vec3(0.0), nn=n;
 	if(g<0.995){
 		vec3 a=tri(soil,wp*0.42,w,dx*0.42,dy*0.42)*vec3(0.95,0.86,0.76); vec3 b=tri(stony,wp*0.5,w,dx*0.5,dy*0.5)*vec3(0.95,0.74,0.56);
 		col=mix(a,b,st)*mix(0.62,1.0,smoothstep(0.0,0.35,depth))*mix(1.0,0.72,smoothstep(1.0,3.5,depth))*(0.8+0.4*big);
+		col=mix(col,col*mix(1.75,1.15,rd.y)*vec3(1.0,0.97,0.9),rd.x);
 		nn=normalize(mix(trin(soil_n,wp*0.42,w,n,1.1,dx*0.42,dy*0.42),trin(stony_n,wp*0.5,w,n,1.2,dx*0.5,dy*0.5),st));
 	}
 	if(g>0.005){

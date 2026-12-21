@@ -12,3 +12,17 @@ float height(vec2 p){
 	vec2 n=textureLod(bump_map,p/11.0,0.0).ba-0.5;
 	return -d+min(d,1.0)*(n.x*0.34+n.y*0.12);
 }
+
+// Toprak yol: kapıdan dükkânların önünden geçip ufka gider. x: yolun gücü, y: tekerlek izi.
+float seg_d(vec2 p, vec2 a, vec2 b, inout float side){
+	vec2 ab=b-a; float t=clamp(dot(p-a,ab)/dot(ab,ab),0.0,1.0); side=dot(p-a,normalize(vec2(-ab.y,ab.x))); return length(p-a-ab*t);
+}
+vec2 road(vec2 p){
+	if(p.y<49.5 || abs(p.x)>90.0) return vec2(0.0);
+	vec2 q=p+(textureLod(bump_map,p/19.0,0.0).rg-0.5)*1.6;
+	float best=1e6, off=0.0, sd=0.0, d;
+	vec2 k[6]=vec2[](vec2(4.0,49.0),vec2(4.1,61.0),vec2(3.4,68.0),vec2(-0.2,78.0),vec2(-8.0,95.0),vec2(-30.0,150.0));
+	for(int i=0;i<5;i++){ d=seg_d(q,k[i],k[i+1],sd); if(d<best){ best=d; off=abs(sd); } }
+	float edge=(textureLod(bump_map,p/2.7,0.0).a-0.5)*0.9;
+	return vec2((1.0-smoothstep(1.25,1.85,best+edge))*smoothstep(49.6,51.0,p.y), smoothstep(0.34,0.12,abs(off-0.72)));
+}

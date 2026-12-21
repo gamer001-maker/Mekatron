@@ -7,7 +7,7 @@ var shown := PackedFloat32Array(); var goal := PackedFloat32Array()
 var moving := {}; var dimg: Image; var dtex: ImageTexture; var bimg: Image; var btex: ImageTexture
 var live: ShaderMaterial; var fine: ArrayMesh; var active := {}
 var player: Player; var cam: Camera3D; var kick := 0.0; var puffs: Array[CPUParticles3D] = []; var clods: Array[CPUParticles3D] = []; var pi := 0
-var ore_mats := {}; var eski_kazici := false; var eski_isci := false; var eski_esya := false; var _bm: ImageTexture
+var ore_mats := {}; var eski_kazici := false; var eski_isci := false; var eski_esya := false; var eski_gun := false; var eski_cevre := false; var gun: Node; var _bm: ImageTexture
 
 func btex_mip() -> ImageTexture:
 	if _bm == null:
@@ -142,6 +142,8 @@ func go(main: Node) -> void:
 			await get_tree().process_frame
 			tmp.free()
 		set_meta("isci_no", 0)
+	if not eski_cevre: var cv: Node3D = load("res://deneme/cevre.gd").new(); add_child(cv); cv.setup_land(main, self)
+	if not eski_gun: gun = load("res://deneme/gun.gd").new(); add_child(gun); gun.setup(main)
 	if not eski_esya:
 		var e: Node3D = load("res://deneme/esya.gd").new(); add_child(e); e.setup_props(main, self)
 	var hm: StandardMaterial3D = player.get_node("CellHighlight").material; hm.no_depth_test = true

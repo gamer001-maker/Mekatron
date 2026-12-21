@@ -16,6 +16,7 @@ Resimler: `deneme/resimler/`.
    **F5** eski görünümlü asıl oyunu açar.
 
 Deneme kolay olsun diye oyun 500 $ ile başlar ve kürek 8 m uzağa yetişir.
+**G**'ye basılı tutunca zaman hızlı akar: sabah, öğlen, akşam ve kısa gece görülebilir. Gün bitince maaşlar yine kesilir.
 
 Geri dönmek için: `git switch main`
 
