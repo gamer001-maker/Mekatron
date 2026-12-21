@@ -100,7 +100,9 @@ func _on_prompt_changed(key: String) -> void:
 
 
 func _on_ore_found(_position: Vector3) -> void:
-	_found_sound.play()
+	# Toplu kazmada ses üst üste binmesin: çalarken yeniden başlatılmaz.
+	if not _found_sound.playing:
+		_found_sound.play()
 	_show_message(tr("MSG_FOUND"))
 
 

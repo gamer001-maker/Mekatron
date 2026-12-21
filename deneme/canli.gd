@@ -7,7 +7,7 @@ var shown := PackedFloat32Array(); var goal := PackedFloat32Array()
 var moving := {}; var dimg: Image; var dtex: ImageTexture; var bimg: Image; var btex: ImageTexture
 var live: ShaderMaterial; var fine: ArrayMesh; var active := {}
 var player: Player; var cam: Camera3D; var kick := 0.0; var puffs: Array[CPUParticles3D] = []; var clods: Array[CPUParticles3D] = []; var pi := 0
-var ore_mats := {}; var eski_kazici := false; var eski_isci := false; var eski_esya := false; var eski_gun := false; var eski_cevre := false; var gun: Node; var _bm: ImageTexture
+var ore_mats := {}; var eski_kazici := false; var eski_isci := false; var eski_esya := false; var eski_gun := false; var eski_cevre := false; var eski_zemin := false; var zemin: Node3D; var gun: Node; var _bm: ImageTexture
 
 func btex_mip() -> ImageTexture:
 	if _bm == null:
@@ -142,6 +142,7 @@ func go(main: Node) -> void:
 			await get_tree().process_frame
 			tmp.free()
 		set_meta("isci_no", 0)
+	if not eski_zemin: zemin = load("res://deneme/zemin.gd").new(); add_child(zemin); zemin.setup_ground(main, self)
 	if not eski_cevre: var cv: Node3D = load("res://deneme/cevre.gd").new(); add_child(cv); cv.setup_land(main, self)
 	if not eski_gun: gun = load("res://deneme/gun.gd").new(); add_child(gun); gun.setup(main)
 	if not eski_esya:
@@ -160,9 +161,9 @@ func _process(delta: float) -> void:
 	if player == null: return
 	if player.visible:
 		var head: Node3D = player.get_node("Head"); var near := clampf(1.0 - (player.global_position.y - t.ground_height(player.global_position)) / 0.5, 0.0, 1.0)
-		head.global_position.y += lift(head.global_position) * near
+		if zemin == null: head.global_position.y += lift(head.global_position) * near
 		var h: Node3D = player.get_node("CellHighlight")
-		if h.visible: h.global_position.y = height(h.global_position.x, h.global_position.z) + 0.04
+		if h.visible and zemin == null: h.global_position.y = height(h.global_position.x, h.global_position.z) + 0.04
 	kick = move_toward(kick, 0.0, delta * 5.0); cam.position = Vector3(0, -0.035, 0) * kick * kick; cam.rotation.z = sin(kick * 9.0) * 0.008 * kick
 	if eski_isci:
 		for w in get_tree().get_nodes_in_group("workers"): (w.get_node("Body") as Node3D).position.y += lift(w.global_position)

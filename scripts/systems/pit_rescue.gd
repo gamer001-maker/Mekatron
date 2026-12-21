@@ -57,6 +57,9 @@ func rescue() -> void:
 	var best_distance: float = INF
 	for cell: Vector2i in _free_cells():
 		var distance: float = Vector2(cell - from).length_squared()
+		# Yumuşak zeminde derin çukurun hemen kenarı kaygandır; oraya konmaz.
+		if _terrain.smooth and distance < best_distance and not _terrain.smooth.call("safe_cell", cell):
+			continue
 		if distance < best_distance:
 			best_distance = distance
 			best = cell

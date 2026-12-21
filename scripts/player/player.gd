@@ -18,6 +18,8 @@ var cart: Wheelbarrow = null
 ## Bindiği araç (ekskavatör). Binmişken oyuncu gizlenir ve hareket etmez.
 var vehicle: Node3D = null
 var target: Vector2i = Vector2i(-1, -1)
+## Bastığı zeminin çarpışma katmanı. Gerçekçi denemede yumuşak zemine çevrilir.
+var ground_mask: int = 1
 var _has_target: bool = false
 var _looked_at: Node = null
 var _dig_elapsed: float = -1.0
@@ -144,7 +146,7 @@ func _push_cart(before: Vector3) -> void:
 func _ray(mask: int) -> Dictionary:
 	var from: Vector3 = _camera.global_position
 	var to: Vector3 = from - _camera.global_basis.z * (minf(balance.reach, 5.0) if mask == MASK_INTERACT else balance.reach)
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, mask, [get_rid()])
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, (mask & ~1) | ground_mask, [get_rid()])
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
@@ -156,7 +158,7 @@ func _update_aim() -> void:
 		prompt = "PROMPT_RELEASE"
 	else:
 		var hit: Dictionary = _ray(MASK_DIG)
-		if hit and (hit["collider"] as CollisionObject3D).collision_layer == 1:
+		if hit and (hit["collider"] as CollisionObject3D).collision_layer & ground_mask:
 			target = _terrain.target_cell(hit["position"], hit["normal"])
 			_has_target = _terrain.grid.has_cell(target)
 		var seen: Dictionary = _ray(MASK_INTERACT)

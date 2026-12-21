@@ -10,6 +10,8 @@ const SIDES: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Ve
 @export var balance: Stage1Balance
 
 var grid: TerrainGrid
+## Gerçekçi denemenin yumuşak zemini; yoksa hücreler basamaklıdır.
+var smooth: Node = null
 var _chunks: Dictionary[Vector2i, StaticBody3D] = {}
 var _material: StandardMaterial3D = StandardMaterial3D.new()
 var _verts: PackedVector3Array = PackedVector3Array()
@@ -42,6 +44,8 @@ func cell_at(world: Vector3) -> Vector2i:
 
 ## Işının değdiği noktadan hedef hücreyi bulur. Duvara bakılıyorsa duvarın arkasındaki hücredir.
 func target_cell(hit: Vector3, normal: Vector3) -> Vector2i:
+	if smooth:
+		return smooth.call("cell_under", hit, normal)
 	return cell_at(hit - normal * 0.05)
 
 

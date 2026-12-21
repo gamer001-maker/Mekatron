@@ -4,7 +4,7 @@ func _ready() -> void:
 	var test := "test" in OS.get_cmdline_user_args(); GameState.money = 500
 	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main); GameState.day_time = 130.0
 	EventBus.money_changed.emit(GameState.money); TranslationServer.set_locale("tr")
-	var g: Node = load("res://deneme/canli.gd").new(); add_child(g); await g.build(main, Vector3.ZERO); g.go(main)
+	var g: Node = load("res://deneme/canli.gd").new(); g.set("eski_zemin", "eskizemin" in OS.get_cmdline_user_args()); add_child(g); await g.build(main, Vector3.ZERO); g.go(main)
 	if not test: return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED); Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var p: Player = main.get_node("Player"); var t: DigTerrain = main.get_node("Terrain"); p.set_process_unhandled_input(false)

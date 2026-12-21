@@ -17,5 +17,5 @@ cart_speed_factor = 0.6
 walk_speed = 4.5
 jump_velocity = 4.2
 step_height = 0.3
-rescue_climb = 0.5
+rescue_climb = 0.75
 rescue_hold_time = 1.0
