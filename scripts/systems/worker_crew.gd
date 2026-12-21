@@ -15,6 +15,7 @@ var work_anchor: Vector2i = Vector2i(-1, -1)
 
 var _terrain: DigTerrain
 var _player: Node3D
+var _last_search_frame: int = -1
 
 
 func _ready() -> void:
@@ -98,6 +99,16 @@ func is_exit(cell: Vector2i) -> bool:
 func gate_point(edge_cell: Vector2i) -> Vector3:
 	var top: Vector3 = _terrain.cell_top(edge_cell)
 	return Vector3(top.x, 0.0, gate_marker.global_position.z)
+
+
+## Aynı fizik adımında yalnız bir işçi yer ya da yol arar; ötekiler bir sonraki adımı bekler.
+## Böylece çok işçi aynı anda arayıp oyunu takmaz.
+func take_search_turn() -> bool:
+	var frame: int = Engine.get_physics_frames()
+	if frame == _last_search_frame:
+		return false
+	_last_search_frame = frame
+	return true
 
 
 func is_taken(cell: Vector2i, asking: Worker) -> bool:
