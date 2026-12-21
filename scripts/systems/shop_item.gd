@@ -4,6 +4,9 @@ extends Resource
 
 @export var id: StringName = &""
 @export var name_key: String = ""
+## Seviyeli ürünlerin ortak adı (Kürek Hız I ve II için "Kürek"). Boşsa name_key yazılır.
+@export var line_key: String = ""
+@export var icon: Texture2D
 @export var description_key: String = ""
 @export var price: int = 10
 ## Her alımda fiyata eklenen tutar (işçi gibi tekrar alınan ürünler için).

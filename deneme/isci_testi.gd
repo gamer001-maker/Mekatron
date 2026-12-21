@@ -20,7 +20,7 @@ func _ready() -> void:
 	t = main.get_node("Terrain"); crew = main.get_node("WorkerCrew"); shop = main.get_node("Shop")
 	var p: Player = main.get_node("Player"); p.global_position = Vector3(-30, 0, 58)
 	await frames(20)
-	var worker_item: ShopItem = shop.items[0]
+	var worker_item: ShopItem = load("res://data/shop/worker.tres")
 	# oyuncu once 30,60 civarinda kucuk bir cukur kazmis
 	for y in range(59, 62): for x in range(29, 32): t.dig(Vector2i(x, y)); t.dig(Vector2i(x, y))
 	var player_dug := {}

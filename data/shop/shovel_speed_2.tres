@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="ShopItem" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ShopItem" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/shovel.png" id="2"]
 
 [resource]
 script = ExtResource("1")
 id = &"shovel_speed_2"
 name_key = "ITEM_SHOVEL_SPEED_2"
+line_key = "TOOL_SHOVEL"
+icon = ExtResource("2")
 description_key = "ITEM_SHOVEL_SPEED_2_DESC"
 price = 25
 price_step = 0

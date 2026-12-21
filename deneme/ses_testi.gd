@@ -24,8 +24,8 @@ func _ready() -> void:
 	await get_tree().create_timer(2.0).timeout; p.global_position = Vector3(0, 0.0, 40.5); await get_tree().create_timer(0.5).timeout; seen.clear()
 	Input.action_press("move_forward"); report("toprakta yurume", await watch(main, 1.5)); Input.action_release("move_forward")
 	var shop: Shop = main.get_node("Shop")
-	for i in 5: shop.buy(shop.items[0])
-	shop.buy(shop.items[1]); await get_tree().create_timer(0.5).timeout
+	for i in 5: shop.buy(load("res://data/shop/worker.tres"))
+	shop.buy(load("res://data/shop/excavator.tres")); await get_tree().create_timer(0.5).timeout
 	report("5 isci", await watch(main, 14.0))
 	var ex: Excavator = main.get_node("ExcavatorDealer").get_child(0); ex.global_position = Vector3(-7.6, 0, 37.0); ex.rotation.y = deg_to_rad(-100); ex.reset_physics_interpolation()
 	ex.interact(p); await get_tree().create_timer(0.5).timeout; seen.clear(); report("motor", await watch(main, 1.5))

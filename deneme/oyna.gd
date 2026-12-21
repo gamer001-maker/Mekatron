@@ -13,8 +13,8 @@ func _ready() -> void:
 	var before: float = GameState.dig_count; Input.action_press("dig"); await get_tree().create_timer(2.5).timeout; Input.action_release("dig")
 	print("oyuncu darbe: ", GameState.dig_count - before)
 	var shop: Shop = main.get_node("Shop")
-	for i in 5: shop.buy(shop.items[0])
-	shop.buy(shop.items[1]); await get_tree().create_timer(0.5).timeout
+	for i in 5: shop.buy(load("res://data/shop/worker.tres"))
+	shop.buy(load("res://data/shop/excavator.tres")); await get_tree().create_timer(0.5).timeout
 	var ex: Excavator = main.get_node("ExcavatorDealer").get_child(0); ex.global_position = Vector3(-7.6, 0, 37.0); ex.rotation.y = deg_to_rad(-100); ex.reset_physics_interpolation()
 	digging(t, p, ex); await olc("yogun_kazi", null); await olc("yogun_kazi2", null)
 	await snap("oyun_1")

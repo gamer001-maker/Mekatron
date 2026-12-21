@@ -4352,7 +4352,7 @@ sun = NodePath("../Sun")
 
 [node name="Shop" type="Node" parent="." unique_id=110280280]
 script = ExtResource("13_rmdut")
-items = Array[ExtResource("14_wauw2")]([ExtResource("15_dyae1"), ExtResource("16_epcct"), ExtResource("17_jgscq"), ExtResource("18_7bb5k")])
+items = Array[ExtResource("14_wauw2")]([ExtResource("17_jgscq"), ExtResource("18_7bb5k"), ExtResource("15_dyae1"), ExtResource("16_epcct")])
 
 [node name="WorkerCrew" type="Node3D" parent="." unique_id=1164701151 node_paths=PackedStringArray("depot_marker", "gate_marker")]
 script = ExtResource("19_ij6fg")

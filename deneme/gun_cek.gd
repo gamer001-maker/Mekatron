@@ -12,8 +12,8 @@ func _ready() -> void:
 	for y in range(80, 92):
 		for x in range(43, 58):
 			for i in clampi(roundi(7.0 - Vector2(x - 50, (y - 86) * 1.2).length() * 1.1), 0, 6): t.dig(Vector2i(x, y))
-	for i in 3: shop.buy(shop.items[0])
-	shop.buy(shop.items[1]); await get_tree().create_timer(0.3).timeout
+	for i in 3: shop.buy(load("res://data/shop/worker.tres"))
+	shop.buy(load("res://data/shop/excavator.tres")); await get_tree().create_timer(0.3).timeout
 	var ex: Excavator = main.get_node("ExcavatorDealer").get_child(0); ex.global_position = Vector3(-6.5, 0, 33.0); ex.rotation.y = deg_to_rad(-120); ex.reset_physics_interpolation()
 	var c := Camera3D.new(); c.fov = 72; add_child(c); c.current = true
 	for f: Array in [["sabah", 8.0, 0], ["kusluk", 70.0, 0], ["oglen", 300.0, 0], ["ikindi", 500.0, 1], ["aksam", 575.0, 1]]:

@@ -65,11 +65,11 @@ func _ready() -> void:
 		k.queue_free()
 	var shop: Shop = main.get_node("Shop")
 	var a0 := Time.get_ticks_usec()
-	shop.buy(shop.items[0])
+	shop.buy(load("res://data/shop/worker.tres"))
 	await get_tree().process_frame
 	print("ilk isci alma suresi ms=", (Time.get_ticks_usec() - a0) / 1000.0)
 	for i in 9:
-		shop.buy(shop.items[0])
+		shop.buy(load("res://data/shop/worker.tres"))
 	await get_tree().create_timer(9.0).timeout
 	c.global_position = Vector3(3, 2.6, 45)
 	c.look_at(Vector3(0, 0, 37))
