@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ore_found/ore_found.tres" id="5_4jqwt"]
 [ext_resource type="AudioStream" path="res://assets/audio/ore_pickup/ore_pickup.tres" id="snd_pickup"]
 [ext_resource type="AudioStream" path="res://assets/audio/day_end/day_end_01.wav" id="snd_day_end"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause_menu"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1228299274]
 script = ExtResource("1_136eg")
@@ -177,3 +178,5 @@ volume_db = -3.0
 [node name="DayEndSound" type="AudioStreamPlayer" parent="." unique_id=1204417762]
 stream = ExtResource("snd_day_end")
 volume_db = -8.0
+
+[node name="PauseMenu" parent="." unique_id=1204417790 instance=ExtResource("pause_menu")]

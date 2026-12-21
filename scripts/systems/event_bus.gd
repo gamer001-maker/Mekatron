@@ -25,6 +25,8 @@ signal stuck_changed(stuck: bool)
 ## Mağaza panelinin açılması istendi.
 signal shop_requested
 signal item_bought(item: ShopItem)
+## Oyunun hemen kaydedilmesi istendi (ana menüye dönerken, çıkarken).
+signal save_requested
 ## Ekranda kısa süre görünen bilgi. key: çeviri anahtarı.
 signal message_requested(key: String)
 ## Nişangahın altındaki ipucu. Boş anahtar ipucunu gizler.
