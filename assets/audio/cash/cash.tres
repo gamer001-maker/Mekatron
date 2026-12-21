@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/cash/cash_01.wav" id="1_6fie6"]
+[ext_resource type="AudioStream" path="res://assets/audio/cash/cash_02.wav" id="2_6jhty"]
+
+[resource]
+streams_count = 2
+stream_0/stream = ExtResource("1_6fie6")
+stream_1/stream = ExtResource("2_6jhty")

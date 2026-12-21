@@ -5,6 +5,7 @@ extends CanvasLayer
 var _shown_money: float = 0.0
 var _prompt_key: String = ""
 var _driving: bool = false
+var _last_hand: int = 0
 var _money_tween: Tween
 var _message_tween: Tween
 
@@ -20,16 +21,19 @@ var _message_tween: Tween
 @onready var _debug: Label = $Root/Debug
 @onready var _rescue: Label = $Root/Rescue
 @onready var _found_sound: AudioStreamPlayer = $FoundSound
+@onready var _pickup_sound: AudioStreamPlayer = $PickupSound
+@onready var _day_end_sound: AudioStreamPlayer = $DayEndSound
 
 
 func _ready() -> void:
 	EventBus.money_changed.connect(_on_money_changed)
-	EventBus.hand_changed.connect(func(_count: int) -> void: _refresh())
+	EventBus.hand_changed.connect(_on_hand_changed)
 	EventBus.cart_changed.connect(func(_count: int) -> void: _refresh())
 	EventBus.prompt_changed.connect(_on_prompt_changed)
 	EventBus.message_requested.connect(func(key: String) -> void: _show_message(tr(key)))
 	EventBus.ore_sold.connect(_on_ore_sold)
 	EventBus.ore_found.connect(_on_ore_found)
+	EventBus.day_ended.connect(func(_ended: int, _income: int) -> void: _day_end_sound.play())
 	EventBus.wages_charged.connect(_on_wages_charged)
 	EventBus.worker_hired.connect(func(_count: int) -> void: _refresh())
 	EventBus.debt_changed.connect(func(_amount: int) -> void: _refresh())
@@ -38,6 +42,7 @@ func _ready() -> void:
 	_rescue.visible = false
 	_message.modulate.a = 0.0
 	_shown_money = float(GameState.money)
+	_last_hand = GameState.hand_ore
 	_refresh()
 
 
@@ -96,6 +101,14 @@ func _on_money_changed(amount: int) -> void:
 
 func _on_prompt_changed(key: String) -> void:
 	_prompt_key = key
+	_refresh()
+
+
+## Eldeki demir arttıysa yerden alınmıştır.
+func _on_hand_changed(count: int) -> void:
+	if count > _last_hand:
+		_pickup_sound.play()
+	_last_hand = count
 	_refresh()
 
 

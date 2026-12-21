@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/buy/buy_01.wav" id="1_8c4bw"]
+[ext_resource type="AudioStream" path="res://assets/audio/buy/buy_02.wav" id="2_m40qk"]
+
+[resource]
+streams_count = 2
+stream_0/stream = ExtResource("1_8c4bw")
+stream_1/stream = ExtResource("2_m40qk")

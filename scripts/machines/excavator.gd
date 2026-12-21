@@ -9,10 +9,18 @@ const FOOTPRINT: Array[Vector3] = [Vector3(1.0, 0, 1.4), Vector3(-1.0, 0, 1.4),
 	Vector3(1.0, 0, -1.4), Vector3(-1.0, 0, -1.4), Vector3.ZERO]
 const ARM_RAISED: float = 0.35
 const ARM_LOWERED: float = -0.5
+## Kol kepçe süresinin bu oranında kalkmaya başlar.
+const ARM_RAISE_START: float = 0.6
 ## İnerken oyuncunun konulabileceği yerler: sağ, sol, arka, ön.
 const EXIT_SPOTS: Array[Vector3] = [Vector3(2.2, 0, 0), Vector3(-2.2, 0, 0), Vector3(0, 0, 2.6), Vector3(0, 0, -2.6)]
 
 @export var settings: ExcavatorBalance
+@export_group("Ses")
+@export var arm_lower_sound: AudioStream
+@export var arm_raise_sound: AudioStream
+## Motorun tonu: rölantide ve tam yükte.
+@export var engine_idle_pitch: float = 1.0
+@export var engine_load_pitch: float = 1.3
 
 var driver: Player = null
 var scoop_count: int = 0
@@ -21,6 +29,9 @@ var _terrain: DigTerrain
 ## Kepçe başladığından beri geçen süre; kepçe yokken -1.
 var _scoop_elapsed: float = -1.0
 var _scoop_done: bool = false
+var _raise_started: bool = false
+## Son fizik karesinde ne kadar hareket ettiği (0-1). Palet sesi ve motor yükü bundan gelir.
+var _motion: float = 0.0
 
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _head: Node3D = $Head
@@ -29,6 +40,9 @@ var _scoop_done: bool = false
 @onready var _drop: Marker3D = $DropPoint
 @onready var _dirt: CPUParticles3D = $Dirt
 @onready var _dig_sound: AudioStreamPlayer3D = $DigSound
+@onready var _engine_sound: LoopSound = $EngineSound
+@onready var _track_sound: LoopSound = $TrackSound
+@onready var _arm_sound: AudioStreamPlayer3D = $ArmSound
 
 
 func _ready() -> void:
@@ -74,19 +88,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_motion = 0.0
 	if driver:
 		_drive(delta)
 		if not is_scooping() and not GameState.ui_open and Input.is_action_pressed("dig") \
 				and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			start_scoop()
 	_update_scoop(delta)
+	_update_sounds(delta)
 
 
 func _process(_delta: float) -> void:
 	var t: float = 0.0
 	if is_scooping():
 		var p: float = _scoop_elapsed / settings.scoop_time
-		t = smoothstep(0.0, 0.5, p) * (1.0 - smoothstep(0.6, 1.0, p))
+		t = smoothstep(0.0, 0.5, p) * (1.0 - smoothstep(ARM_RAISE_START, 1.0, p))
 	_arm.rotation.x = lerpf(ARM_RAISED, ARM_LOWERED, t)
 
 
@@ -104,12 +120,14 @@ func drive(throttle: float, turn: float, delta: float) -> void:
 		var yaw: float = rotation.y + turn * settings.turn_speed * delta
 		if _fits(global_position, yaw):
 			rotation.y = yaw
+			_motion = 0.7 * absf(turn)
 	if absf(speed) > 0.001:
 		var next: Vector3 = global_position - global_basis.z * speed * delta
 		if _fits(next, rotation.y):
 			global_position = next
 		else:
 			speed = 0.0
+	_motion = maxf(_motion, absf(speed) / settings.drive_speed)
 	global_position.y = _ground(global_position, rotation.y)
 
 
@@ -179,6 +197,8 @@ func start_scoop() -> bool:
 		return false
 	_scoop_elapsed = 0.0
 	_scoop_done = false
+	_raise_started = false
+	_play_arm(arm_lower_sound)
 	return true
 
 
@@ -189,8 +209,26 @@ func _update_scoop(delta: float) -> void:
 	if not _scoop_done and _scoop_elapsed >= settings.scoop_time * 0.5:
 		_scoop_done = true
 		_dig_area()
+	if not _raise_started and _scoop_elapsed >= settings.scoop_time * ARM_RAISE_START:
+		_raise_started = true
+		_play_arm(arm_raise_sound)
 	if _scoop_elapsed >= settings.scoop_time:
 		_scoop_elapsed = -1.0
+
+
+## Kol inerken ve kalkarken ayrı ses çalar.
+func _play_arm(sound: AudioStream) -> void:
+	_arm_sound.stream = sound
+	_arm_sound.play()
+
+
+## Motor yalnız sürücü varken çalışır, yük binince tonu yükselir. Paletler yalnız hareket ederken duyulur.
+func _update_sounds(delta: float) -> void:
+	_engine_sound.follow(1.0 if driver else 0.0, delta)
+	_track_sound.follow(_motion, delta)
+	var load_amount: float = 1.0 if is_scooping() else _motion
+	_engine_sound.pitch_scale = lerpf(_engine_sound.pitch_scale,
+		lerpf(engine_idle_pitch, engine_load_pitch, load_amount), 1.0 - exp(-4.0 * delta))
 
 
 func _dig_area() -> void:
@@ -204,7 +242,6 @@ func _dig_area() -> void:
 	scoop_count += 1
 	_dirt.global_position = _terrain.cell_top(cells[cells.size() / 2]) + Vector3.UP * 0.2
 	_dirt.restart()
-	_dig_sound.pitch_scale = randf_range(0.6, 0.75)
 	_dig_sound.play()
 
 
