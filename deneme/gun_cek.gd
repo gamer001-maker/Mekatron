@@ -3,7 +3,7 @@ extends "res://deneme/oyna.gd"
 func _ready() -> void:
 	var old := "eski" in OS.get_cmdline_user_args(); var tag := "eski" if old else "yeni"; seed(5)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED); GameState.money = 1000
-	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main); GameState.day_time = 300.0; TranslationServer.set_locale("tr")
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne(); add_child(main); GameState.day_time = 300.0; TranslationServer.set_locale("tr")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var g: Node = load("res://deneme/canli.gd").new(); g.eski_gun = old; add_child(g)
 	await g.build(main, Vector3.ZERO); await g.go(main)

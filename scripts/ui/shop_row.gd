@@ -34,6 +34,12 @@ func show_item(item: ShopItem, affordable: bool, level: int) -> void:
 	if item.dig_time > 0.0:
 		now = UiText.speed(GameState.dig_time)
 		after = UiText.speed(item.dig_time)
+	elif item.hand_capacity > 0:
+		now = str(GameState.hand_capacity)
+		after = str(item.hand_capacity)
+	elif item.worker_capacity > 0:
+		now = str(GameState.worker_capacity)
+		after = str(item.worker_capacity)
 	_effect.text = now if sold_out else "%s  >  %s" % [now, after]
 	_buy.text = tr("SHOP_OWNED") if sold_out else "$%d" % item.current_price()
 	# Para yetmese de basılabilir: panel "yetmiyor" sesini çalar.

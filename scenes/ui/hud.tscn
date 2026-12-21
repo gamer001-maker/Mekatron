@@ -372,7 +372,7 @@ anchor_left = 1
 anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
-offset_left = -204.0
+offset_left = -244.0
 offset_top = -226.0
 offset_right = -24.0
 offset_bottom = -104.0
@@ -382,12 +382,30 @@ theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 8
 columns = 2
 
-[node name="DigIcon" type="TextureRect" parent="Root/Keys"]
+[node name="DigIcon" type="HBoxContainer" parent="Root/Keys"]
+layout_mode = 2
+
+[node name="Mouse" type="TextureRect" parent="Root/Keys/DigIcon"]
 layout_mode = 2
 custom_minimum_size = Vector2(34, 34)
 texture = ExtResource("t_mouse_dig")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="FCap" type="PanelContainer" parent="Root/Keys/DigIcon"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Cap")
+
+[node name="Letter" type="Label" parent="Root/Keys/DigIcon/FCap"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.09, 0.1, 0.11, 1)
+theme_override_fonts/font = SubResource("Bold")
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Dig" type="Label" parent="Root/Keys"]
 layout_mode = 2
@@ -399,7 +417,7 @@ theme_override_constants/outline_size = 7
 [node name="UseCap" type="PanelContainer" parent="Root/Keys"]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 8
 theme_override_styles/panel = SubResource("Cap")
 
 [node name="Letter" type="Label" parent="Root/Keys/UseCap"]
@@ -421,7 +439,7 @@ theme_override_constants/outline_size = 7
 [node name="DropCap" type="PanelContainer" parent="Root/Keys"]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 8
 theme_override_styles/panel = SubResource("Cap")
 
 [node name="Letter" type="Label" parent="Root/Keys/DropCap"]

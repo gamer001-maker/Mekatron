@@ -30,6 +30,14 @@ func all_steps() -> PackedByteArray:
 	return _steps
 
 
+## Kayıttan gelen darbe sayılarını yükler. Boyutu tutmayan veri yok sayılır.
+func load_steps(steps: PackedByteArray) -> bool:
+	if steps.size() != size * size:
+		return false
+	_steps = steps
+	return true
+
+
 func set_steps(cell: Vector2i, steps: int) -> void:
 	_steps[cell.y * size + cell.x] = steps
 

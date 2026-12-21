@@ -8,7 +8,7 @@ func _ready() -> void:
 	seed(5)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	GameState.money = 1000
-	var main: Node = load("res://scenes/world/main.tscn").instantiate()
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne()
 	add_child(main)
 	GameState.day_time = 130.0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -44,7 +44,7 @@ func _ready() -> void:
 		k.rotation.y = a[1]
 		k.reset_physics_interpolation()
 		k.state = a[2]
-		k._timer = a[3] * k.economy.worker_dig_time
+		k._timer = a[3] * GameState.worker_dig_time
 		k.carried = a[5]
 		k.get_node("Body/Load").visible = a[5] > 0
 		all.append(k)

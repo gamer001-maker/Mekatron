@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShopItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/bag.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bag_2"
+name_key = "UI_BAG"
+line_key = "UI_BAG"
+icon = ExtResource("2")
+description_key = "ITEM_BAG_2_DESC"
+price = 40
+price_step = 0
+max_count = 1
+requires = &"bag_1"
+hand_capacity = 8

@@ -1,6 +1,6 @@
 extends Node
 func _ready() -> void:
-	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main)
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne(); add_child(main)
 	var p: Player = main.get_node("Player"); var t: DigTerrain = main.get_node("Terrain"); p.set_process_unhandled_input(false)
 	for i in 90: await get_tree().physics_frame
 	for want: float in [2.5, 5.5, 7.5, 8.5]:

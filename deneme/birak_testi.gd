@@ -12,7 +12,7 @@ func ores() -> Array: return main.find_children("*", "OrePiece", true, false).fi
 func put(x: float, z: float, yaw: float) -> void:
 	p.velocity = Vector3.ZERO; p.global_position = Vector3(x, t.ground_height(Vector3(x, 0, z)) + 0.05, z); p.rotation.y = yaw; p.reset_physics_interpolation(); await wait(0.3)
 func _ready() -> void:
-	main = load("res://scenes/world/main.tscn").instantiate(); add_child(main); GameState.day_time = 130.0; TranslationServer.set_locale("tr")
+	main = load("res://deneme/kayitsiz.gd").sahne(); add_child(main); GameState.day_time = 130.0; TranslationServer.set_locale("tr")
 	var g: Node = load("res://deneme/canli.gd").new(); add_child(g); await g.build(main, Vector3.ZERO); await g.go(main)
 	p = main.get_node("Player"); t = main.get_node("Terrain"); Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	await put(0, 48, 0); var n0 := ores().size()

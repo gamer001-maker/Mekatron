@@ -41,7 +41,7 @@ MSG_EXCAVATOR_ARRIVED,Ekskavatör geldi! Dükkânın solunda,The excavator has a
 MSG_EXCAVATOR_TOO_DEEP,Kepçe buradan daha derine inmiyor,The bucket can't dig any deeper here
 PROMPT_RESCUE,"Çukurdan çıkamıyorsun: [T] basılı tut, en yakın kenara çık","You can't climb out: hold [T] to go to the nearest edge"
 MSG_RESCUED,Çukurdan çıktın,You climbed out of the pit
-UI_HELP,WASD: yürü   Boşluk: zıpla   L: dil   F3: sayaçlar   Esc: fare,WASD: walk   Space: jump   L: language   F3: stats   Esc: mouse
+UI_HELP,WASD: yürü   Boşluk: zıpla   L: dil   F3: sayaçlar   F9 (basılı tut): yeni oyun   Esc: fare,WASD: walk   Space: jump   L: language   F3: stats   F9 (hold): new game   Esc: mouse
 UI_HELP_DRIVE,W/S: ileri / geri   A/D: dön   Fare: etrafa bak,W/S: forward / back   A/D: turn   Mouse: look around
 UI_BAG,Çanta,Bag
 UI_LEVEL,Sv.{level},Lv.{level}
@@ -57,3 +57,12 @@ SHOP_SIDE_WAGES,Günlük maaş,Daily wages
 SHOP_SIDE_DEPOT,Depodaki demir,Iron in depot
 SHOP_NONE,Yok,None
 SHOP_HAVE,Var,Yes
+MSG_LOADED,Kaldığın yerden devam ediyorsun,Welcome back! Your game was loaded
+MSG_SAVE_FAILED,Oyun kaydedilemedi!,The game could not be saved!
+MSG_NEW_GAME_HOLD,Yeni oyun için F9'a basılı tut (kaydın silinir),Hold F9 for a new game (your save will be erased)
+ITEM_BAG_1_DESC,Çantan 3 yerine 5 demir alır,Your bag holds 5 iron instead of 3
+ITEM_BAG_2_DESC,Çantan 5 yerine 8 demir alır,Your bag holds 8 iron instead of 5
+ITEM_WORKER_TRAINING,İşçi geliştirme,Worker training
+ITEM_WORKER_TRAINING_1_DESC,"Bütün işçiler 2 demir taşır, kazma hızı ×1,17 olur","All workers carry 2 iron, digging speed ×1.17"
+ITEM_WORKER_TRAINING_2_DESC,"Bütün işçiler 3 demir taşır, kazma hızı ×1,36 olur","All workers carry 3 iron, digging speed ×1.36"
+ITEM_WORKER_TRAINING_3_DESC,"Bütün işçiler 5 demir taşır, kazma hızı ×1,62 olur","All workers carry 5 iron, digging speed ×1.62"

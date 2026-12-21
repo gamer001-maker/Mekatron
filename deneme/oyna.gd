@@ -1,8 +1,13 @@
 # Gerçekçi denemeyi oynanabilir açar. "test" verilirse kendi kendine kazar ve ölçer.
 extends "res://deneme/cek.gd"
 func _ready() -> void:
-	var test := "test" in OS.get_cmdline_user_args(); GameState.money = 500
-	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main); GameState.day_time = 130.0
+	var test := "test" in OS.get_cmdline_user_args()
+	var main: Node = load("res://scenes/world/main.tscn").instantiate(); var kayit: SaveSystem = main.get_node("SaveSystem"); kayit.path = "user://deneme_kaydi.json"
+	# Denemenin kaydı ayrı dosyada durur, asıl oyunun kaydına dokunmaz. Kayıt yoksa 500 $ ile başlar.
+	var yeni := test or not SaveSystem.has_save(kayit.path)
+	if test: kayit.free()
+	add_child(main)
+	if yeni: GameState.money = 500; GameState.day_time = 130.0
 	EventBus.money_changed.emit(GameState.money); TranslationServer.set_locale("tr")
 	var g: Node = load("res://deneme/canli.gd").new(); g.set("eski_zemin", "eskizemin" in OS.get_cmdline_user_args()); add_child(g); await g.build(main, Vector3.ZERO); g.go(main)
 	if not test: return

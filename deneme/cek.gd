@@ -21,7 +21,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute("res://deneme/cikti")
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	seed(3)
-	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main)
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne(); add_child(main)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; TranslationServer.set_locale("tr"); EventBus.cart_changed.emit(0)
 	main.get_node("Hud/Root/Message").hide()
 	GameState.day_time = 130.0

@@ -1,4 +1,4 @@
-# Tuşlar ve mağaza gerçek oyunda çalışıyor mu: sağ/sol tık kazar, mağaza açılır, kapatma düğmesi kapatır, çanta ve para doğru yazar.
+# Tuşlar ve mağaza gerçek oyunda çalışıyor mu: sol tık ve F kazar, sağ tık kazmaz, mağaza açılır, kapatma düğmesi kapatır, çanta ve para doğru yazar.
 extends Node
 var bad := 0
 func ok(n: String, v: bool, i: Variant = "") -> void:
@@ -8,18 +8,23 @@ func click(b: MouseButton, down: bool) -> void:
 	var e := InputEventMouseButton.new(); e.button_index = b; e.pressed = down; Input.parse_input_event(e)
 func _ready() -> void:
 	TranslationServer.set_locale("tr"); GameState.money = 0
-	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main)
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne(); add_child(main)
 	var hud: Hud = main.get_node("Hud"); var p: Player = main.get_node("Player"); var panel: ShopPanel = hud.get_node("Root/ShopPanel")
 	for i in 20: await get_tree().physics_frame
 	p.global_position = Vector3(0, 0.05, 44); p.rotation.y = 0; p.get_node("Head").rotation.x = -0.8
 	for i in 20: await get_tree().physics_frame
-	for b: MouseButton in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+	for b: MouseButton in [MOUSE_BUTTON_LEFT]:
 		var n0 := GameState.dig_count; click(b, true)
 		for i in 4: await get_tree().process_frame
 		Input.action_press("dig") if not Input.is_action_pressed("dig") and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and InputMap.event_is_action(_ev(b), "dig") else null
 		for i in 130: await get_tree().physics_frame
 		click(b, false); Input.action_release("dig"); await get_tree().process_frame
 		ok("%s tik kazar" % ("sol" if b == 1 else "sag"), GameState.dig_count >= n0 + 2 and InputMap.event_is_action(_ev(b), "dig"), GameState.dig_count - n0)
+	ok("sag tik kazmaz", not InputMap.event_is_action(_ev(MOUSE_BUTTON_RIGHT), "dig"))
+	var f := InputEventKey.new(); f.physical_keycode = KEY_F; f.pressed = true; var n1 := GameState.dig_count; Input.parse_input_event(f)
+	for i in 130: await get_tree().physics_frame
+	f = f.duplicate(); f.pressed = false; Input.parse_input_event(f); await get_tree().process_frame; await get_tree().process_frame
+	ok("F basili tutunca kazar, birakinca durur", GameState.dig_count >= n1 + 2 and not Input.is_action_pressed("dig"), GameState.dig_count - n1)
 	GameState.hand_ore = 2; ok("canta yazisi", hud._bag.get_node("Row/Text/Line/Count").text == "2 / 3")
 	ok("Q ipucu parlak", hud._keys.get_node("Drop").modulate.a == 1.0); GameState.hand_ore = 0; ok("el bosken Q soluk", hud._keys.get_node("Drop").modulate.a < 1.0)
 	EventBus.shop_requested.emit(); ok("magaza acildi", panel.visible and GameState.ui_open)

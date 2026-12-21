@@ -82,7 +82,7 @@ func _clock(seconds: float) -> String:
 func _refresh() -> void:
 	var balance: Stage1Balance = GameState.BALANCE
 	_set_shown_money(_shown_money)
-	_show_load(_bag, "UI_BAG", GameState.hand_ore, balance.hand_capacity)
+	_show_load(_bag, "UI_BAG", GameState.hand_ore, GameState.hand_capacity)
 	_show_load(_cart, "UI_CART", GameState.cart_ore, balance.cart_capacity)
 	_show_tool()
 	_show_keys()

@@ -1,5 +1,5 @@
 # İşçi: yakındaki kazılabilir hücreyi seçer, oraya yürür ve kürekle kazar.
-# Elinde yeterli demir olunca depoya taşır. Maaş borcu varken durur.
+# Çantası dolunca demiri depoya taşır. Maaşı ödenmezse çantasındakini depoya bırakıp bekler.
 class_name Worker
 extends Node3D
 
@@ -27,7 +27,7 @@ var carried: int = 0
 var target: Vector2i = Vector2i(-1, -1)
 var state: State = State.SEARCH
 var delivered: int = 0
-## Ödenmemiş maaşı. Sıfırdan büyükken bu işçi çalışmaz.
+## Ödenmemiş maaşı. Sıfırdan büyükken bu işçi kazmaz.
 var unpaid: int = 0
 
 var _terrain: DigTerrain
@@ -35,6 +35,8 @@ var _path: Array[Vector3] = []
 var _after_walk: Callable
 var _timer: float = 0.0
 var _struck: bool = false
+## Depoya demir götürüyor ya da deponun yanındaki bekleme yerine gidiyor.
+var _homeward: bool = false
 var _anim: float = 0.0
 ## Yarım kalabilen arazi gezintisi (bkz. _flood_to).
 ## Hücre numarası (y * boyut + x) -> bir önceki hücrenin numarası; -1 ise henüz varılmadı.
@@ -61,10 +63,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if unpaid > 0:
-		_alert.visible = true
+	_alert.visible = unpaid > 0 or state == State.STOPPED
+	if unpaid > 0 and state != State.STOPPED and not (state == State.WALK and _homeward):
+		_quit_work()
 		return
-	_alert.visible = state == State.STOPPED
 	match state:
 		State.SEARCH:
 			if crew.take_search_turn():
@@ -81,11 +83,20 @@ func _physics_process(delta: float) -> void:
 				_finish_delivery()
 
 
+## Maaşı ödenmeyen işçi kazmayı bırakır. Çantasında demir varsa önce depoya götürür:
+## yoksa demir çantada kilitli kalır, oyuncu onu satıp maaşı ödeyemezdi.
+func _quit_work() -> void:
+	target = Vector2i(-1, -1)
+	state = State.SEARCH
+	if carried > 0 and crew.take_search_turn():
+		_go_deliver()
+
+
 func _process(delta: float) -> void:
 	_anim += delta
 	_body.position.y = absf(sin(_anim * 9.0)) * 0.05 if state == State.WALK else 0.0
 	if state == State.DIG:
-		var t: float = clampf(_timer / economy.worker_dig_time, 0.0, 1.0)
+		var t: float = clampf(_timer / GameState.worker_dig_time, 0.0, 1.0)
 		_shovel.rotation.x = lerpf(-1.1, 0.5, smoothstep(0.25, 0.45, t)) * (1.0 - smoothstep(0.6, 1.0, t))
 	else:
 		_shovel.rotation.x = 0.0
@@ -95,6 +106,23 @@ func _process(delta: float) -> void:
 func start(at: Vector3) -> void:
 	global_position = at
 	state = State.SEARCH
+
+
+func save_state() -> Dictionary:
+	return {
+		"position": SaveSystem.pack_vector(global_position), "yaw": rotation.y,
+		"carried": carried, "delivered": delivered, "unpaid": unpaid,
+	}
+
+
+## İşçi yüklenince yarım kalan işine değil, yeni bir hücre aramaya başlar.
+func load_state(data: Dictionary) -> void:
+	rotation.y = data["yaw"]
+	carried = int(data["carried"])
+	delivered = int(data["delivered"])
+	unpaid = int(data["unpaid"])
+	_load.visible = carried > 0
+	reset_physics_interpolation()
 
 
 ## OreFinder bu işçinin bulduğu demiri verir; kısa süre sonra işçi onu toplar.
@@ -116,7 +144,8 @@ func _in_field() -> bool:
 
 func _search() -> void:
 	target = Vector2i(-1, -1)
-	if carried >= economy.worker_hand_capacity:
+	_homeward = false
+	if carried >= GameState.worker_capacity:
 		_go_deliver()
 		return
 	var start: Vector2i = current_cell() if _in_field() else crew.gate_cell()
@@ -297,12 +326,12 @@ func _begin_dig() -> void:
 
 func _dig(delta: float) -> void:
 	_timer += delta
-	if not _struck and _timer >= economy.worker_dig_time * 0.45:
+	if not _struck and _timer >= GameState.worker_dig_time * 0.45:
 		_struck = true
 		if _terrain.dig(target, self):
 			_dig_sound.play()
 			_speak(grunt_sounds, grunt_chance)
-	if _timer >= economy.worker_dig_time:
+	if _timer >= GameState.worker_dig_time:
 		_speak(sigh_sounds, sigh_chance)
 		state = State.SEARCH
 
@@ -317,6 +346,7 @@ func _speak(sounds: AudioStream, chance: float) -> void:
 
 func _go_deliver() -> void:
 	target = Vector2i(-1, -1)
+	_homeward = true
 	if not _in_field():
 		_path = [crew.depot_point()]
 		_after_walk = _finish_delivery
@@ -342,6 +372,10 @@ func _finish_delivery() -> void:
 		_speak(sigh_sounds, delivery_sigh_chance)
 	_load.visible = false
 	state = State.SEARCH
+	if unpaid > 0:
+		_path = [crew.waiting_point(self)]
+		_after_walk = func() -> void: pass
+		state = State.WALK
 
 
 func _stop() -> void:

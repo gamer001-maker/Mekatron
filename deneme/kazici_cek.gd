@@ -7,7 +7,7 @@ func _ready() -> void:
 	var tag := "eski" if old else "yeni"
 	seed(5)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	var main: Node = load("res://scenes/world/main.tscn").instantiate()
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne()
 	add_child(main)
 	GameState.day_time = 130.0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

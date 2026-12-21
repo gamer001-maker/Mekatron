@@ -142,6 +142,9 @@ func go(main: Node) -> void:
 			await get_tree().process_frame
 			tmp.free()
 		set_meta("isci_no", 0)
+	# Kayıttan gelen işçi ve ekskavatörler sahne kurulurken eklenmiştir.
+	for kind in ["Worker", "Excavator"]:
+		for n in main.find_children("*", kind, true, false): dress(n)
 	if not eski_zemin: zemin = load("res://deneme/zemin.gd").new(); add_child(zemin); zemin.setup_ground(main, self)
 	if not eski_cevre: var cv: Node3D = load("res://deneme/cevre.gd").new(); add_child(cv); cv.setup_land(main, self)
 	if not eski_gun: gun = load("res://deneme/gun.gd").new(); add_child(gun); gun.setup(main)

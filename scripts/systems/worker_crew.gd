@@ -19,6 +19,7 @@ var _last_search_frame: int = -1
 
 
 func _ready() -> void:
+	add_to_group(SaveSystem.GROUP)
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	EventBus.item_bought.connect(_on_item_bought)
 
@@ -33,13 +34,31 @@ func workers() -> Array[Worker]:
 
 func hire() -> Worker:
 	work_anchor = _choose_anchor()
+	var worker: Worker = _add_worker(depot_point() + Vector3(randf_range(-0.6, 0.6), 0.0, randf_range(-0.6, 0.6)))
+	EventBus.worker_hired.emit(workers().size())
+	return worker
+
+
+func _add_worker(at: Vector3) -> Worker:
 	var worker: Worker = worker_scene.instantiate() as Worker
 	worker.economy = economy
 	worker.crew = self
 	add_child(worker)
-	worker.start(depot_point() + Vector3(randf_range(-0.6, 0.6), 0.0, randf_range(-0.6, 0.6)))
-	EventBus.worker_hired.emit(workers().size())
+	worker.start(at)
 	return worker
+
+
+func save_state() -> Dictionary:
+	return {
+		"anchor": [work_anchor.x, work_anchor.y],
+		"workers": workers().map(func(worker: Worker) -> Dictionary: return worker.save_state()),
+	}
+
+
+func load_state(data: Dictionary) -> void:
+	work_anchor = Vector2i(int(data["anchor"][0]), int(data["anchor"][1]))
+	for saved: Dictionary in data["workers"]:
+		_add_worker(SaveSystem.unpack_vector(saved["position"])).load_state(saved)
 
 
 ## Çalışma alanının yarıçapları (hücre). Önce dar alanda, yer kalmazsa daha geniş alanda arar.
@@ -74,6 +93,12 @@ func is_reserved_edge(cell: Vector2i) -> bool:
 
 func depot_point() -> Vector3:
 	return depot_marker.global_position
+
+
+## Maaşını bekleyen işçinin duracağı yer: deponun önünde yan yana dizilirler.
+func waiting_point(worker: Worker) -> Vector3:
+	var index: int = workers().find(worker)
+	return depot_point() + Vector3(-0.8 - 0.9 * (index / 5), 0.0, 0.9 * (index % 5))
 
 
 ## Kapıya en yakın, dışarıdan girilebilen kenar hücresi.

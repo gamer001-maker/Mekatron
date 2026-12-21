@@ -33,3 +33,6 @@ Geri dönmek için: `git switch main`
 
 Dokular, ağaç modeli ve gökyüzü [Poly Haven](https://polyhaven.com) sitesinden, CC0 lisanslı.
 İşçi, ekskavatör, dükkân, depo, pano, araba ve kürek modelleri kodla çizilir.
+
+**Mağaza ve ekran:** Çanta, işçi ve kürek geliştirmeleri mağazada. Kürek **sol tık** ya da **F** ile vurur.
+**Kayıt:** Deneme kendi dosyasına kaydeder (`deneme_kaydi.json`), asıl oyunun kaydına dokunmaz. Baştan başlamak için F9'a basılı tut.

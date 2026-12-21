@@ -16,7 +16,7 @@ func reachable_exit(w: Worker) -> bool:
 			if t.grid.has_cell(n) and not seen.has(n) and t.is_step(c, n): seen[n] = true; q.append(n)
 	return false
 func _ready() -> void:
-	main = load("res://scenes/world/main.tscn").instantiate(); add_child(main)
+	main = load("res://deneme/kayitsiz.gd").sahne(); add_child(main)
 	t = main.get_node("Terrain"); crew = main.get_node("WorkerCrew"); shop = main.get_node("Shop")
 	var p: Player = main.get_node("Player"); p.global_position = Vector3(-30, 0, 58)
 	await frames(20)
@@ -42,7 +42,7 @@ func _ready() -> void:
 	var rate := (got + held) / minutes / 3.0
 	print("isci basina dakikada demir (depoya gelen + elde): %.2f  depoya gelen %d" % [rate, got])
 	ok("isciler depoya demir getirdi", got > 10, got)
-	ok("uzak alanda isci hizi 1,2-3 arasi", rate > 1.2 and rate < 3.0, rate)
+	ok("uzak alanda gelismemis isci hizi 0,7-3 arasi", rate > 0.7 and rate < 3.0, rate)
 	ok("hic isci sikismadi", trapped == 0 and stops == 0, [trapped, stops])
 	var deepest := 0.0; var dug := 0
 	for y in t.grid.size: for x in t.grid.size:
@@ -77,7 +77,8 @@ func _ready() -> void:
 	ok("8$ ile 1 isci odendi, 2'si alacakli", msg.size() == 1 and msg[0][0] == 15 and GameState.debt == 10 and GameState.money == 3 and ws3[0].unpaid == 0 and ws3[1].unpaid == 5 and ws3[2].unpaid == 5, [msg, GameState.debt, GameState.money])
 	var hud_debt: Label = main.get_node("Hud/Root/Stats/Debt")
 	ok("yazi: 2 isci duruyor", hud_debt.visible and hud_debt.text.contains("2 "), hud_debt.text)
-	await frames(60 * 10)
+	await frames(60 * 45)
+	ok("alacaklilarin cantasi bos", ws3[1].carried == 0 and ws3[2].carried == 0)
 	ok("odenen isaretsiz, alacaklilar isaretli", not ws3[0].get_node("Alert").visible and ws3[1].get_node("Alert").visible and ws3[2].get_node("Alert").visible)
 	var d1 := GameState.dig_count; var t1 := ws3[1].global_position; var walked := 0.0; var last := ws3[0].global_position
 	for i in 15 * 6:

@@ -2,7 +2,7 @@
 extends "res://deneme/oyna.gd"
 func _ready() -> void:
 	GameState.money = 500
-	var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main)
+	var main: Node = load("res://deneme/kayitsiz.gd").sahne(); add_child(main)
 	var g: Node = load("res://deneme/canli.gd").new(); add_child(g); await g.build(main, Vector3.ZERO); g.go(main)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED; var p: Player = main.get_node("Player"); var shop: Shop = main.get_node("Shop")
 	for it in shop.items: if it.id == &"excavator": shop.buy(it)

@@ -294,7 +294,7 @@ func _process(delta: float) -> void:
 	if delta > 0.0:
 		speed = lerpf(speed, minf(moved / delta, 4.0) / 3.2, 1.0 - exp(-10.0 * delta))
 	yaw = lerp_angle(yaw, w.rotation.y, 1.0 - exp(-12.0 * delta))
-	var stopped := w.unpaid > 0 or w.state == Worker.State.STOPPED
+	var stopped := w.state == Worker.State.STOPPED or (w.unpaid > 0 and w.state != Worker.State.WALK)
 	# Arama yalnız bir an sürer; o sırada önceki hareket korunur.
 	hold += delta
 	var want := 2 if stopped else (1 if w.state == Worker.State.DIG else 0)
@@ -319,7 +319,7 @@ func animate_worker(at: Vector3, delta: float) -> void:
 	var lh := Vector3(-0.27, 0.9 + 0.08 * absf(swing) * walking, -0.05 + 0.3 * swing * walking)
 	var full := 0.0
 	if act == 1:
-		var p := clampf(w._timer / w.economy.worker_dig_time, 0.0, 1.0)
+		var p := clampf(w._timer / GameState.worker_dig_time, 0.0, 1.0)
 		var i := 0
 		while i < DIG.size() - 2 and p > DIG[i + 1][0]:
 			i += 1

@@ -18,6 +18,12 @@ extends Resource
 @export_group("Etki")
 ## 0'dan büyükse kürek darbe süresini bu değere indirir.
 @export var dig_time: float = 0.0
+## 0'dan büyükse oyuncunun çantası bu kadar demir alır.
+@export var hand_capacity: int = 0
+## 0'dan büyükse her işçi bu kadar demir taşır.
+@export var worker_capacity: int = 0
+## 0'dan büyükse işçilerin darbe süresini bu değere indirir.
+@export var worker_dig_time: float = 0.0
 
 
 func current_price() -> int:

@@ -13,7 +13,7 @@ func watch(root: Node, sec: float) -> float:
 func report(n: String, peak: float) -> void:
 	print("%s tepe=%.1f dB  %s" % [n, peak, ", ".join(seen.keys())]); seen.clear()
 func _ready() -> void:
-	GameState.money = 2000; var main: Node = load("res://scenes/world/main.tscn").instantiate(); add_child(main); GameState.day_time = 130.0
+	GameState.money = 2000; var main: Node = load("res://deneme/kayitsiz.gd").sahne(); add_child(main); GameState.day_time = 130.0
 	var g: Node = load("res://deneme/canli.gd").new(); add_child(g); await g.build(main, Vector3.ZERO); await g.go(main)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var p: Player = main.get_node("Player"); var t: DigTerrain = main.get_node("Terrain"); p.set_process_unhandled_input(false)
