@@ -11,19 +11,40 @@ const VERSION: int = 1
 @export var path: String = DEFAULT_PATH
 ## Kendiliğinden kayıt aralığı (saniye). Satın alınca, gün bitince ve oyun kapanınca da kaydedilir.
 @export var autosave_interval: float = 60.0
-## Yeni oyun tuşuna bu kadar basılı tutulur (ana menü gelene kadar geçici çözüm).
-@export var new_game_hold: float = 2.0
 
 var _data: Dictionary = {}
 var _enabled: bool = true
 var _loaded: bool = false
 var _timer: float = 0.0
-var _hold: float = 0.0
 
 
 ## Devam edilebilecek bir kayıt var mı.
 static func has_save(at: String = DEFAULT_PATH) -> bool:
-	return FileAccess.file_exists(at) or FileAccess.file_exists(at + ".bak")
+	return is_enabled() and (FileAccess.file_exists(at) or FileAccess.file_exists(at + ".bak"))
+
+
+## Testler gerçek kaydı bozmasın diye kayıt kapatılabilir: godot --path . -- --no-save
+static func is_enabled() -> bool:
+	return not OS.get_cmdline_user_args().has("--no-save")
+
+
+## Kayıttaki ortak değerler (gün, para...), oyunu yüklemeden. Okunamıyorsa boş sözlük.
+static func peek(at: String = DEFAULT_PATH) -> Dictionary:
+	for file: String in [at, at + ".bak"]:
+		var data: Dictionary = _parse(file)
+		if not data.is_empty():
+			return data["game"]
+	return {}
+
+
+## Yeni oyuna yer açar. Eski kayıt save.json.old olarak saklanır.
+static func discard_save(at: String = DEFAULT_PATH) -> void:
+	if not is_enabled():
+		return
+	if FileAccess.file_exists(at):
+		_move(at, at + ".old")
+	if FileAccess.file_exists(at + ".bak"):
+		DirAccess.remove_absolute(at + ".bak")
 
 
 static func pack_vector(value: Vector3) -> Array:
@@ -35,12 +56,12 @@ static func unpack_vector(value: Array) -> Vector3:
 
 
 func _ready() -> void:
-	# Testler gerçek kaydı bozmasın: godot --path . -- --no-save
-	_enabled = not OS.get_cmdline_user_args().has("--no-save")
+	_enabled = is_enabled()
 	if _enabled:
 		_data = _read()
 	# Para gibi değerler, onları açılışta okuyan düğümlerden (arayüz, depo) önce yüklenir.
 	GameState.load_state(_data.get("game", {}))
+	EventBus.save_requested.connect(save_game)
 	EventBus.day_ended.connect(func(_day: int, _income: int) -> void: save_game.call_deferred())
 	EventBus.item_bought.connect(func(_item: ShopItem) -> void: save_game.call_deferred())
 	# Arazi, işçiler ve oyuncu ancak sahne hazır olunca yerlerine konabilir.
@@ -51,12 +72,6 @@ func _process(delta: float) -> void:
 	_timer += delta
 	if _timer >= autosave_interval:
 		save_game()
-	if Input.is_action_just_pressed("new_game"):
-		EventBus.message_requested.emit("MSG_NEW_GAME_HOLD")
-	_hold = _hold + delta if Input.is_action_pressed("new_game") else 0.0
-	if _hold >= new_game_hold:
-		_hold = 0.0
-		start_new_game()
 
 
 func _notification(what: int) -> void:
@@ -77,18 +92,6 @@ func save_game() -> bool:
 	return ok
 
 
-## Kaydı siler ve oyunu baştan başlatır. Eski kayıt save.json.old olarak saklanır.
-func start_new_game() -> void:
-	if _enabled:
-		if FileAccess.file_exists(path):
-			_move(path, path + ".old")
-		if FileAccess.file_exists(path + ".bak"):
-			DirAccess.remove_absolute(path + ".bak")
-	_loaded = false
-	GameState.load_state({})
-	get_tree().reload_current_scene()
-
-
 func _load_world() -> void:
 	var nodes: Dictionary = _data.get("nodes", {})
 	# Grup sahne sırasındadır: önce arazi, sonra işçiler ve makineler, en son oyuncu.
@@ -106,10 +109,8 @@ func _read() -> Dictionary:
 	for file: String in [path, path + ".bak"]:
 		if not FileAccess.file_exists(file):
 			continue
-		var json: JSON = JSON.new()
-		if json.parse(FileAccess.get_file_as_string(file)) == OK and json.data is Dictionary \
-				and (json.data as Dictionary).has("game"):
-			var data: Dictionary = json.data
+		var data: Dictionary = _parse(file)
+		if not data.is_empty():
 			if int(data.get("version", 0)) <= VERSION:
 				return data
 			# Daha yeni bir sürümün kaydı: üstüne yazıp bozmamak için kayıt kapatılır.
@@ -119,6 +120,17 @@ func _read() -> Dictionary:
 		push_warning("Kayıt okunamadı: %s" % file)
 		_move(file, file + ".broken")
 	return {}
+
+
+## Dosya yoksa, bozuksa ya da bir kayıt değilse boş sözlük döner.
+static func _parse(file: String) -> Dictionary:
+	if not FileAccess.file_exists(file):
+		return {}
+	var json: JSON = JSON.new()
+	if json.parse(FileAccess.get_file_as_string(file)) != OK or not json.data is Dictionary:
+		return {}
+	var data: Dictionary = json.data
+	return data if data.get("game") is Dictionary else {}
 
 
 ## Önce geçici dosyaya yazar: yazarken elektrik kesilse bile eski kayıt sağlam kalır.
@@ -136,7 +148,7 @@ func _write(data: Dictionary) -> bool:
 	return _move(temp, path)
 
 
-func _move(from: String, to: String) -> bool:
+static func _move(from: String, to: String) -> bool:
 	if FileAccess.file_exists(to):
 		DirAccess.remove_absolute(to)
 	return DirAccess.rename_absolute(from, to) == OK

@@ -84,7 +84,7 @@ func load_state(data: Dictionary) -> void:
 	hand_ore = int(data.get("hand_ore", 0))
 	cart_ore = int(data.get("cart_ore", 0))
 	depot_ore = int(data.get("depot_ore", 0))
-	money = int(data.get("money", 0))
+	money = int(data.get("money", ECONOMY.starting_money))
 
 
 func is_hand_full() -> bool:
