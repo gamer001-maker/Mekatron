@@ -7,6 +7,8 @@ const GRAVITY: float = 12.0
 const ACCELERATION: float = 30.0
 const MASK_DIG: int = 1 | 2 | 8
 const MASK_INTERACT: int = 1 | 2 | 4 | 8
+## Havada bundan uzun kalınca inişte adım sesi çalar (saniye).
+const LANDING_AIR_TIME: float = 0.25
 const EYE_HEIGHT: float = 1.55
 const SHOVEL_REST: Vector3 = Vector3(0.36, -0.4, -0.55)
 
@@ -21,6 +23,7 @@ var _looked_at: Node = null
 var _dig_elapsed: float = -1.0
 var _dig_hit_done: bool = false
 var _camera_offset: float = 0.0
+var _air_time: float = 0.0
 var _last_prompt: String = ""
 var _terrain: DigTerrain
 
@@ -31,6 +34,7 @@ var _terrain: DigTerrain
 @onready var _highlight: CellHighlight = $CellHighlight
 @onready var _dirt: CPUParticles3D = $Dirt
 @onready var _dig_sound: AudioStreamPlayer = $DigSound
+@onready var _footsteps: Footsteps = $Footsteps
 
 
 func _ready() -> void:
@@ -96,6 +100,18 @@ func _move(delta: float) -> void:
 		_push_cart(before)
 	if was_on_floor and is_on_floor():
 		_camera_offset = clampf(_camera_offset + before.y - global_position.y, -0.6, 0.6)
+	_update_footsteps(before, delta)
+
+
+func _update_footsteps(before: Vector3, delta: float) -> void:
+	if not is_on_floor():
+		_air_time += delta
+		return
+	var depth: float = _terrain.depth_of(_terrain.cell_at(global_position))
+	if _air_time > LANDING_AIR_TIME:
+		_footsteps.step(depth)
+	_air_time = 0.0
+	_footsteps.walk(Vector2(global_position.x - before.x, global_position.z - before.z).length(), depth)
 
 
 ## Bir darbelik (0,25 m) basamakları zıplamadan çıkar.
@@ -230,7 +246,6 @@ func _impact_time() -> float:
 func _strike() -> void:
 	if not _has_target or not _terrain.dig(target, self):
 		return
-	_dig_sound.pitch_scale = randf_range(0.88, 1.12)
 	_dig_sound.play()
 	_dirt.global_position = _terrain.cell_top(target) + Vector3.UP * 0.1
 	_dirt.color = Palette.SOIL_TOP if _terrain.depth_of(target) <= 1.001 else Palette.SOIL_DEEP
