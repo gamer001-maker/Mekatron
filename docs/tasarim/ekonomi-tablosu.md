@@ -17,6 +17,8 @@ $35 ile başlar, işçiler para yettikçe alınır, maaş her 10 dakikada kesili
 2 işçiyle ~39,6 dk, 3 işçiyle ~40,0 dk'da alınır (Mehmet'in modelinde ~42 dk). İşçinin net hızı
 dakikada 1,5 demire düşerse 47-48 dk olur. Oyunda ölçülüp #46'daki denge turunda ayarlanır.
 
+> **Geçici:** test için `starting_money` şu an **$300**. Denge turunda (#46) $20'ye döndürülecek.
+
 **Başlangıç parası: $20** (`data/economy_balance.tres`, `starting_money`). Mehmet oynarken oyunun
 başını zor bulduğu için eklendi (2026-12-21). İlk işçiyi ya da Kürek Hız I'i hemen almaya yeter.
 Yukarıdaki süreler bu paradan önce hesaplandı: işçi baştan alınabilir, ekskavatör de daha erken gelir.
