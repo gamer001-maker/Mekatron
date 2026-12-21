@@ -11,6 +11,15 @@ const SEARCH_LIMIT: int = 6000
 const CLAIM_DELAY: float = 0.6
 const STUCK_WAIT: float = 3.0
 
+@export_group("Ses")
+@export var grunt_sounds: AudioStream
+@export var sigh_sounds: AudioStream
+## Kürek darbesinde zorlanma sesi çıkarma ihtimali.
+@export_range(0.0, 1.0) var grunt_chance: float = 0.15
+## Darbeden sonra ve depoya demir bırakınca oflama ihtimali.
+@export_range(0.0, 1.0) var sigh_chance: float = 0.03
+@export_range(0.0, 1.0) var delivery_sigh_chance: float = 0.6
+
 var economy: EconomyBalance
 var crew: WorkerCrew
 var carried: int = 0
@@ -37,6 +46,9 @@ var _head: int = 0
 @onready var _shovel: Node3D = $Body/Shovel
 @onready var _load: Node3D = $Body/Load
 @onready var _alert: Label3D = $Alert
+@onready var _dig_sound: AudioStreamPlayer3D = $DigSound
+@onready var _voice: AudioStreamPlayer3D = $Voice
+@onready var _footsteps: Footsteps = $Footsteps
 
 
 func _ready() -> void:
@@ -44,6 +56,8 @@ func _ready() -> void:
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	_load.visible = false
 	_alert.visible = false
+	# Her işçinin sesi biraz farklı olsun.
+	_voice.pitch_scale = randf_range(0.9, 1.1)
 
 
 func _physics_process(delta: float) -> void:
@@ -265,6 +279,7 @@ func _walk(delta: float) -> void:
 		_path.pop_front()
 	else:
 		global_position += flat.normalized() * step
+		_footsteps.walk(step, _terrain.depth_of(current_cell()))
 		_face(goal)
 	var ground: float = _terrain.ground_height(global_position)
 	global_position.y = move_toward(global_position.y, ground, 4.0 * delta)
@@ -284,9 +299,20 @@ func _dig(delta: float) -> void:
 	_timer += delta
 	if not _struck and _timer >= economy.worker_dig_time * 0.45:
 		_struck = true
-		_terrain.dig(target, self)
+		if _terrain.dig(target, self):
+			_dig_sound.play()
+			_speak(grunt_sounds, grunt_chance)
 	if _timer >= economy.worker_dig_time:
+		_speak(sigh_sounds, sigh_chance)
 		state = State.SEARCH
+
+
+## İşçi konuşurken ikinci bir ses başlatmaz.
+func _speak(sounds: AudioStream, chance: float) -> void:
+	if _voice.playing or randf() >= chance:
+		return
+	_voice.stream = sounds
+	_voice.play()
 
 
 func _go_deliver() -> void:
@@ -313,6 +339,7 @@ func _finish_delivery() -> void:
 		GameState.depot_ore += carried
 		delivered += carried
 		carried = 0
+		_speak(sigh_sounds, delivery_sigh_chance)
 	_load.visible = false
 	state = State.SEARCH
 

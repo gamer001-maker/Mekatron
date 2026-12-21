@@ -1,0 +1,21 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_01.wav" id="1_5vi3v"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_02.wav" id="2_7vqg1"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_03.wav" id="3_l3xbm"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_04.wav" id="4_sgjx1"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_05.wav" id="5_h3xh8"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_06.wav" id="6_l1eub"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh_07.wav" id="7_15vej"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 7
+stream_0/stream = ExtResource("1_5vi3v")
+stream_1/stream = ExtResource("2_7vqg1")
+stream_2/stream = ExtResource("3_l3xbm")
+stream_3/stream = ExtResource("4_sgjx1")
+stream_4/stream = ExtResource("5_h3xh8")
+stream_5/stream = ExtResource("6_l1eub")
+stream_6/stream = ExtResource("7_15vej")

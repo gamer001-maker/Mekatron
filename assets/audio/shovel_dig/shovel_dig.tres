@@ -1,0 +1,21 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_01.wav" id="1_rb4yh"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_02.wav" id="2_lewqw"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_03.wav" id="3_p51yd"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_04.wav" id="4_sb0o4"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_05.wav" id="5_8qxgl"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_06.wav" id="6_57mg2"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig_07.wav" id="7_1ghmp"]
+
+[resource]
+random_pitch = 1.08
+random_volume_offset_db = 1.5
+streams_count = 7
+stream_0/stream = ExtResource("1_rb4yh")
+stream_1/stream = ExtResource("2_lewqw")
+stream_2/stream = ExtResource("3_p51yd")
+stream_3/stream = ExtResource("4_sb0o4")
+stream_4/stream = ExtResource("5_8qxgl")
+stream_5/stream = ExtResource("6_57mg2")
+stream_6/stream = ExtResource("7_1ghmp")

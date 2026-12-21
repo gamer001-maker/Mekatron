@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/machines/excavator.gd" id="1_2s6wv"]
 [ext_resource type="Resource" path="res://data/excavator_balance.tres" id="2_cuduf"]
-[ext_resource type="AudioStream" path="res://assets/audio/dig.wav" id="3_0q1mn"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_bucket/excavator_bucket.tres" id="3_0q1mn"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_engine/excavator_engine.tres" id="snd_engine"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_tracks/excavator_tracks.tres" id="snd_tracks"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_arm_lower/excavator_arm_lower_01.wav" id="snd_lower"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_arm_raise/excavator_arm_raise_01.wav" id="snd_raise"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_74kto"]
 size = Vector3(2.4, 2.4, 3.1)
@@ -112,6 +116,8 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_2s6wv")
 settings = ExtResource("2_cuduf")
+arm_lower_sound = ExtResource("snd_lower")
+arm_raise_sound = ExtResource("snd_raise")
 
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1102859376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
@@ -214,4 +220,29 @@ color = Color(0.6039216, 0.41960785, 0.2627451, 1)
 
 [node name="DigSound" type="AudioStreamPlayer3D" parent="." unique_id=2725093]
 stream = ExtResource("3_0q1mn")
-volume_db = 2.0
+volume_db = 0.0
+max_db = -4.0
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.2)
+stream = ExtResource("snd_engine")
+volume_db = -8.0
+max_db = -3.0
+unit_size = 4.0
+max_distance = 60.0
+
+[node name="TrackSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417742]
+stream = ExtResource("snd_tracks")
+volume_db = -8.0
+max_db = -5.0
+unit_size = 4.0
+max_distance = 50.0
+
+[node name="ArmSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2)
+stream = ExtResource("snd_lower")
+volume_db = -6.0
+max_db = -5.0
+unit_size = 6.0
+max_polyphony = 2
+max_distance = 50.0
