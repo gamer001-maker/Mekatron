@@ -7,6 +7,10 @@ const GRAVITY: float = 12.0
 const ACCELERATION: float = 30.0
 const MASK_DIG: int = 1 | 2 | 8
 const MASK_INTERACT: int = 1 | 2 | 4 | 8
+## Havada bundan uzun kalınca inişte adım sesi çalar (saniye).
+const LANDING_AIR_TIME: float = 0.25
+## Eldeki demirin atıldığı uzaklık (metre).
+const THROW_DISTANCE: float = 1.6
 const EYE_HEIGHT: float = 1.55
 const SHOVEL_REST: Vector3 = Vector3(0.36, -0.4, -0.55)
 
@@ -16,11 +20,14 @@ var cart: Wheelbarrow = null
 ## Bindiği araç (ekskavatör). Binmişken oyuncu gizlenir ve hareket etmez.
 var vehicle: Node3D = null
 var target: Vector2i = Vector2i(-1, -1)
+## Bastığı zeminin çarpışma katmanı. Gerçekçi denemede yumuşak zemine çevrilir.
+var ground_mask: int = 1
 var _has_target: bool = false
 var _looked_at: Node = null
 var _dig_elapsed: float = -1.0
 var _dig_hit_done: bool = false
 var _camera_offset: float = 0.0
+var _air_time: float = 0.0
 var _last_prompt: String = ""
 var _terrain: DigTerrain
 
@@ -31,14 +38,36 @@ var _terrain: DigTerrain
 @onready var _highlight: CellHighlight = $CellHighlight
 @onready var _dirt: CPUParticles3D = $Dirt
 @onready var _dig_sound: AudioStreamPlayer = $DigSound
+@onready var _footsteps: Footsteps = $Footsteps
 
 
 func _ready() -> void:
 	add_to_group("player")
+	add_to_group(SaveSystem.GROUP)
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	EventBus.hand_changed.connect(func(count: int) -> void: _hand_ore.visible = count > 0)
 	_hand_ore.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func save_state() -> Dictionary:
+	return {
+		"position": SaveSystem.pack_vector(global_position),
+		"yaw": rotation.y, "pitch": _head.rotation.x,
+		# Bindiği ekskavatörün sırası; yayaysa -1.
+		"vehicle": get_tree().get_nodes_in_group("excavators").find(vehicle),
+	}
+
+
+func load_state(data: Dictionary) -> void:
+	global_position = SaveSystem.unpack_vector(data["position"])
+	rotation.y = data["yaw"]
+	_head.rotation.x = data["pitch"]
+	reset_physics_interpolation()
+	var excavators: Array[Node] = get_tree().get_nodes_in_group("excavators")
+	var index: int = int(data["vehicle"])
+	if index >= 0 and index < excavators.size():
+		excavators[index].call("interact", self)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -57,6 +86,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.action_release("dig")
 	elif event.is_action_pressed("interact"):
 		_interact()
+	elif event.is_action_pressed("drop_ore"):
+		_drop_ore()
 
 
 func _physics_process(delta: float) -> void:
@@ -96,6 +127,18 @@ func _move(delta: float) -> void:
 		_push_cart(before)
 	if was_on_floor and is_on_floor():
 		_camera_offset = clampf(_camera_offset + before.y - global_position.y, -0.6, 0.6)
+	_update_footsteps(before, delta)
+
+
+func _update_footsteps(before: Vector3, delta: float) -> void:
+	if not is_on_floor():
+		_air_time += delta
+		return
+	var depth: float = _terrain.depth_of(_terrain.cell_at(global_position))
+	if _air_time > LANDING_AIR_TIME:
+		_footsteps.step(depth)
+	_air_time = 0.0
+	_footsteps.walk(Vector2(global_position.x - before.x, global_position.z - before.z).length(), depth)
 
 
 ## Bir darbelik (0,25 m) basamakları zıplamadan çıkar.
@@ -127,8 +170,8 @@ func _push_cart(before: Vector3) -> void:
 
 func _ray(mask: int) -> Dictionary:
 	var from: Vector3 = _camera.global_position
-	var to: Vector3 = from - _camera.global_basis.z * balance.reach
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, mask, [get_rid()])
+	var to: Vector3 = from - _camera.global_basis.z * (minf(balance.reach, 5.0) if mask == MASK_INTERACT else balance.reach)
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, (mask & ~1) | ground_mask, [get_rid()])
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 
@@ -140,7 +183,7 @@ func _update_aim() -> void:
 		prompt = "PROMPT_RELEASE"
 	else:
 		var hit: Dictionary = _ray(MASK_DIG)
-		if hit and (hit["collider"] as CollisionObject3D).collision_layer == 1:
+		if hit and (hit["collider"] as CollisionObject3D).collision_layer & ground_mask:
 			target = _terrain.target_cell(hit["position"], hit["normal"])
 			_has_target = _terrain.grid.has_cell(target)
 		var seen: Dictionary = _ray(MASK_INTERACT)
@@ -161,6 +204,24 @@ func _interact() -> void:
 		release_cart()
 	elif is_instance_valid(_looked_at):
 		_looked_at.call("interact", self)
+
+
+## Eldeki demirlerden birini öne, yere atar. Önü kapalıysa engelin berisine düşer.
+func _drop_ore() -> void:
+	if GameState.hand_ore == 0 or cart != null:
+		return
+	var from: Vector3 = global_position + Vector3.UP * 1.1
+	var forward: Vector3 = -global_basis.z
+	var reach: float = THROW_DISTANCE + 0.3
+	# Alçaktan bakılır: tezgâh ve el arabası da engel sayılsın.
+	var low: Vector3 = global_position + Vector3.UP * 0.35
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		low, low + forward * reach, MASK_DIG, [get_rid()])
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit:
+		reach = low.distance_to(hit["position"])
+	GameState.hand_ore -= 1
+	EventBus.ore_thrown.emit(from, forward * maxf(reach - 0.3, 0.0))
 
 
 func enter_vehicle(new_vehicle: Node3D) -> void:
@@ -230,7 +291,6 @@ func _impact_time() -> float:
 func _strike() -> void:
 	if not _has_target or not _terrain.dig(target, self):
 		return
-	_dig_sound.pitch_scale = randf_range(0.88, 1.12)
 	_dig_sound.play()
 	_dirt.global_position = _terrain.cell_top(target) + Vector3.UP * 0.1
 	_dirt.color = Palette.SOIL_TOP if _terrain.depth_of(target) <= 1.001 else Palette.SOIL_DEEP

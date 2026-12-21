@@ -62,7 +62,8 @@ Her kürek darbesinde, kazılan hücrenin yeni derinliğine göre şans zarı at
 
 ### Taşıma: el arabası
 
-- Oyuncu elinde en fazla **3 demir** taşıyabilir. Yerdeki demire bakıp **E** ile alır.
+- Oyuncunun çantası **3 demir** alır; mağazadan 5, sonra 8 demire çıkar. Yerdeki demire bakıp **E** ile alır,
+  **Q** ile yere atar. Kürek **sol tık** ya da **F** ile vurur.
 - Elindeki demirlerin hepsini el arabasına bakıp **E** ile içine atar. Demir arabada görünür.
 - Araba doluysa **E**, elde demir olsa da arabayı tutar.
 - El arabası kapasitesi: **10 demir**.
@@ -115,7 +116,7 @@ Hedef his: "artık ben kazmasam da para geliyor". Sorun: maaş.
 | --- | --- | --- |
 | İlk işçi | $20 | Mağazadan alınır, depo yanında belirir |
 | Her yeni işçide artış | $5 | 2. işçi $25, 3. işçi $30 |
-| İşçinin net hızı | Dakikada ~2 demir | Kazma, yürüme ve depoya taşıma dahil |
+| İşçinin net hızı | Dakikada ~1,4 demir, son geliştirmede ~2,5 | Kazma, yürüme ve depoya taşıma dahil |
 | Maaş | Günde $5 | Gün sonunda otomatik kesilir |
 
 - İşçi kürekle kazar, oyuncuyla aynı kurallar: darbe başına aynı şans tablosu, en fazla 2 m.
@@ -125,18 +126,23 @@ Hedef his: "artık ben kazmasam da para geliyor". Sorun: maaş.
 - İşçi alandaki **en sığ** hücreyi kazar (aynı derinlikte olanlardan kendine en yakınını). Böylece
   alan kat kat iner, tek sıra hendek açılmaz. Dükkân tarafındaki kenarın 4 hücrelik şeridine kazmaz,
   oradan yalnız geçer.
-- Elinde 3 demir olunca ya da kazacak yer kalmayınca bulduğu demiri depoya taşır.
+- **Geliştirme (Osman, 21 Ara):** İşçi başta 1 demir taşır. Mağazadaki işçi geliştirmesi bütün işçileri
+  birden etkiler: 2, 3, 5 demir taşırlar ve daha hızlı kazarlar.
+- Çantası dolunca ya da kazacak yer kalmayınca bulduğu demiri depoya taşır.
 - **Kimseyi hapsetmeme kuralı:** İşçi bir hücreyi ancak hiçbir komşusu ondan yüksekte değilse kazar.
   Böylece hiçbir basamak 0,25 m'yi geçmez, çukurlar basamaklı bir kase gibi açılır ve her işçi her
   zaman alandan çıkabilir. Alanın kenarındaki hücreler (dışarısı 0 m sayılır) işçilerce kazılmaz.
 - İşçi oyuncunun durduğu hücreye ve hemen yanına kazmaz. İki işçi aynı hücreyi seçmez.
 - Oyuncu kazarak bir işçinin yolunu keserse işçi "!" gösterir ve 3 saniye sonra depoya döner (geçici).
-- İşçinin darbe süresi 1,7 sn, yürüme hızı 3,2 m/sn. Otomatik testte 3 işçiyle 8 dakikada işçi
-  başına dakikada ~1,9 demir (alan depoya yakınken) ve ~1,5 demir (alan 40 m uzaktayken) ölçüldü.
+- İşçinin darbe süresi 1,7 sn, yürüme hızı 3,2 m/sn. Otomatik testte 3 geliştirmesiz işçiyle işçi
+  başına dakikada ~1,4 demir (alan depoya yakınken) ve ~0,9 demir (alan 40 m uzaktayken), son
+  geliştirmede ~2,5 demir (yakın) ölçüldü.
   Uzak kazmak yürüme yüzünden daha az getirir. Kesin ayar #46'da.
 - **Maaş ödenmezse:** Maaşlar işçi işçi ödenir, önce en eski işçiye. Parası ödenen işçi çalışmaya
   devam eder; parası yetmeyen işçi alacaklı kalır ve durur (başında "!" çıkar). Para gelince alacaklı
   işçiler sırayla ödenir ve işe döner. Bir işçiye maaşının bir kısmı ödenmez, para cepte kalır.
+  Duran işçinin çantasında demir varsa önce onu depoya bırakır, sonra deponun yanında bekler; böylece
+  oyuncu o demiri satıp maaşı ödeyebilir (Osman, 21 Ara).
   İşten ayrılmazlar, para eksiye düşmez. (Osman, 21 Ara: 8 $ ve 2 işçiyle ikisinin de durması yanlıştı.)
 
 ## Aşama 3: Makineleşme

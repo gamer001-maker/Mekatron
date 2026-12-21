@@ -2,19 +2,73 @@
 
 [ext_resource type="Script" path="res://scripts/ui/shop_panel.gd" id="1_qecyp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_row.tscn" id="2_sjk1b"]
-[ext_resource type="AudioStream" path="res://assets/audio/cash.wav" id="3_j21la"]
+[ext_resource type="AudioStream" path="res://assets/audio/buy/buy.tres" id="3_j21la"]
+[ext_resource type="AudioStream" path="res://assets/audio/denied/denied.tres" id="snd_denied"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qeixu"]
-bg_color = Color(0.2, 0.19215687, 0.18039216, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.9098039, 0.63529414, 0.22745098, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="FontVariation" id="Bold"]
+variation_embolden = 0.7
+
+[sub_resource type="StyleBoxFlat" id="Win"]
+bg_color = Color(0.075, 0.09, 0.095, 0.93)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 1
+content_margin_left = 26.0
+content_margin_top = 18.0
+content_margin_right = 26.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="Side"]
+bg_color = Color(1, 1, 1, 0.05)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.25)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 1
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Close"]
+bg_color = Color(0.8, 0.16, 0.13, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="CloseH"]
+bg_color = Color(0.95, 0.27, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="Pill"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+corner_detail = 8
+content_margin_left = 12.0
+content_margin_top = 1.0
+content_margin_right = 12.0
+content_margin_bottom = 1.0
 
 [node name="ShopPanel" type="Control" unique_id=45879233]
 layout_mode = 3
@@ -30,48 +84,158 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 0.35)
 
-[node name="Window" type="PanelContainer" parent="." unique_id=1064630417]
+[node name="Window" type="PanelContainer" parent="."]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -230.0
-offset_right = 320.0
-offset_bottom = 230.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_qeixu")
+offset_left = -520.0
+offset_top = -300.0
+offset_right = 520.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Win")
 
-[node name="Margin" type="MarginContainer" parent="Window" unique_id=738930828]
-layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 22
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 22
-
-[node name="Body" type="VBoxContainer" parent="Window/Margin" unique_id=798901463]
+[node name="Body" type="VBoxContainer" parent="Window"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Window/Margin/Body" unique_id=534111289]
+[node name="Header" type="HBoxContainer" parent="Window/Body"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-theme_override_colors/font_color = Color(0.96862745, 0.8156863, 0.27450982, 1)
-theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
-theme_override_constants/outline_size = 8
 
-[node name="List" type="VBoxContainer" parent="Window/Margin/Body" unique_id=1228032596]
+[node name="Money" type="Label" parent="Window/Body/Header"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.36, 0.95, 0.42, 1)
+theme_override_fonts/font = SubResource("Bold")
+
+[node name="Title" type="Label" parent="Window/Body/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("Bold")
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Gap" type="Control" parent="Window/Body/Header"]
+custom_minimum_size = Vector2(148, 0)
+layout_mode = 2
+
+[node name="Close" type="Button" parent="Window/Body/Header"]
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+theme_override_fonts/font = SubResource("Bold")
+theme_override_styles/normal = SubResource("Close")
+theme_override_styles/hover = SubResource("CloseH")
+theme_override_styles/pressed = SubResource("Close")
+text = "X"
+
+[node name="Columns" type="HBoxContainer" parent="Window/Body"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 22
 
-[node name="Hint" type="Label" parent="Window/Margin/Body" unique_id=1939542123]
+[node name="List" type="VBoxContainer" parent="Window/Body/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Side" type="PanelContainer" parent="Window/Body/Columns"]
+custom_minimum_size = Vector2(216, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Side")
+
+[node name="Info" type="VBoxContainer" parent="Window/Body/Columns/Side"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SideTitle" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.9529412, 0.8784314, 0.69411767, 1)
+theme_override_fonts/font = SubResource("Bold")
+horizontal_alignment = 1
+
+[node name="WorkersName" type="Label" parent="Window/Body/Columns/Side/Info"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
-theme_override_colors/font_color = Color(0.9529412, 0.8784314, 0.69411767, 1)
-theme_override_colors/font_outline_color = Color(0.2, 0.19215687, 0.18039216, 1)
-theme_override_constants/outline_size = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+
+[node name="Workers" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(110, 0)
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.09, 0.1, 0.11, 1)
+theme_override_fonts/font = SubResource("Bold")
+theme_override_styles/normal = SubResource("Pill")
+horizontal_alignment = 1
+
+[node name="WagesName" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+
+[node name="Wages" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(110, 0)
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.09, 0.1, 0.11, 1)
+theme_override_fonts/font = SubResource("Bold")
+theme_override_styles/normal = SubResource("Pill")
+horizontal_alignment = 1
+
+[node name="DepotName" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+
+[node name="Depot" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(110, 0)
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.09, 0.1, 0.11, 1)
+theme_override_fonts/font = SubResource("Bold")
+theme_override_styles/normal = SubResource("Pill")
+horizontal_alignment = 1
+
+[node name="ExcavatorName" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+
+[node name="Excavator" type="Label" parent="Window/Body/Columns/Side/Info"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(110, 0)
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.09, 0.1, 0.11, 1)
+theme_override_fonts/font = SubResource("Bold")
+theme_override_styles/normal = SubResource("Pill")
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Window/Body"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.78, 0.8, 0.8, 1)
+horizontal_alignment = 1
 
 [node name="BuySound" type="AudioStreamPlayer" parent="." unique_id=1699788830]
 stream = ExtResource("3_j21la")
-volume_db = -8.0
+volume_db = -5.0
+
+[node name="DeniedSound" type="AudioStreamPlayer" parent="." unique_id=1204417763]
+stream = ExtResource("snd_denied")
+volume_db = -4.0

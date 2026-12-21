@@ -15,24 +15,48 @@ var gap: float = 0.0
 var _holder: Player = null
 var _leaving: Player = null
 var _terrain: DigTerrain
+var _last_position: Vector3
 
 @onready var _load: Node3D = $Load
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _drop_sound: AudioStreamPlayer3D = $DropSound
+@onready var _roll_sound: LoopSound = $RollSound
 
 
 func _ready() -> void:
+	add_to_group(SaveSystem.GROUP)
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	EventBus.cart_changed.connect(_show_load)
 	_show_load(GameState.cart_ore)
+	_last_position = global_position
 
 
 func _physics_process(delta: float) -> void:
 	global_position.y = move_toward(global_position.y, _ground(global_position), FALL_SPEED * delta)
+	_update_roll_sound(delta)
 	# Bırakan oyuncu arabadan uzaklaşana kadar çarpışma kapalı kalır.
 	if _leaving and _flat_distance(_leaving.global_position, global_position) > 1.3:
 		_leaving.remove_collision_exception_with(self)
 		_leaving = null
+
+
+func save_state() -> Dictionary:
+	return {"position": SaveSystem.pack_vector(global_position), "yaw": rotation.y}
+
+
+func load_state(data: Dictionary) -> void:
+	global_position = SaveSystem.unpack_vector(data["position"])
+	rotation.y = data["yaw"]
+	_last_position = global_position
+	reset_physics_interpolation()
+
+
+## Araba yalnız itilirken ses çıkarır; hızlandıkça ses yükselir.
+func _update_roll_sound(delta: float) -> void:
+	var speed: float = _flat_distance(global_position, _last_position) / delta
+	_last_position = global_position
+	var full_speed: float = balance.walk_speed * balance.cart_speed_factor
+	_roll_sound.follow(speed / full_speed if _holder else 0.0, delta)
 
 
 func get_prompt() -> String:

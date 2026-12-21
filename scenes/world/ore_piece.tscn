@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/ore_drop/ore_drop.tres" id="snd_drop"]
 [ext_resource type="Script" path="res://scripts/systems/ore_piece.gd" id="1_wlmrs"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4yta6"]
@@ -80,3 +81,8 @@ initial_velocity_max = 3.0
 scale_amount_min = 0.5
 scale_amount_max = 1.2
 color = Color(0.96862745, 0.8156863, 0.27450982, 1)
+
+[node name="DropSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("snd_drop")
+volume_db = -4.0
+max_db = -4.0

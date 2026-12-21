@@ -1,6 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/worker.gd" id="1_xydr7"]
+[ext_resource type="AudioStream" path="res://assets/audio/shovel_dig/shovel_dig.tres" id="snd_shovel"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_grunt/worker_grunt.tres" id="snd_grunt"]
+[ext_resource type="AudioStream" path="res://assets/audio/worker_sigh/worker_sigh.tres" id="snd_sigh"]
+[ext_resource type="Script" path="res://scripts/systems/footsteps.gd" id="snd_steps"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_grass/step_grass.tres" id="snd_grass"]
+[ext_resource type="AudioStream" path="res://assets/audio/step_dirt/step_dirt.tres" id="snd_dirt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kgpmw"]
 albedo_color = Color(0.32, 0.31333333, 0.30333334, 1)
@@ -75,6 +81,8 @@ rings = 3
 
 [node name="Worker" type="Node3D" unique_id=1486784600]
 script = ExtResource("1_xydr7")
+grunt_sounds = ExtResource("snd_grunt")
+sigh_sounds = ExtResource("snd_sigh")
 
 [node name="Body" type="Node3D" parent="." unique_id=632605065]
 
@@ -128,3 +136,28 @@ modulate = Color(0.8039216, 0.3764706, 0.2627451, 1)
 text = "!"
 font_size = 128
 outline_size = 18
+
+[node name="DigSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417751]
+stream = ExtResource("snd_shovel")
+volume_db = -4.0
+max_db = -3.0
+unit_size = 4.0
+max_distance = 35.0
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="." unique_id=1204417752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+volume_db = -6.0
+max_db = -3.0
+unit_size = 3.0
+max_distance = 25.0
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=1204417753]
+volume_db = -9.0
+max_db = -9.0
+unit_size = 3.0
+max_distance = 20.0
+max_polyphony = 2
+script = ExtResource("snd_steps")
+grass = ExtResource("snd_grass")
+dirt = ExtResource("snd_dirt")
+stride = 1.12

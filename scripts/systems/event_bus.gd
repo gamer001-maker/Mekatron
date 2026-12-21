@@ -11,6 +11,8 @@ signal depot_changed(count: int)
 ## digger: kazan (oyuncu ya da işçi; bilinmiyorsa null).
 signal cell_dug(cell: Vector2i, depth: float, top: Vector3, digger: Node)
 signal ore_found(position: Vector3)
+## Oyuncu elindeki bir demiri attı. from: çıktığı nokta, offset: ne kadar öteye.
+signal ore_thrown(from: Vector3, offset: Vector3)
 signal ore_sold(count: int, income: int)
 ## Gün bitti. income: o gün satıştan gelen para.
 signal day_ended(day: int, income: int)

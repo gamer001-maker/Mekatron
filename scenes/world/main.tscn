@@ -18,6 +18,11 @@
 [ext_resource type="Resource" path="res://data/shop/excavator.tres" id="16_epcct"]
 [ext_resource type="Resource" path="res://data/shop/shovel_speed_1.tres" id="17_jgscq"]
 [ext_resource type="Resource" path="res://data/shop/shovel_speed_2.tres" id="18_7bb5k"]
+[ext_resource type="Resource" path="res://data/shop/bag_1.tres" id="item_bag_1"]
+[ext_resource type="Resource" path="res://data/shop/bag_2.tres" id="item_bag_2"]
+[ext_resource type="Resource" path="res://data/shop/worker_training_1.tres" id="item_worker_training_1"]
+[ext_resource type="Resource" path="res://data/shop/worker_training_2.tres" id="item_worker_training_2"]
+[ext_resource type="Resource" path="res://data/shop/worker_training_3.tres" id="item_worker_training_3"]
 [ext_resource type="Script" path="res://scripts/systems/worker_crew.gd" id="19_ij6fg"]
 [ext_resource type="PackedScene" path="res://scenes/world/worker.tscn" id="20_ww8sa"]
 [ext_resource type="Script" path="res://scripts/machines/excavator_dealer.gd" id="21_ftuoi"]
@@ -31,6 +36,8 @@
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="29_yo2nn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_i503u"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="31_1r4dh"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_day.ogg" id="snd_ambience"]
+[ext_resource type="Script" path="res://scripts/systems/save_system.gd" id="save_system"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmxqb"]
 sky_top_color = Color(0.3647059, 0.5647059, 0.68235296, 1)
@@ -2433,6 +2440,9 @@ light_energy = 0.85
 shadow_enabled = true
 directional_shadow_max_distance = 60.0
 
+[node name="SaveSystem" type="Node" parent="." unique_id=1204417771]
+script = ExtResource("save_system")
+
 [node name="Terrain" type="Node3D" parent="." unique_id=1324134480 groups=["terrain"]]
 script = ExtResource("1_exqdm")
 balance = ExtResource("2_713oj")
@@ -4351,7 +4361,7 @@ sun = NodePath("../Sun")
 
 [node name="Shop" type="Node" parent="." unique_id=110280280]
 script = ExtResource("13_rmdut")
-items = Array[ExtResource("14_wauw2")]([ExtResource("15_dyae1"), ExtResource("16_epcct"), ExtResource("17_jgscq"), ExtResource("18_7bb5k")])
+items = Array[ExtResource("14_wauw2")]([ExtResource("17_jgscq"), ExtResource("18_7bb5k"), ExtResource("item_bag_1"), ExtResource("item_bag_2"), ExtResource("15_dyae1"), ExtResource("item_worker_training_1"), ExtResource("item_worker_training_2"), ExtResource("item_worker_training_3"), ExtResource("16_epcct")])
 
 [node name="WorkerCrew" type="Node3D" parent="." unique_id=1164701151 node_paths=PackedStringArray("depot_marker", "gate_marker")]
 script = ExtResource("19_ij6fg")
@@ -4373,6 +4383,11 @@ spot = NodePath("../ExcavatorSpot")
 
 [node name="ExcavatorSpot" type="Marker3D" parent="." unique_id=2012162830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 56)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=1204417765]
+stream = ExtResource("snd_ambience")
+volume_db = -10.0
+autoplay = true
 
 [node name="PitRescue" type="Node" parent="." unique_id=1123929438]
 script = ExtResource("23_nsftp")

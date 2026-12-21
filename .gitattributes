@@ -27,3 +27,6 @@
 *.otf filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.ogv filter=lfs diff=lfs merge=lfs -text
+
+# Model verisi (glTF)
+*.bin filter=lfs diff=lfs merge=lfs -text
