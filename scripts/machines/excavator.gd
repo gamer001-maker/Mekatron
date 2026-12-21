@@ -11,8 +11,6 @@ const ARM_RAISED: float = 0.35
 const ARM_LOWERED: float = -0.5
 ## Kol kepçe süresinin bu oranında kalkmaya başlar.
 const ARM_RAISE_START: float = 0.6
-## Motor ve palet sesinin açılıp kısılma hızı (saniyede).
-const SOUND_FADE: float = 2.5
 ## İnerken oyuncunun konulabileceği yerler: sağ, sol, arka, ön.
 const EXIT_SPOTS: Array[Vector3] = [Vector3(2.2, 0, 0), Vector3(-2.2, 0, 0), Vector3(0, 0, 2.6), Vector3(0, 0, -2.6)]
 
@@ -34,10 +32,6 @@ var _scoop_done: bool = false
 var _raise_started: bool = false
 ## Son fizik karesinde ne kadar hareket ettiği (0-1). Palet sesi ve motor yükü bundan gelir.
 var _motion: float = 0.0
-var _engine_level: float = 0.0
-var _track_level: float = 0.0
-var _engine_volume: float
-var _track_volume: float
 
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _head: Node3D = $Head
@@ -46,8 +40,8 @@ var _track_volume: float
 @onready var _drop: Marker3D = $DropPoint
 @onready var _dirt: CPUParticles3D = $Dirt
 @onready var _dig_sound: AudioStreamPlayer3D = $DigSound
-@onready var _engine_sound: AudioStreamPlayer3D = $EngineSound
-@onready var _track_sound: AudioStreamPlayer3D = $TrackSound
+@onready var _engine_sound: LoopSound = $EngineSound
+@onready var _track_sound: LoopSound = $TrackSound
 @onready var _arm_sound: AudioStreamPlayer3D = $ArmSound
 
 
@@ -56,8 +50,6 @@ func _ready() -> void:
 	sync_to_physics = false
 	_terrain = get_tree().get_first_node_in_group("terrain") as DigTerrain
 	_arm.rotation.x = ARM_RAISED
-	_engine_volume = _engine_sound.volume_linear
-	_track_volume = _track_sound.volume_linear
 
 
 func get_prompt() -> String:
@@ -232,23 +224,11 @@ func _play_arm(sound: AudioStream) -> void:
 
 ## Motor yalnız sürücü varken çalışır, yük binince tonu yükselir. Paletler yalnız hareket ederken duyulur.
 func _update_sounds(delta: float) -> void:
-	_engine_level = move_toward(_engine_level, 1.0 if driver else 0.0, SOUND_FADE * delta)
-	_track_level = move_toward(_track_level, _motion, SOUND_FADE * delta)
-	_set_loop(_engine_sound, _engine_level * _engine_volume)
-	_set_loop(_track_sound, _track_level * _track_volume)
+	_engine_sound.follow(1.0 if driver else 0.0, delta)
+	_track_sound.follow(_motion, delta)
 	var load_amount: float = 1.0 if is_scooping() else _motion
 	_engine_sound.pitch_scale = lerpf(_engine_sound.pitch_scale,
 		lerpf(engine_idle_pitch, engine_load_pitch, load_amount), 1.0 - exp(-4.0 * delta))
-
-
-func _set_loop(sound: AudioStreamPlayer3D, volume: float) -> void:
-	if volume <= 0.0:
-		if sound.playing:
-			sound.stop()
-		return
-	sound.volume_linear = volume
-	if not sound.playing:
-		sound.play()
 
 
 func _dig_area() -> void:

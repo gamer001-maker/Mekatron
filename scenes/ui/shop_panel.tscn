@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/shop_panel.gd" id="1_qecyp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_row.tscn" id="2_sjk1b"]
-[ext_resource type="AudioStream" path="res://assets/audio/cash.wav" id="3_j21la"]
+[ext_resource type="AudioStream" path="res://assets/audio/buy/buy.tres" id="3_j21la"]
+[ext_resource type="AudioStream" path="res://assets/audio/denied/denied.tres" id="snd_denied"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qeixu"]
 bg_color = Color(0.2, 0.19215687, 0.18039216, 1)
@@ -74,4 +75,8 @@ theme_override_constants/outline_size = 8
 
 [node name="BuySound" type="AudioStreamPlayer" parent="." unique_id=1699788830]
 stream = ExtResource("3_j21la")
-volume_db = -8.0
+volume_db = -5.0
+
+[node name="DeniedSound" type="AudioStreamPlayer" parent="." unique_id=1204417763]
+stream = ExtResource("snd_denied")
+volume_db = -4.0

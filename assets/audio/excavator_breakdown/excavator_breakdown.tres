@@ -1,0 +1,9 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_breakdown/excavator_breakdown_01.wav" id="1_qlvto"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_breakdown/excavator_breakdown_02.wav" id="2_vxwum"]
+
+[resource]
+streams_count = 2
+stream_0/stream = ExtResource("1_qlvto")
+stream_1/stream = ExtResource("2_vxwum")

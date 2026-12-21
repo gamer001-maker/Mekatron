@@ -10,6 +10,7 @@ var _shop: Shop
 @onready var _title: Label = $Window/Margin/Body/Title
 @onready var _hint: Label = $Window/Margin/Body/Hint
 @onready var _buy_sound: AudioStreamPlayer = $BuySound
+@onready var _denied_sound: AudioStreamPlayer = $DeniedSound
 
 
 func _ready() -> void:
@@ -54,3 +55,5 @@ func _on_buy(item: ShopItem) -> void:
 	if _shop.buy(item):
 		_buy_sound.play()
 		_fill()
+	else:
+		_denied_sound.play()

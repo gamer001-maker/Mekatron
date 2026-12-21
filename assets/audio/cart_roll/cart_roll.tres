@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/cart_roll/cart_roll_01.wav" id="1_5en57"]
+[ext_resource type="AudioStream" path="res://assets/audio/cart_roll/cart_roll_02.wav" id="2_qyr7a"]
+[ext_resource type="AudioStream" path="res://assets/audio/cart_roll/cart_roll_03.wav" id="3_m0xu0"]
+[ext_resource type="AudioStream" path="res://assets/audio/cart_roll/cart_roll_04.wav" id="4_ydhw1"]
+
+[resource]
+streams_count = 4
+stream_0/stream = ExtResource("1_5en57")
+stream_1/stream = ExtResource("2_qyr7a")
+stream_2/stream = ExtResource("3_m0xu0")
+stream_3/stream = ExtResource("4_ydhw1")

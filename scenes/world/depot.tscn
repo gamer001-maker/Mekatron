@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/depot.gd" id="1_ecihr"]
-[ext_resource type="AudioStream" path="res://assets/audio/ore_drop.wav" id="2_jq7bi"]
+[ext_resource type="AudioStream" path="res://assets/audio/ore_drop/ore_drop.tres" id="2_jq7bi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rl6p1"]
 size = Vector3(2.2, 1, 1.4)
@@ -179,3 +179,4 @@ mesh = SubResource("BoxMesh_el44d")
 
 [node name="DropSound" type="AudioStreamPlayer3D" parent="." unique_id=1588009774]
 stream = ExtResource("2_jq7bi")
+max_db = -4.0
