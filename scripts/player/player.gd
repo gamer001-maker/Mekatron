@@ -127,7 +127,7 @@ func _push_cart(before: Vector3) -> void:
 
 func _ray(mask: int) -> Dictionary:
 	var from: Vector3 = _camera.global_position
-	var to: Vector3 = from - _camera.global_basis.z * balance.reach
+	var to: Vector3 = from - _camera.global_basis.z * (minf(balance.reach, 5.0) if mask == MASK_INTERACT else balance.reach)
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, mask, [get_rid()])
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
