@@ -1,11 +1,13 @@
-# Her kürek darbesinde demir zarını atar ve çıkan demiri sahneye koyar.
+# Her kazmada demir zarını atar ve çıkan demiri sahneye koyar.
+# Şanssızlık sayacı her kazıcı (oyuncu, her işçi) için ayrı tutulur.
 class_name OreFinder
 extends Node3D
 
 @export var ore: OreDefinition
 @export var ore_scene: PackedScene
 
-var misses: int = 0
+## Kazıcının kimliği -> art arda boş geçen zar sayısı.
+var _misses: Dictionary[int, int] = {}
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -14,20 +16,36 @@ func _ready() -> void:
 	EventBus.cell_dug.connect(_on_cell_dug)
 
 
-## Zar atar. Arka arkaya (guaranteed_at - 1) boş darbeden sonra kesin true döner.
-func roll(depth: float) -> bool:
+## Zar atar. Aynı kazıcı (guaranteed_at - 1) kez boş geçtiyse kesin true döner.
+func roll(depth: float, digger_id: int = 0) -> bool:
 	var chance: float = ore.deep_chance if depth > ore.deep_from + 0.001 else ore.shallow_chance
+	var misses: int = _misses.get(digger_id, 0)
 	if misses >= ore.guaranteed_at - 1 or _rng.randf() < chance:
-		misses = 0
+		_misses[digger_id] = 0
 		return true
-	misses += 1
+	_misses[digger_id] = misses + 1
 	return false
 
 
-func _on_cell_dug(_cell: Vector2i, depth: float, top: Vector3) -> void:
-	if not roll(depth):
+func misses_of(digger: Node) -> int:
+	return _misses.get(_id(digger), 0)
+
+
+func set_misses(digger: Node, value: int) -> void:
+	_misses[_id(digger)] = value
+
+
+func _on_cell_dug(_cell: Vector2i, depth: float, top: Vector3, digger: Node) -> void:
+	if not roll(depth, _id(digger)):
 		return
 	var piece: OrePiece = ore_scene.instantiate() as OrePiece
 	add_child(piece)
 	piece.pop_out(top, Vector3(_rng.randf_range(-0.25, 0.25), 0.0, _rng.randf_range(-0.25, 0.25)))
 	EventBus.ore_found.emit(top)
+	# İşçi kendi bulduğu demiri kendisi toplar.
+	if is_instance_valid(digger) and digger.has_method("claim_ore"):
+		digger.call("claim_ore", piece)
+
+
+func _id(digger: Node) -> int:
+	return digger.get_instance_id() if is_instance_valid(digger) else 0

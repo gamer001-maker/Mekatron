@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopItem" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/shop_item.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"worker"
+name_key = "ITEM_WORKER"
+description_key = "ITEM_WORKER_DESC"
+price = 20
+price_step = 5
+max_count = 10
+requires = &""
+dig_time = 0.0

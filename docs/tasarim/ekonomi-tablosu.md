@@ -44,15 +44,15 @@ dakikada 1,5 demire düşerse 47-48 dk olur. Oyunda ölçülüp #46'daki denge t
 | Elde taşınan demir | 3 | `data/stage1_balance.tres` |
 | El arabası kapasitesi | 10 | `data/stage1_balance.tres` |
 | Araba iterken hız | %60 | `data/stage1_balance.tres` |
-| Kürek Hız I (öneri) | $10, 0,68 sn | henüz yok |
-| Kürek Hız II (öneri) | $25, 0,56 sn | henüz yok |
+| Kürek Hız I | $10, 0,68 sn | `data/shop/shovel_speed_1.tres` |
+| Kürek Hız II | $25, 0,56 sn | `data/shop/shovel_speed_2.tres` |
 
 ## Giderler ve satın almalar
 
 | Kalem | Fiyat | Tekrar | Dosya |
 | --- | --- | --- | --- |
-| İşçi | $20 | Her yenisinde +$5 | henüz yok |
-| İşçi maaşı | $5 / gün | Gün = 10 dk | henüz yok |
+| İşçi | $20 | Her yenisinde +$5, en fazla 10 | `data/shop/worker.tres` |
+| İşçi maaşı | $5 / gün | Gün = 10 dk | `data/economy_balance.tres` |
 | Merdiven | $10 | Tek | henüz yok |
 | Ekskavatör | $120 | Tek | henüz yok |
 | Ekskavatör tamiri | $25 | ~150 kepçede bir | henüz yok |
@@ -62,5 +62,5 @@ dakikada 1,5 demire düşerse 47-48 dk olur. Oyunda ölçülüp #46'daki denge t
 | Kazıcı | Brüt | Net | Not |
 | --- | --- | --- | --- |
 | Oyuncu (kürek) | ~3-4 | ~2,3 | Taşıma ve satış dahil |
-| İşçi | ~2 | ~1,5 | Maaş düşülünce |
+| İşçi | ~1,9 yakın / ~1,5 uzak (ölçüldü) | ~1,4 | Darbe 1,7 sn, yürüme 3,2 m/sn, elde 3 demir (`data/economy_balance.tres`) |
 | Ekskavatör | ~9 | ~6,8 | Oyuncunun elle kazmasının yerini alır |

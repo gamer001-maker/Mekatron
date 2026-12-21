@@ -11,6 +11,8 @@ var _message_tween: Tween
 @onready var _hand: Label = $Root/Stats/Hand
 @onready var _cart: Label = $Root/Stats/Cart
 @onready var _day: Label = $Root/Stats/Day
+@onready var _workers: Label = $Root/Stats/Workers
+@onready var _debt: Label = $Root/Stats/Debt
 @onready var _prompt: Label = $Root/Prompt
 @onready var _message: Label = $Root/Message
 @onready var _help: Label = $Root/Help
@@ -26,7 +28,9 @@ func _ready() -> void:
 	EventBus.message_requested.connect(func(key: String) -> void: _show_message(tr(key)))
 	EventBus.ore_sold.connect(_on_ore_sold)
 	EventBus.ore_found.connect(_on_ore_found)
-	EventBus.day_ended.connect(_on_day_ended)
+	EventBus.wages_charged.connect(_on_wages_charged)
+	EventBus.worker_hired.connect(func(_count: int) -> void: _refresh())
+	EventBus.debt_changed.connect(func(_amount: int) -> void: _refresh())
 	_message.modulate.a = 0.0
 	_refresh()
 
@@ -64,6 +68,11 @@ func _refresh() -> void:
 	_cart.text = "%s: %d / %d" % [tr("UI_CART"), GameState.cart_ore, balance.cart_capacity]
 	_prompt.text = tr(_prompt_key) if _prompt_key else ""
 	_help.text = tr("UI_HELP")
+	var workers: int = GameState.owned_count(&"worker")
+	_workers.visible = workers > 0
+	_workers.text = tr("UI_WORKERS").format({"count": workers, "wage": workers * GameState.ECONOMY.worker_wage})
+	_debt.visible = GameState.debt > 0
+	_debt.text = tr("UI_DEBT").format({"debt": GameState.debt, "count": ceili(GameState.debt / float(GameState.ECONOMY.worker_wage))})
 
 
 func _set_shown_money(value: float) -> void:
@@ -92,8 +101,8 @@ func _on_ore_sold(_count: int, income: int) -> void:
 	_show_message("+$%d" % income)
 
 
-func _on_day_ended(day: int, income: int) -> void:
-	_show_message(tr("MSG_DAY_END").format({"day": day, "income": income}), 3.0)
+func _on_wages_charged(day: int, income: int, wages: int, _debt_left: int) -> void:
+	_show_message(tr("MSG_DAY_END").format({"day": day, "income": income, "wages": wages}), 3.0)
 
 
 func _show_message(text: String, duration: float = 1.2) -> void:
