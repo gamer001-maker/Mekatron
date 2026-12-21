@@ -207,6 +207,14 @@ func _off(x: float, z: float) -> Vector2:
 	return off[posmod(roundi(z * PER), WARP) * WARP + posmod(roundi(x * PER), WARP)]
 
 
+## Çerçeve kırık durmasın diye komşu örneklerin ortalaması alınır.
+func _soft_off(x: float, z: float) -> Vector2:
+	var sum := Vector2.ZERO
+	for i in 9:
+		sum += _off(x + (i % 3 - 1) * 0.25, z + (i / 3 - 1) * 0.25)
+	return sum / 9.0
+
+
 ## Bakılan noktanın hücresi. Yamaca bakılıyorsa yamacın yüksek tarafındaki hücredir.
 func cell_under(hit: Vector3, normal: Vector3) -> Vector2i:
 	var p := hit - Vector3(normal.x, 0.0, normal.z) * 0.3
@@ -232,9 +240,10 @@ func _process(_delta: float) -> void:
 	for side in 4:
 		for n in 8:
 			var a := Vector2(n / 8.0 - 0.5, -0.5).rotated(side * PI / 2)
+			var mid := Vector2(c.x - 49.5, c.y - 49.5)
+			var shift := _soft_off(a.x + mid.x, a.y + mid.y)
 			for e: Array in [[outer, 1.0], [inner, 0.86]]:
-				var q := a * float(e[1]) + Vector2(c.x + 0.5 - 50.0, c.y + 0.5 - 50.0)
-				q -= _off(q.x, q.y)
+				var q := a * float(e[1]) + mid - shift
 				e[0].append(Vector3(q.x, height_at(q.x, q.y) + 0.035, q.y))
 	for n in 32:
 		var k := (n + 1) % 32

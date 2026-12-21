@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_panel.tscn" id="2_oj5la"]
 [ext_resource type="Script" path="res://scripts/ui/shop_panel.gd" id="3_gss2c"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_row.tscn" id="4_h022r"]
-[ext_resource type="AudioStream" path="res://assets/audio/ore_found.wav" id="5_4jqwt"]
+[ext_resource type="AudioStream" path="res://assets/audio/ore_found/ore_found.tres" id="5_4jqwt"]
+[ext_resource type="AudioStream" path="res://assets/audio/ore_pickup/ore_pickup.tres" id="snd_pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/day_end/day_end_01.wav" id="snd_day_end"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1228299274]
 script = ExtResource("1_136eg")
@@ -166,4 +168,12 @@ row_scene = ExtResource("4_h022r")
 
 [node name="FoundSound" type="AudioStreamPlayer" parent="." unique_id=303835779]
 stream = ExtResource("5_4jqwt")
-volume_db = -20.0
+volume_db = -16.5
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1204417761]
+stream = ExtResource("snd_pickup")
+volume_db = -3.0
+
+[node name="DayEndSound" type="AudioStreamPlayer" parent="." unique_id=1204417762]
+stream = ExtResource("snd_day_end")
+volume_db = -8.0

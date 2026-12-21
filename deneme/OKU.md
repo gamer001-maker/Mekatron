@@ -19,6 +19,8 @@ Deneme kolay olsun diye oyun 500 $ ile başlar ve kürek 8 m uzağa yetişir.
 **G**'ye basılı tutunca zaman hızlı akar: sabah, öğlen, akşam ve kısa gece görülebilir. Gün bitince maaşlar yine kesilir.
 Çukurda artık görünmez basamak yok: oyuncu ekranda görünen toprağın üstünde yürür (`zemin.gd`), beyaz kare de eğime oturur. İşçi, el arabası ve ekskavatör eski hücre kurallarıyla çalışır.
 
+**Q**: eldeki demirlerden birini yere atar (E ile geri alınır). Araba tutarken çalışmaz.
+
 Geri dönmek için: `git switch main`
 
 ## Bilinenler

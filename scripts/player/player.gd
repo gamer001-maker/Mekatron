@@ -9,10 +9,13 @@ const MASK_DIG: int = 1 | 2 | 8
 const MASK_INTERACT: int = 1 | 2 | 4 | 8
 ## Havada bundan uzun kalınca inişte adım sesi çalar (saniye).
 const LANDING_AIR_TIME: float = 0.25
+## Eldeki demirin atıldığı uzaklık (metre).
+const THROW_DISTANCE: float = 1.6
 const EYE_HEIGHT: float = 1.55
 const SHOVEL_REST: Vector3 = Vector3(0.36, -0.4, -0.55)
 
 @export var balance: Stage1Balance
+@export var ore_scene: PackedScene
 
 var cart: Wheelbarrow = null
 ## Bindiği araç (ekskavatör). Binmişken oyuncu gizlenir ve hareket etmez.
@@ -63,6 +66,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.action_release("dig")
 	elif event.is_action_pressed("interact"):
 		_interact()
+	elif event.is_action_pressed("drop_ore"):
+		_drop_ore()
 
 
 func _physics_process(delta: float) -> void:
@@ -179,6 +184,26 @@ func _interact() -> void:
 		release_cart()
 	elif is_instance_valid(_looked_at):
 		_looked_at.call("interact", self)
+
+
+## Eldeki demirlerden birini öne, yere atar. Önü kapalıysa engelin berisine düşer.
+func _drop_ore() -> void:
+	if GameState.hand_ore == 0 or cart != null:
+		return
+	var from: Vector3 = global_position + Vector3.UP * 1.1
+	var forward: Vector3 = -global_basis.z
+	var reach: float = THROW_DISTANCE + 0.3
+	# Alçaktan bakılır: tezgâh ve el arabası da engel sayılsın.
+	var low: Vector3 = global_position + Vector3.UP * 0.35
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		low, low + forward * reach, MASK_DIG, [get_rid()])
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit:
+		reach = low.distance_to(hit["position"])
+	GameState.hand_ore -= 1
+	var piece: OrePiece = ore_scene.instantiate() as OrePiece
+	get_parent().add_child(piece)
+	piece.throw(from, forward * maxf(reach - 0.3, 0.0))
 
 
 func enter_vehicle(new_vehicle: Node3D) -> void:

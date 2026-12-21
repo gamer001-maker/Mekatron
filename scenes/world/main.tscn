@@ -31,6 +31,7 @@
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="29_yo2nn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_i503u"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="31_1r4dh"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ambience_day.ogg" id="snd_ambience"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmxqb"]
 sky_top_color = Color(0.3647059, 0.5647059, 0.68235296, 1)
@@ -4373,6 +4374,11 @@ spot = NodePath("../ExcavatorSpot")
 
 [node name="ExcavatorSpot" type="Marker3D" parent="." unique_id=2012162830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 56)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=1204417765]
+stream = ExtResource("snd_ambience")
+volume_db = -10.0
+autoplay = true
 
 [node name="PitRescue" type="Node" parent="." unique_id=1123929438]
 script = ExtResource("23_nsftp")

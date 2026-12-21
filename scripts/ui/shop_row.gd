@@ -21,5 +21,6 @@ func show_item(item: ShopItem, affordable: bool) -> void:
 		_buy.disabled = true
 	else:
 		_buy.text = "%s  $%d" % [tr("UI_BUY"), item.current_price()]
-		_buy.disabled = not affordable
+		# Para yetmese de basılabilir: panel "yetmiyor" sesini çalar.
+		_buy.disabled = false
 	modulate.a = 1.0 if affordable or item.is_sold_out() else 0.55

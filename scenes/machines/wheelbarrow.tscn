@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/machines/wheelbarrow.gd" id="1_umdct"]
 [ext_resource type="Resource" path="res://data/stage1_balance.tres" id="2_ffr1q"]
-[ext_resource type="AudioStream" path="res://assets/audio/ore_drop.wav" id="3_qdkgp"]
+[ext_resource type="AudioStream" path="res://assets/audio/ore_drop/ore_drop.tres" id="3_qdkgp"]
+[ext_resource type="AudioStream" path="res://assets/audio/cart_roll/cart_roll.tres" id="snd_roll"]
+[ext_resource type="Script" path="res://scripts/systems/loop_sound.gd" id="snd_loop"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5r2w8"]
 size = Vector3(0.7, 0.6, 1.1)
@@ -273,3 +275,12 @@ mesh = SubResource("SphereMesh_octb4")
 
 [node name="DropSound" type="AudioStreamPlayer3D" parent="." unique_id=2109516255]
 stream = ExtResource("3_qdkgp")
+max_db = -4.0
+
+[node name="RollSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417764]
+stream = ExtResource("snd_roll")
+volume_db = -6.0
+unit_size = 3.0
+max_db = -6.0
+max_distance = 30.0
+script = ExtResource("snd_loop")

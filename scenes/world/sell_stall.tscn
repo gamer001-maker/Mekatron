@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/sell_stall.gd" id="1_qjuii"]
-[ext_resource type="AudioStream" path="res://assets/audio/cash.wav" id="2_jc7t8"]
+[ext_resource type="AudioStream" path="res://assets/audio/cash/cash.tres" id="2_jc7t8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_enuup"]
 size = Vector3(3, 1.1, 1)
@@ -224,4 +224,4 @@ mesh = SubResource("BoxMesh_8nav7")
 
 [node name="CashSound" type="AudioStreamPlayer" parent="." unique_id=948012080]
 stream = ExtResource("2_jc7t8")
-volume_db = -8.0
+volume_db = -5.0

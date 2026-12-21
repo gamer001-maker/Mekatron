@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/excavator_tracks/excavator_tracks.tres" id="snd_tracks"]
 [ext_resource type="AudioStream" path="res://assets/audio/excavator_arm_lower/excavator_arm_lower_01.wav" id="snd_lower"]
 [ext_resource type="AudioStream" path="res://assets/audio/excavator_arm_raise/excavator_arm_raise_01.wav" id="snd_raise"]
+[ext_resource type="Script" path="res://scripts/systems/loop_sound.gd" id="snd_loop"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_74kto"]
 size = Vector3(2.4, 2.4, 3.1)
@@ -225,6 +226,7 @@ max_db = -4.0
 
 [node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.2)
+script = ExtResource("snd_loop")
 stream = ExtResource("snd_engine")
 volume_db = -8.0
 max_db = -3.0
@@ -232,6 +234,7 @@ unit_size = 4.0
 max_distance = 60.0
 
 [node name="TrackSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417742]
+script = ExtResource("snd_loop")
 stream = ExtResource("snd_tracks")
 volume_db = -8.0
 max_db = -5.0
