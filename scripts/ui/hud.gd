@@ -37,6 +37,7 @@ func _ready() -> void:
 	EventBus.stuck_changed.connect(func(stuck: bool) -> void: _rescue.visible = stuck)
 	_rescue.visible = false
 	_message.modulate.a = 0.0
+	_shown_money = float(GameState.money)
 	_refresh()
 
 
