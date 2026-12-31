@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="Script" path="res://scripts/ui/menu_backdrop.gd" id="2_backdrop"]
 [ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="settings_panel"]
 
 [node name="MainMenu" type="Control" unique_id=1204417801]
 layout_mode = 3
@@ -60,8 +61,7 @@ text = "MENU_NEW_GAME"
 [node name="Settings" type="Button" parent="Column" unique_id=1204417808]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
-text = "MENU_SETTINGS_SOON"
-disabled = true
+text = "MENU_SETTINGS"
 
 [node name="Language" type="Button" parent="Column" unique_id=1204417809]
 custom_minimum_size = Vector2(0, 56)
@@ -140,3 +140,6 @@ custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "MENU_CONFIRM_NO"
 size_flags_horizontal = 3
+
+[node name="SettingsPanel" parent="." unique_id=1204417871 instance=ExtResource("settings_panel")]
+layout_mode = 1

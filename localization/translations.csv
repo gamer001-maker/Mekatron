@@ -48,7 +48,6 @@ MSG_LOADED,Kaldığın yerden devam ediyorsun,Welcome back! Your game was loaded
 MSG_SAVE_FAILED,Oyun kaydedilemedi!,The game could not be saved!
 MENU_CONTINUE,Devam et,Continue
 MENU_NEW_GAME,Yeni oyun,New game
-MENU_SETTINGS_SOON,Ayarlar (yakında),Settings (coming soon)
 MENU_LANGUAGE,Dil: Türkçe,Language: English
 MENU_QUIT,Çıkış,Quit
 MENU_SAVE_SUMMARY,"{day}. gün · ${money} · {workers} işçi","Day {day} · ${money} · {workers} workers"
@@ -59,3 +58,16 @@ MENU_CONFIRM_NO,Vazgeç,Cancel
 PAUSE_TITLE,Oyun durdu,Paused
 PAUSE_MAIN_MENU,Kaydet ve ana menüye dön,Save and return to main menu
 PAUSE_QUIT,Kaydet ve çık,Save and quit
+MENU_SETTINGS,Ayarlar,Settings
+SETTINGS_TITLE,Ayarlar,Settings
+SETTINGS_LANGUAGE,Dil,Language
+SETTINGS_MASTER,Ana ses,Master volume
+SETTINGS_AMBIENCE,Ortam sesi,Ambience volume
+SETTINGS_MOUSE,Fare hassasiyeti,Mouse sensitivity
+SETTINGS_FULLSCREEN,Tam ekran,Fullscreen
+SETTINGS_VSYNC,Dikey eşitleme (VSync),Vertical sync (VSync)
+SETTINGS_AA,Kenar yumuşatma,Anti-aliasing
+SETTINGS_AA_OFF,Kapalı,Off
+SETTINGS_AA_2X,2x,2x
+SETTINGS_AA_4X,4x,4x
+SETTINGS_BACK,Geri,Back

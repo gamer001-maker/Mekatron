@@ -56,6 +56,8 @@ static func unpack_vector(value: Array) -> Vector3:
 
 
 func _ready() -> void:
+	# Oyun menüsüz açılırsa (testte) ayarlar burada yüklenir.
+	Settings.ensure_loaded()
 	_enabled = is_enabled()
 	if _enabled:
 		_data = _read()

@@ -5,6 +5,8 @@ extends Control
 @export_file("*.tscn") var menu_scene: String
 
 @onready var _resume: Button = $Window/Margin/Body/Resume
+@onready var _settings: Button = $Window/Margin/Body/Settings
+@onready var _settings_panel: SettingsPanel = $SettingsPanel
 @onready var _main_menu: Button = $Window/Margin/Body/MainMenu
 @onready var _quit: Button = $Window/Margin/Body/Quit
 
@@ -14,10 +16,16 @@ func _ready() -> void:
 	_resume.pressed.connect(close)
 	_main_menu.pressed.connect(_go_to_main_menu)
 	_quit.pressed.connect(_quit_game)
+	_settings.pressed.connect(_open_settings)
+	_settings_panel.closed.connect(func() -> void:
+		$Window.show()
+		_settings.grab_focus())
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("release_mouse"):
+		return
+	if _settings_panel.visible:
 		return
 	if visible:
 		get_viewport().set_input_as_handled()
@@ -41,6 +49,11 @@ func close() -> void:
 	get_tree().paused = false
 	GameState.ui_open = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _open_settings() -> void:
+	$Window.hide()
+	_settings_panel.open()
 
 
 func _go_to_main_menu() -> void:

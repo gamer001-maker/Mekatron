@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="1_settings"]
+[ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="2_theme"]
+
+[node name="SettingsPanel" type="Control" unique_id=1204417851]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_settings")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1204417852]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="Window" type="PanelContainer" parent="." unique_id=1204417853]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -260.0
+offset_right = 330.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Window" unique_id=1204417854]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Body" type="VBoxContainer" parent="Window/Margin" unique_id=1204417855]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Window/Margin/Body" unique_id=1204417856]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.9686, 0.8157, 0.2745, 1)
+text = "SETTINGS_TITLE"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Window/Margin/Body" unique_id=1204417857]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="LanguageLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417858]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_LANGUAGE"
+
+[node name="Language" type="OptionButton" parent="Window/Margin/Body/Grid" unique_id=1204417859]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="MasterLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417860]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_MASTER"
+
+[node name="Master" type="HSlider" parent="Window/Margin/Body/Grid" unique_id=1204417861]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="AmbienceLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417862]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_AMBIENCE"
+
+[node name="Ambience" type="HSlider" parent="Window/Margin/Body/Grid" unique_id=1204417863]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MouseLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417864]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_MOUSE"
+
+[node name="Mouse" type="HSlider" parent="Window/Margin/Body/Grid" unique_id=1204417865]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.25
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="FullscreenLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417866]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_FULLSCREEN"
+
+[node name="Fullscreen" type="CheckButton" parent="Window/Margin/Body/Grid" unique_id=1204417867]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VsyncLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417868]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_VSYNC"
+
+[node name="Vsync" type="CheckButton" parent="Window/Margin/Body/Grid" unique_id=1204417869]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="AntialiasLabel" type="Label" parent="Window/Margin/Body/Grid" unique_id=1204417870]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS_AA"
+
+[node name="Antialias" type="OptionButton" parent="Window/Margin/Body/Grid" unique_id=1204417871]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Back" type="Button" parent="Window/Margin/Body" unique_id=1204417872]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "SETTINGS_BACK"
