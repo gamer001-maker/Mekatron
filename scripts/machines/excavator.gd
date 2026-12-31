@@ -3,7 +3,6 @@
 class_name Excavator
 extends AnimatableBody3D
 
-const MOUSE_SENSITIVITY: float = 0.0022
 ## Paletlerin zemine bastığı noktalar (ekskavatörün kendi ekseninde).
 const FOOTPRINT: Array[Vector3] = [Vector3(1.0, 0, 1.4), Vector3(-1.0, 0, 1.4),
 	Vector3(1.0, 0, -1.4), Vector3(-1.0, 0, -1.4), Vector3.ZERO]
@@ -74,8 +73,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
-		_head.rotation.y = clampf(_head.rotation.y - motion.relative.x * MOUSE_SENSITIVITY, -2.4, 2.4)
-		_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * MOUSE_SENSITIVITY, -1.2, 0.7)
+		_head.rotation.y = clampf(_head.rotation.y - Settings.mouse_turn(motion.relative.x), -2.4, 2.4)
+		_head.rotation.x = clampf(_head.rotation.x - Settings.mouse_turn(motion.relative.y), -1.2, 0.7)
 	elif event.is_action_pressed("release_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.is_pressed() \

@@ -2,7 +2,6 @@
 class_name Player
 extends CharacterBody3D
 
-const MOUSE_SENSITIVITY: float = 0.0022
 const GRAVITY: float = 12.0
 const ACCELERATION: float = 30.0
 const MASK_DIG: int = 1 | 2 | 8
@@ -71,8 +70,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
-		rotation.y -= motion.relative.x * MOUSE_SENSITIVITY
-		_head.rotation.x = clampf(_head.rotation.x - motion.relative.y * MOUSE_SENSITIVITY, -1.5, 1.5)
+		rotation.y -= Settings.mouse_turn(motion.relative.x)
+		_head.rotation.x = clampf(_head.rotation.x - Settings.mouse_turn(motion.relative.y), -1.5, 1.5)
 	elif event.is_action_pressed("release_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.is_pressed() \

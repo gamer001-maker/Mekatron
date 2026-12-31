@@ -60,7 +60,7 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_language"):
-		TranslationServer.set_locale("en" if TranslationServer.get_locale().begins_with("tr") else "tr")
+		Settings.toggle_language()
 		_refresh()
 	elif event.is_action_pressed("toggle_stats"):
 		_debug.visible = not _debug.visible

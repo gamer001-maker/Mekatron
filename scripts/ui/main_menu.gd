@@ -1,4 +1,4 @@
-# Ana menü: devam, yeni oyun, dil ve çıkış. Oyunun açılış sahnesidir.
+# Ana menü: devam, yeni oyun, ayarlar, dil ve çıkış. Oyunun açılış sahnesidir.
 class_name MainMenu
 extends Control
 
@@ -7,7 +7,9 @@ extends Control
 @onready var _continue: Button = $Column/Continue
 @onready var _summary: Label = $Column/Summary
 @onready var _new_game: Button = $Column/NewGame
+@onready var _settings: Button = $Column/Settings
 @onready var _language: Button = $Column/Language
+@onready var _settings_panel: SettingsPanel = $SettingsPanel
 @onready var _quit: Button = $Column/Quit
 @onready var _confirm: Control = $Confirm
 @onready var _confirm_yes: Button = $Confirm/Window/Margin/Body/Buttons/Yes
@@ -15,10 +17,15 @@ extends Control
 
 
 func _ready() -> void:
+	Settings.ensure_loaded()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_continue.pressed.connect(_start_game)
 	_new_game.pressed.connect(_on_new_game)
 	_language.pressed.connect(_switch_language)
+	_settings.pressed.connect(_settings_panel.open)
+	_settings_panel.closed.connect(func() -> void:
+		_refresh()
+		_settings.grab_focus())
 	_quit.pressed.connect(func() -> void: get_tree().quit())
 	_confirm_yes.pressed.connect(_start_new_game)
 	_confirm_no.pressed.connect(_close_confirm)
@@ -46,7 +53,7 @@ func _refresh() -> void:
 
 
 func _switch_language() -> void:
-	TranslationServer.set_locale("en" if TranslationServer.get_locale().begins_with("tr") else "tr")
+	Settings.toggle_language()
 	_refresh()
 
 
