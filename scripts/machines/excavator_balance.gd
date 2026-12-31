@@ -16,3 +16,7 @@ extends Resource
 @export var acceleration: float = 4.0
 ## Dönüş hızı (radyan / saniye).
 @export var turn_speed: float = 1.1
+## Her kepçeden sonra arızalanma şansı (0-1). 1/150 ≈ 0.0067: ortalama 150 kepçede bir.
+@export_range(0.0, 1.0, 0.0001) var breakdown_chance: float = 0.0067
+## Tamir ücreti ($).
+@export var repair_cost: int = 25

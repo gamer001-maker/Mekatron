@@ -62,7 +62,7 @@ Yeni süreler #46'daki denge turunda ölçülecek.
 | İşçi maaşı | $5 / gün | Gün = 10 dk | `data/economy_balance.tres` |
 | Merdiven | $10 | Tek | henüz yok |
 | Ekskavatör | $120 | Tek | `data/shop/excavator.tres`, kepçe ve sürüş `data/excavator_balance.tres` |
-| Ekskavatör tamiri | $25 | ~150 kepçede bir | henüz yok |
+| Ekskavatör tamiri | $25 | ~150 kepçede bir | `data/excavator_balance.tres` |
 
 ## Üretim hızları (dakikada demir)
 

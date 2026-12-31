@@ -1,5 +1,6 @@
 # Ekskavatör: oyuncu E ile biner ve iner, WASD ile sürer, sol tıkla önündeki 3×3 hücreyi
-# tek kepçede kazar. Bulunan demir ekskavatörün yanına düşer.
+# tek kepçede kazar. Bulunan demir ekskavatörün yanına düşer. Arada arızalanır; arızalıyken
+# duman çıkarır, sürülmez ve kazmaz, dışarıdan E ile para ödenerek tamir edilir.
 class_name Excavator
 extends AnimatableBody3D
 
@@ -24,6 +25,8 @@ const EXIT_SPOTS: Array[Vector3] = [Vector3(2.2, 0, 0), Vector3(-2.2, 0, 0), Vec
 var driver: Player = null
 var scoop_count: int = 0
 var speed: float = 0.0
+## Arızalıyken motor durur, ekskavatör sürülmez ve kazmaz.
+var broken: bool = false
 var _terrain: DigTerrain
 ## Kepçe başladığından beri geçen süre; kepçe yokken -1.
 var _scoop_elapsed: float = -1.0
@@ -31,6 +34,8 @@ var _scoop_done: bool = false
 var _raise_started: bool = false
 ## Son fizik karesinde ne kadar hareket ettiği (0-1). Palet sesi ve motor yükü bundan gelir.
 var _motion: float = 0.0
+## Biten kepçe bir şey kazdıysa sonunda arıza zarı atılır.
+var _scoop_dug: bool = false
 
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _head: Node3D = $Head
@@ -42,6 +47,10 @@ var _motion: float = 0.0
 @onready var _engine_sound: LoopSound = $EngineSound
 @onready var _track_sound: LoopSound = $TrackSound
 @onready var _arm_sound: AudioStreamPlayer3D = $ArmSound
+@onready var _smoke: CPUParticles3D = $Smoke
+@onready var _breakdown_sound: AudioStreamPlayer3D = $BreakdownSound
+@onready var _repair_sound: AudioStreamPlayer3D = $RepairSound
+@onready var _denied_sound: AudioStreamPlayer3D = $DeniedSound
 
 
 func _ready() -> void:
@@ -52,10 +61,14 @@ func _ready() -> void:
 
 
 func get_prompt() -> String:
-	return "PROMPT_EXCAVATOR_ENTER"
+	return "PROMPT_EXCAVATOR_REPAIR" if broken else "PROMPT_EXCAVATOR_ENTER"
 
 
 func interact(player: Player) -> void:
+	if broken:
+		get_viewport().set_input_as_handled()
+		repair()
+		return
 	driver = player
 	player.enter_vehicle(self)
 	_head.rotation = Vector3.ZERO
@@ -107,7 +120,7 @@ func _process(_delta: float) -> void:
 
 func _drive(delta: float) -> void:
 	var input: Vector2 = Vector2.ZERO
-	if not GameState.ui_open and not is_scooping():
+	if not GameState.ui_open and not is_scooping() and not broken:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	drive(-input.y, -input.x, delta)
 
@@ -186,6 +199,10 @@ func covers_cell(cell: Vector2i) -> bool:
 func start_scoop() -> bool:
 	if is_scooping() or absf(speed) > 0.05:
 		return false
+	if broken:
+		if Input.is_action_just_pressed("dig"):
+			EventBus.message_requested.emit("MSG_EXCAVATOR_BROKEN")
+		return false
 	var any: bool = false
 	for cell: Vector2i in scoop_cells():
 		if _terrain.can_dig(cell, settings.max_depth):
@@ -196,6 +213,7 @@ func start_scoop() -> bool:
 		return false
 	_scoop_elapsed = 0.0
 	_scoop_done = false
+	_scoop_dug = false
 	_raise_started = false
 	_play_arm(arm_lower_sound)
 	return true
@@ -213,6 +231,35 @@ func _update_scoop(delta: float) -> void:
 		_play_arm(arm_raise_sound)
 	if _scoop_elapsed >= settings.scoop_time:
 		_scoop_elapsed = -1.0
+		if _scoop_dug and randf() < settings.breakdown_chance:
+			break_down()
+
+
+## Arıza: motor durur, duman çıkar. Kayıttan yüklenirken (quiet) ses ve mesaj olmaz.
+func break_down(quiet: bool = false) -> void:
+	broken = true
+	speed = 0.0
+	_smoke.emitting = true
+	if not quiet:
+		_breakdown_sound.play()
+		EventBus.message_requested.emit("MSG_EXCAVATOR_BROKEN")
+
+
+## Para yetiyorsa tamir eder, yetmiyorsa uyarır.
+func repair() -> bool:
+	if not broken:
+		return false
+	if GameState.money < settings.repair_cost:
+		_denied_sound.play()
+		EventBus.message_requested.emit("MSG_EXCAVATOR_REPAIR_NO_MONEY")
+		return false
+	GameState.money -= settings.repair_cost
+	broken = false
+	_smoke.emitting = false
+	_repair_sound.play()
+	EventBus.message_requested.emit("MSG_EXCAVATOR_REPAIRED")
+	EventBus.save_requested.emit()
+	return true
 
 
 ## Kol inerken ve kalkarken ayrı ses çalar.
@@ -223,7 +270,7 @@ func _play_arm(sound: AudioStream) -> void:
 
 ## Motor yalnız sürücü varken çalışır, yük binince tonu yükselir. Paletler yalnız hareket ederken duyulur.
 func _update_sounds(delta: float) -> void:
-	_engine_sound.follow(1.0 if driver else 0.0, delta)
+	_engine_sound.follow(1.0 if driver and not broken else 0.0, delta)
 	_track_sound.follow(_motion, delta)
 	var load_amount: float = 1.0 if is_scooping() else _motion
 	_engine_sound.pitch_scale = lerpf(_engine_sound.pitch_scale,
@@ -239,6 +286,7 @@ func _dig_area() -> void:
 	if dug == 0:
 		return
 	scoop_count += 1
+	_scoop_dug = true
 	_dirt.global_position = _terrain.cell_top(cells[cells.size() / 2]) + Vector3.UP * 0.2
 	_dirt.restart()
 	_dig_sound.play()
