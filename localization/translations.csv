@@ -42,6 +42,10 @@ PROMPT_EXCAVATOR_ENTER,[E] Ekskavatöre bin,[E] Get in the excavator
 UI_HELP_DRIVE,W/S: ileri / geri   A/D: dön   Sol tık: kepçe   E: in   Fare: etrafa bak,W/S: forward / back   A/D: turn   Left click: scoop   E: get out   Mouse: look around
 MSG_EXCAVATOR_ARRIVED,Ekskavatör geldi! Dükkânın solunda,The excavator has arrived! It's left of the shop
 MSG_EXCAVATOR_TOO_DEEP,Kepçe buradan daha derine inmiyor,The bucket can't dig any deeper here
+PROMPT_EXCAVATOR_REPAIR,[E] Tamir et (${repair_cost}),[E] Repair (${repair_cost})
+MSG_EXCAVATOR_BROKEN,"Ekskavatör arızalandı! İnip dışarıdan E ile tamir et","The excavator broke down! Get out and press E to repair it"
+MSG_EXCAVATOR_REPAIRED,Ekskavatör tamir edildi,The excavator is repaired
+MSG_EXCAVATOR_REPAIR_NO_MONEY,Tamir için paran yetmiyor,You can't afford the repair
 PROMPT_RESCUE,"Çukurdan çıkamıyorsun: [T] basılı tut, en yakın kenara çık","You can't climb out: hold [T] to go to the nearest edge"
 MSG_RESCUED,Çukurdan çıktın,You climbed out of the pit
 MSG_LOADED,Kaldığın yerden devam ediyorsun,Welcome back! Your game was loaded

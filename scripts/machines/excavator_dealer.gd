@@ -34,6 +34,7 @@ func save_state() -> Dictionary:
 			list.append({
 				"position": SaveSystem.pack_vector(excavator.global_position),
 				"yaw": excavator.rotation.y, "scoop_count": excavator.scoop_count,
+				"broken": excavator.broken,
 			})
 	return {"excavators": list}
 
@@ -41,7 +42,10 @@ func save_state() -> Dictionary:
 func load_state(data: Dictionary) -> void:
 	for saved: Dictionary in data["excavators"]:
 		var at: Transform3D = Transform3D(Basis(Vector3.UP, saved["yaw"]), SaveSystem.unpack_vector(saved["position"]))
-		_add_excavator(at).scoop_count = int(saved["scoop_count"])
+		var excavator: Excavator = _add_excavator(at)
+		excavator.scoop_count = int(saved["scoop_count"])
+		if saved.get("broken", false):
+			excavator.break_down(true)
 
 
 func _on_item_bought(item: ShopItem) -> void:

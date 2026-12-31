@@ -12,3 +12,5 @@ climb_height = 0.5
 drive_speed = 3.0
 acceleration = 4.0
 turn_speed = 1.1
+breakdown_chance = 0.0067
+repair_cost = 25

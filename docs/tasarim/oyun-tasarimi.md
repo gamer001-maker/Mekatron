@@ -165,6 +165,10 @@ Hedef his: "tek kepçede bir avuç toprak değil, koca bir parça". Sorun: arız
 - Bulunan demir kepçenin yanına düşer. Toplamak için el arabası ya da işçiler kullanılır.
 - **Arıza:** Her kepçede küçük bir arıza şansı; ortalama 150 kepçede bir (yaklaşık 15 dakika).
   Arızalı ekskavatör duman çıkarır ve kazmaz. Bakıp **E** ile $25 ödenerek tamir edilir.
+  Arıza zarı yalnız bir şey kazan kepçenin sonunda atılır. Arızalıyken motor durur, ekskavatör
+  sürülmez; sürücü E ile iner. Dışarıdan bakınca ipucu "[E] Tamir et ($25)" olur ve arızalı
+  ekskavatöre tamir edilmeden binilmez. Para yetmezse uyarı çıkar. Arıza kayda girer.
+  Şans ve ücret `data/excavator_balance.tres` içinde (`breakdown_chance`, `repair_cost`).
 - **Çukurda kalma (şimdilik):** Oyuncu 0,25 m'lik basamağı yürüyerek, 0,5 m'ye kadarını zıplayarak çıkar.
   Kenara bu yollarla ulaşamadığı bir çukurdaysa ekranda "[T] basılı tut, en yakın kenara çık" yazar;
   T'yi 1 sn basılı tutunca çukurdan çıkabileceği en yakın hücreye konur. Ücretsizdir (Osman, 21 Ara).

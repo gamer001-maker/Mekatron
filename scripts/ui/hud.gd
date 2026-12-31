@@ -2,6 +2,9 @@
 class_name Hud
 extends CanvasLayer
 
+## İpucu metinlerindeki {repair_cost} gibi sayılar buradan gelir.
+const EXCAVATOR: ExcavatorBalance = preload("res://data/excavator_balance.tres")
+
 var _shown_money: float = 0.0
 var _prompt_key: String = ""
 var _driving: bool = false
@@ -77,7 +80,7 @@ func _refresh() -> void:
 	_money.text = "$%d" % roundi(_shown_money)
 	_hand.text = "%s: %d / %d" % [tr("UI_HAND"), GameState.hand_ore, balance.hand_capacity]
 	_cart.text = "%s: %d / %d" % [tr("UI_CART"), GameState.cart_ore, balance.cart_capacity]
-	_prompt.text = tr(_prompt_key) if _prompt_key else ""
+	_prompt.text = tr(_prompt_key).format({"repair_cost": EXCAVATOR.repair_cost}) if _prompt_key else ""
 	_help.text = tr("UI_HELP_DRIVE" if _driving else "UI_HELP")
 	_rescue.text = tr("PROMPT_RESCUE")
 	var workers: int = GameState.owned_count(&"worker")

@@ -8,6 +8,9 @@
 [ext_resource type="AudioStream" path="res://assets/audio/excavator_arm_lower/excavator_arm_lower_01.wav" id="snd_lower"]
 [ext_resource type="AudioStream" path="res://assets/audio/excavator_arm_raise/excavator_arm_raise_01.wav" id="snd_raise"]
 [ext_resource type="Script" path="res://scripts/systems/loop_sound.gd" id="snd_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/excavator_breakdown/excavator_breakdown.tres" id="snd_breakdown"]
+[ext_resource type="AudioStream" path="res://assets/audio/buy/buy.tres" id="snd_repair"]
+[ext_resource type="AudioStream" path="res://assets/audio/denied/denied.tres" id="snd_denied"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_74kto"]
 size = Vector3(2.4, 2.4, 3.1)
@@ -111,6 +114,25 @@ vertex_color_is_srgb = true
 [sub_resource type="BoxMesh" id="BoxMesh_wnu82"]
 material = SubResource("StandardMaterial3D_b1lpk")
 size = Vector3(0.12, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Smoke_material"]
+transparency = 1
+vertex_color_use_as_albedo = true
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Smoke_mesh"]
+material = SubResource("Smoke_material")
+radius = 0.25
+height = 0.5
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="Smoke_scale"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1.6), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Smoke_colors"]
+colors = PackedColorArray(0.18, 0.18, 0.18, 0.85, 0.45, 0.45, 0.45, 0)
 
 [node name="Excavator" type="AnimatableBody3D" unique_id=757386628]
 collision_layer = 2
@@ -249,3 +271,39 @@ max_db = -5.0
 unit_size = 6.0
 max_polyphony = 2
 max_distance = 50.0
+
+[node name="Smoke" type="CPUParticles3D" parent="." unique_id=1204417801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 1.35)
+emitting = false
+amount = 18
+lifetime = 2.5
+mesh = SubResource("Smoke_mesh")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0.3, 0.4, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.1
+scale_amount_curve = SubResource("Smoke_scale")
+color_ramp = SubResource("Smoke_colors")
+
+[node name="BreakdownSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 1.2)
+stream = ExtResource("snd_breakdown")
+volume_db = -2.0
+max_db = -2.0
+unit_size = 6.0
+max_distance = 60.0
+
+[node name="RepairSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417803]
+stream = ExtResource("snd_repair")
+volume_db = -4.0
+max_db = -4.0
+unit_size = 4.0
+
+[node name="DeniedSound" type="AudioStreamPlayer3D" parent="." unique_id=1204417804]
+stream = ExtResource("snd_denied")
+volume_db = -4.0
+max_db = -4.0
+unit_size = 4.0
