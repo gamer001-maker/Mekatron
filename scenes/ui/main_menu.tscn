@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/menu_backdrop.gd" id="2_backdrop"]
+[ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="3_theme"]
+
+[node name="MainMenu" type="Control" unique_id=1204417801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("3_theme")
+script = ExtResource("1_menu")
+game_scene = "res://scenes/world/main.tscn"
+
+[node name="Backdrop" type="Control" parent="." unique_id=1204417802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_backdrop")
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=1204417803]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 90.0
+offset_top = -290.0
+offset_right = 510.0
+offset_bottom = 290.0
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Column" unique_id=1204417804]
+layout_mode = 2
+theme_override_font_sizes/font_size = 84
+theme_override_colors/font_color = Color(0.9686, 0.8157, 0.2745, 1)
+theme_override_colors/font_outline_color = Color(0.2000, 0.1922, 0.1804, 1)
+theme_override_constants/outline_size = 18
+text = "GAME_TITLE"
+
+[node name="Continue" type="Button" parent="Column" unique_id=1204417805]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_CONTINUE"
+
+[node name="Summary" type="Label" parent="Column" unique_id=1204417806]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.2000, 0.1922, 0.1804, 1)
+theme_override_constants/outline_size = 8
+
+[node name="NewGame" type="Button" parent="Column" unique_id=1204417807]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_NEW_GAME"
+
+[node name="Settings" type="Button" parent="Column" unique_id=1204417808]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_SETTINGS_SOON"
+disabled = true
+
+[node name="Language" type="Button" parent="Column" unique_id=1204417809]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_LANGUAGE"
+
+[node name="Quit" type="Button" parent="Column" unique_id=1204417810]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_QUIT"
+
+[node name="Confirm" type="Control" parent="." unique_id=1204417811]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="Confirm" unique_id=1204417812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="Window" type="PanelContainer" parent="Confirm" unique_id=1204417813]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -120.0
+offset_right = 300.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Confirm/Window" unique_id=1204417814]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="Body" type="VBoxContainer" parent="Confirm/Window/Margin" unique_id=1204417815]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="Confirm/Window/Margin/Body" unique_id=1204417816]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9686, 0.8157, 0.2745, 1)
+text = "MENU_CONFIRM_TITLE"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Confirm/Window/Margin/Body" unique_id=1204417817]
+layout_mode = 2
+text = "MENU_CONFIRM_TEXT"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Confirm/Window/Margin/Body" unique_id=1204417818]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Yes" type="Button" parent="Confirm/Window/Margin/Body/Buttons" unique_id=1204417819]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_CONFIRM_YES"
+size_flags_horizontal = 3
+
+[node name="No" type="Button" parent="Confirm/Window/Margin/Body/Buttons" unique_id=1204417820]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "MENU_CONFIRM_NO"
+size_flags_horizontal = 3

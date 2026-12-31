@@ -7,7 +7,7 @@ ORE_IRON,Demir,Iron
 TOOL_SHOVEL,Kürek,Shovel
 UI_HAND,Eldeki demir,Iron in hand
 UI_CART,El arabası,Wheelbarrow
-UI_HELP,WASD: yürü   Boşluk: zıpla   Sol tık: kaz   E: al / koy / tut   L: dil   F3: sayaçlar   Esc: fare,WASD: walk   Space: jump   Left click: dig   E: take / put / hold   L: language   F3: stats   Esc: mouse
+UI_HELP,WASD: yürü   Boşluk: zıpla   Sol tık: kaz   E: al / koy / tut   L: dil   F3: sayaçlar   Esc: menü,WASD: walk   Space: jump   Left click: dig   E: take / put / hold   L: language   F3: stats   Esc: menu
 PROMPT_TAKE,[E] Demiri al,[E] Take iron
 PROMPT_HAND_FULL,Elin dolu. Demiri arabaya koy.,Your hands are full. Put the iron in the cart.
 PROMPT_PUT,[E] Arabaya koy,[E] Put in wheelbarrow
@@ -46,4 +46,16 @@ PROMPT_RESCUE,"Çukurdan çıkamıyorsun: [T] basılı tut, en yakın kenara ç�
 MSG_RESCUED,Çukurdan çıktın,You climbed out of the pit
 MSG_LOADED,Kaldığın yerden devam ediyorsun,Welcome back! Your game was loaded
 MSG_SAVE_FAILED,Oyun kaydedilemedi!,The game could not be saved!
-MSG_NEW_GAME_HOLD,Yeni oyun için F9'a basılı tut (kaydın silinir),Hold F9 for a new game (your save will be erased)
+MENU_CONTINUE,Devam et,Continue
+MENU_NEW_GAME,Yeni oyun,New game
+MENU_SETTINGS_SOON,Ayarlar (yakında),Settings (coming soon)
+MENU_LANGUAGE,Dil: Türkçe,Language: English
+MENU_QUIT,Çıkış,Quit
+MENU_SAVE_SUMMARY,"{day}. gün · ${money} · {workers} işçi","Day {day} · ${money} · {workers} workers"
+MENU_CONFIRM_TITLE,Yeni oyun başlasın mı?,Start a new game?
+MENU_CONFIRM_TEXT,Şimdiki ilerlemen silinecek.,Your current progress will be erased.
+MENU_CONFIRM_YES,"Evet, baştan başla","Yes, start over"
+MENU_CONFIRM_NO,Vazgeç,Cancel
+PAUSE_TITLE,Oyun durdu,Paused
+PAUSE_MAIN_MENU,Kaydet ve ana menüye dön,Save and return to main menu
+PAUSE_QUIT,Kaydet ve çık,Save and quit

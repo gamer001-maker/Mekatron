@@ -2,6 +2,8 @@
 class_name EconomyBalance
 extends Resource
 
+## Yeni oyunun başlangıç parası: ilk işçiyi hemen almaya yeter.
+@export var starting_money: int = 20
 ## Bir oyun günü kaç gerçek saniye.
 @export var day_length: float = 600.0
 ## Güneşin gün içindeki en alçak ve en yüksek açısı (derece).
